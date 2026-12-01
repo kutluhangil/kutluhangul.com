@@ -2,65 +2,41 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f1ebe1" />
 
     <!-- Google Search Console -->
     <meta name="google-site-verification" content="OOj2fED0GDlpwZli56SlNy9IsPCXoYfKkP7Cvu-Jh-c" />
 
-    <!-- Primary Meta Tags -->
     <title>Kutluhan Gül — Full Stack Developer</title>
-    <meta name="title" content="Kutluhan Gül — Full Stack Developer" />
-    <meta name="description" content="Portfolio of Kutluhan Gül — Full Stack Developer. Explore projects, notes, and more at kutluhangul.com" />
+    <meta name="description" content="Kutluhan Gül, full stack developer in Istanbul. Every site I have shipped, still running, and every repository opened up: purpose, stack, README and latest commits." />
     <meta name="author" content="Kutluhan Gül" />
-    <meta name="keywords" content="Kutluhan Gül, Full Stack Developer, React, TypeScript, Node.js, Portfolio, kutluhangul.com" />
+    <link rel="canonical" href="https://www.kutluhangul.com/" />
 
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://kutluhangul.com" />
-
-    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://kutluhangul.com" />
+    <meta property="og:url" content="https://www.kutluhangul.com/" />
+    <meta property="og:site_name" content="Kutluhan Gül" />
     <meta property="og:title" content="Kutluhan Gül — Full Stack Developer" />
-    <meta property="og:description" content="Portfolio of Kutluhan Gül — Full Stack Developer. Explore projects, notes, and more." />
-    <meta property="og:image" content="https://kutluhangul.com/og-image.png" />
+    <meta property="og:description" content="I turn ideas into shipped software. Every live site and every repository, in one notebook." />
+    <meta property="og:image" content="https://www.kutluhangul.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://kutluhangul.com" />
     <meta name="twitter:title" content="Kutluhan Gül — Full Stack Developer" />
-    <meta name="twitter:description" content="Portfolio of Kutluhan Gül — Full Stack Developer. Explore projects, notes, and more." />
-    <meta name="twitter:image" content="https://kutluhangul.com/og-image.png" />
+    <meta name="twitter:description" content="I turn ideas into shipped software. Every live site and every repository, in one notebook." />
+    <meta name="twitter:image" content="https://www.kutluhangul.com/og-image.png" />
 
-    <!-- Favicon -->
     <link rel="icon" type="image/png" href="/favicon.png" />
 
-    <!-- Fonts: Fraunces (display) · Schibsted Grotesk (body) · Spline Sans Mono (labels) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Spline+Sans+Mono:ital,wght@0,300..700;1,300..700&display=swap">
-    <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Spline+Sans+Mono:ital,wght@0,300..700;1,300..700&display=swap">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Spline+Sans+Mono:ital,wght@0,300..700;1,300..700&display=swap"></noscript>
+    <!-- Courier Prime, the notebook's one typeface -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" />
+    <link rel="preload" as="image" href="/hero/sketch.webp" />
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <!-- Elfsight LinkedIn Feed — loaded when the browser is idle to keep it off the critical path -->
-    <script>
-      (function () {
-        function loadElfsight() {
-          if (document.getElementById("elfsight-platform")) return;
-          var s = document.createElement("script");
-          s.id = "elfsight-platform";
-          s.src = "https://elfsightcdn.com/platform.js";
-          s.async = true;
-          document.body.appendChild(s);
-        }
-        if ("requestIdleCallback" in window) {
-          requestIdleCallback(loadElfsight, { timeout: 5000 });
-        } else {
-          window.addEventListener("load", function () { setTimeout(loadElfsight, 2000); });
-        }
-      })();
-    </script>
   </body>
 </html>

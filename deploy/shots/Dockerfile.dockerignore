@@ -1,0 +1,7 @@
+*
+!client/src/lib/projects.ts
+!client/src/data/projects.overrides.ts
+!script/github.ts
+!script/shots.ts
+!deploy/shots/package.json
+!deploy/shots/job.ts

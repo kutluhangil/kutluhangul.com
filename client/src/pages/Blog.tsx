@@ -1,206 +1,57 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Reveal } from "@/components/ui-hotel";
+import { useEffect, useState } from "react";
+import { NotebookPage, PageHead } from "@/components/notebook/NotebookPage";
+import { posts, type Post } from "@/data/posts";
+import { dayMonthYear } from "@/lib/format";
 
-type Category = "All" | "Dev" | "Notes";
-
-const categories: Category[] = ["All", "Dev", "Notes"];
-
-const staticPosts = [
-  {
-    id: 0,
-    title: "Successfully Completed the Full Stack Developer Program at GoIT",
-    excerpt: (
-      <div className="space-y-4">
-        <p>After 10 months of intensive learning, I've successfully completed the Full Stack Developer program at GoIT.</p>
-        <p>This journey included 700+ hours of training, covering both frontend and backend development in depth.</p>
-        <p>During the program, I worked with:</p>
-        <ul className="list-disc pl-5 space-y-1">
-          <li>HTML5 & CSS3</li>
-          <li>JavaScript (ES6+)</li>
-          <li>React (Hooks, Router, Redux Toolkit)</li>
-          <li>Node.js & Express</li>
-          <li>MongoDB</li>
-          <li>TypeScript</li>
-          <li>REST APIs</li>
-        </ul>
-        <p>I completed 36+ technical assignments and 4 team projects. The final project was a comprehensive team project that brought together everything we learned throughout the program.</p>
-        <p>Breakdown of the learning process:</p>
-        <ul className="list-disc pl-5 space-y-1">
-          <li>HTML & CSS → 120 hours (6 assignments)</li>
-          <li>JavaScript → 234 hours (12 assignments)</li>
-          <li>React → 135 hours (8 assignments)</li>
-          <li>Node.js → 155 hours (7 assignments)</li>
-          <li>TypeScript → 25 hours (3 assignments)</li>
-        </ul>
-        <p>I successfully passed all exams and earned this certificate.</p>
-        <p>In addition to the program, I also developed 8 personal projects during this period, which I'll be sharing gradually.</p>
-        <p>You can check my work here:<br />
-          🔗 <a href="https://github.com/kutluhangil" className="underline decoration-brass/40 underline-offset-4 hover:decoration-brass">https://github.com/kutluhangil</a><br />
-          🔗 <a href="https://www.kutluhangul.com/" className="underline decoration-brass/40 underline-offset-4 hover:decoration-brass">https://www.kutluhangul.com/</a>
-        </p>
-        <p>(My portfolio website is also one of the projects I built — you can explore my work there in detail.)</p>
-        <p>Throughout this journey, I also improved my English by completing additional training focused on understanding and using technical terms in software development.</p>
-        <p>It wasn't always easy, but seeing my progress step by step and building real projects made it all worth it.</p>
-        <p>This is just the beginning — I'm excited for what's next 🚀</p>
-        <p>Finally, I would like to thank the entire GoIT team for their support throughout this journey. Special thanks to Sena for her continuous guidance and support 🙏</p>
-      </div>
-    ),
-    category: "Dev" as Category,
-    date: "2026-04-16",
-    readTime: "4 min read",
-    published: true,
-  },
-  {
-    id: 1,
-    title: "From Operations to Code: My Career Transition Story",
-    excerpt:
-      "After 8+ years in hospitality and logistics, making the decision to pivot into software development was the most deliberate — and terrifying — choice I've made. Here's what I learned.",
-    category: "Notes" as Category,
-    date: "2025-03-15",
-    readTime: "5 min read",
-    published: true,
-  },
-  {
-    id: 2,
-    title: "Building Cinemania: Lessons from My First Team Project",
-    excerpt:
-      "Working in a team of 5 across different timezones taught me more about real-world development than any solo project. Here's a breakdown of our workflow, decisions, and the bugs that haunted us.",
-    category: "Dev" as Category,
-    date: "2025-02-28",
-    readTime: "8 min read",
-    published: true,
-  },
-  {
-    id: 3,
-    title: "The 'Now' Page Philosophy",
-    excerpt:
-      "Derek Sivers' concept of a '/now' page is deceptively simple but surprisingly powerful. It forces you to articulate what you're actually focused on — not just what you want people to think you're doing.",
-    category: "Notes" as Category,
-    date: "2025-01-10",
-    readTime: "3 min read",
-    published: true,
-  },
-  {
-    id: 4,
-    title: "CSS Architecture: Why I Stopped Fighting with Specificity",
-    excerpt:
-      "After months of specificity wars and !important abuse, I finally sat down with BEM, CSS Modules, and utility-first methodologies. Here's what actually stuck and why.",
-    category: "Dev" as Category,
-    date: "2024-12-05",
-    readTime: "4 min read",
-    published: true,
-  },
-  {
-    id: 5,
-    title: "Understanding React Query: No More useEffect for Data Fetching",
-    excerpt:
-      "I resisted using React Query for months. Once I understood what it was actually solving — server state vs. client state — I couldn't imagine going back to manual fetch + useEffect patterns.",
-    category: "Dev" as Category,
-    date: "2024-11-20",
-    readTime: "6 min read",
-    published: true,
-  },
-  {
-    id: 6,
-    title: "On Vibecoding: When Intuition Meets Engineering",
-    excerpt:
-      "There's a moment in development where you're no longer just following a tutorial or copying a pattern — you're feeling your way through the problem. I call this vibecoding, and it's worth cultivating.",
-    category: "Dev" as Category,
-    date: "2024-10-14",
-    readTime: "5 min read",
-    published: true,
-  },
-];
+const CATEGORIES = ["All", "Dev", "Notes"] as const;
+type Category = (typeof CATEGORIES)[number];
 
 export default function Blog() {
-  const [activeCategory, setActiveCategory] = useState<Category>("All");
+  const [category, setCategory] = useState<Category>("All");
+  const shown = posts.filter((p) => p.published && (category === "All" || p.category === category));
 
-  const filtered =
-    activeCategory === "All"
-      ? staticPosts
-      : staticPosts.filter((p) => p.category === activeCategory);
+  useEffect(() => {
+    document.title = "Notes · Kutluhan Gül";
+  }, []);
 
   return (
-    <div className="mx-auto min-h-screen max-w-[860px] px-6 pt-36 pb-28 md:px-10">
-      <Reveal>
-        <div className="mb-10 flex items-baseline gap-5">
-          <span className="label-mono text-[11px] text-brass">Nº 10</span>
-          <span aria-hidden className="h-px flex-1 bg-cream/15" />
-          <span className="label-mono text-[11px] text-dim">The Reading Room</span>
+    <NotebookPage>
+      <PageHead label="Notes" title="From the margins.">
+        The journey, technical notes and project breakdowns.
+      </PageHead>
+
+      <div className="nb-page-gutter pb-[clamp(48px,10svh,120px)]">
+        <div className="flex flex-wrap gap-2 border-y border-nb-rule py-5" role="group" aria-label="Category">
+          {CATEGORIES.map((c) => (
+            <button key={c} type="button" className="nb-chip nb-focus" aria-pressed={category === c} onClick={() => setCategory(c)}>
+              {c}
+            </button>
+          ))}
         </div>
-        <h1 className="font-display text-[clamp(2.6rem,6.5vw,5rem)] leading-[1.02] font-medium tracking-tight">
-          Blog &amp; <em className="wonk text-brass italic">Notes</em>.
-        </h1>
-        <p className="mt-6 max-w-xl leading-relaxed font-light text-dim">
-          Sharing my journey, technical notes, and project breakdowns.
-        </p>
-      </Reveal>
 
-      {/* Category filter */}
-      <div className="rule-double mt-14 flex flex-wrap gap-3 pt-8 pb-4">
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setActiveCategory(cat)}
-            className={`label-mono cursor-pointer border px-4 py-2 text-[9px] transition-colors ${
-              activeCategory === cat
-                ? "border-brass bg-brass text-ink"
-                : "border-cream/20 text-dim hover:border-brass/50 hover:text-brass"
-            }`}
-          >
-            {cat}
-          </button>
-        ))}
+        <div className="divide-y divide-nb-rule">
+          {shown.map((post) => (
+            <Entry key={post.id} post={post} />
+          ))}
+        </div>
       </div>
+    </NotebookPage>
+  );
+}
 
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={activeCategory}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          transition={{ duration: 0.35 }}
-          className="mt-12 space-y-16"
-        >
-          {filtered.length === 0 ? (
-            <p className="label-mono py-20 text-center text-[10px] text-dim">
-              No posts in this category yet.
-            </p>
-          ) : (
-            filtered.map((post) => (
-              <article
-                key={post.id}
-                className="group border-b border-cream/10 pb-16 last:border-0"
-              >
-                <div className="mb-5 flex flex-wrap items-center gap-4">
-                  <span className="label-mono border border-brass/40 px-2.5 py-1 text-[8px] text-brass">
-                    {post.category}
-                  </span>
-                  <span className="label-mono text-[9px] text-dim">
-                    {new Date(post.date).toLocaleDateString("en-US", {
-                      year: "numeric",
-                      month: "long",
-                      day: "numeric",
-                    })}
-                  </span>
-                  <span className="label-mono text-[9px] text-dim/60">{post.readTime}</span>
-                </div>
-                <h2 className="mb-5 font-display text-3xl leading-snug font-medium tracking-tight transition-colors group-hover:text-brass md:text-4xl">
-                  {post.title}
-                </h2>
-                <div className="space-y-4 leading-relaxed font-light text-cream/70">
-                  {post.excerpt}
-                </div>
-                {/* "Read More" — Yazı henüz hazır değil, yakında eklenecek */}
-                <span className="label-mono mt-7 inline-block cursor-not-allowed border-b border-cream/10 pb-1 text-[9px] text-dim/50 select-none">
-                  Full story — coming soon
-                </span>
-              </article>
-            ))
-          )}
-        </motion.div>
-      </AnimatePresence>
-    </div>
+function Entry({ post }: { post: Post }) {
+  return (
+    <article id={`post-${post.id}`} className="grid scroll-mt-6 gap-x-12 gap-y-4 py-12 lg:grid-cols-[14rem_minmax(0,1fr)]">
+      <p className="text-sm text-nb-label">
+        {post.category} · {dayMonthYear(post.date)}
+        <br />
+        <span className="text-nb-muted">{post.readTime}</span>
+      </p>
+      <div className="max-w-[46rem]">
+        <h2 className="text-[clamp(1.4rem,1rem+1.2vw,2.1rem)] leading-tight font-bold tracking-[-0.01em]">{post.title}</h2>
+        <div className="nb-body mt-5 space-y-4 [&_li]:leading-[1.9] [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-6">{post.excerpt}</div>
+        {typeof post.excerpt === "string" && <p className="mt-6 text-sm text-nb-label">Full story soon.</p>}
+      </div>
+    </article>
   );
 }

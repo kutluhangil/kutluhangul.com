@@ -1,92 +1,111 @@
 <div align="center">
 
-<img src="docs/media/hero.svg" alt="kutluhangul.com — a grand hotel facade where the sun sets, windows light up and the neon VACANCY sign flickers on, beside the live Workshop list" width="100%">
+<img src="docs/media/hero.svg" alt="K.Gül — a portfolio written like a notebook: a typed headline, a highlighter stroke and live sites stacking up as cards" width="100%">
 
 <p>
-  <a href="https://www.kutluhangul.com/"><img alt="Live" src="https://img.shields.io/badge/live-kutluhangul.com-c9a24a?style=for-the-badge&labelColor=0b0907"></a>
-  <img alt="React" src="https://img.shields.io/badge/React-TypeScript-ff4f6e?style=for-the-badge&labelColor=0b0907">
-  <img alt="Framer Motion" src="https://img.shields.io/badge/Framer%20Motion-day%20%2F%20night-6fa8a0?style=for-the-badge&labelColor=0b0907">
-  <img alt="GitHub API" src="https://img.shields.io/badge/GitHub%20API-live-c9a24a?style=for-the-badge&labelColor=0b0907">
+  <a href="https://www.kutluhangul.com/"><img alt="Live" src="https://img.shields.io/badge/live-kutluhangul.com-ffae21?style=for-the-badge&labelColor=14100c"></a>
+  <img alt="React" src="https://img.shields.io/badge/React%2018-TypeScript-b4332a?style=for-the-badge&labelColor=14100c">
+  <img alt="Motion" src="https://img.shields.io/badge/Motion-scroll%20deck-5a9a4e?style=for-the-badge&labelColor=14100c">
+  <img alt="GitHub" src="https://img.shields.io/badge/GitHub-synced-ffae21?style=for-the-badge&labelColor=14100c">
 </p>
 
-<p><em>My personal portfolio, themed as a grand hotel. It lives in one of two worlds<br>
-and flips between them with a full sunrise and sunset animation.</em></p>
+<p><em>My portfolio, written like a notebook: one typewriter face on paper, a highlighter and a rubber stamp.<br>
+Every site I have shipped is a card in the deck, and every repository has its own case file. GitHub keeps both up to date.</em></p>
 
-<a href="https://www.kutluhangul.com/"><img src="docs/screenshots/01-hero-night.png" alt="The lobby at night with the neon vacancy sign" width="100%"></a>
+<a href="https://www.kutluhangul.com/"><img src="docs/screenshots/01-hero.webp" alt="The hero: a pencil portrait, the typed headline and the experience badges" width="100%"></a>
 
 </div>
 
 <img src="docs/media/divider.svg" width="100%" alt="">
 
-## Two worlds
+## A portfolio that keeps itself current
 
-- **Night**: the lobby after midnight. Ink black, brass lamplight and a flickering neon *VACANCY* sign.
-- **Day**: the morning terrace. Sun-bleached linen, espresso ink and the same sign with the power off.
+A portfolio goes stale the week after it ships. This one reads my GitHub instead of a hand-written list:
 
-Toggle the light and the sun really rises or sets across the screen: stars switch on, a crescent moon climbs, birds cross at dawn, while the theme swaps underneath.
+- A **public repo** becomes a **case file**: what it is for (the repo description), what it is built with (the language mix), its README, its latest commits.
+- A public repo **with a homepage** also becomes a **card in the deck**, with a screenshot of the live site.
+- Updating a repo updates its card and its file. Nobody has to redeploy the site.
+
+> GitHub is the single source of truth. The only hand-kept file is `client/src/data/projects.overrides.ts`: what to hide, what to show first, a name or link to correct.
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/01-hero-night.png" alt="Night"></td>
-    <td width="50%"><img src="docs/screenshots/03-hero-day.png" alt="Day"></td>
+    <td width="33%"><img src="docs/screenshots/02-deck.webp" alt="The deck of live sites"></td>
+    <td width="33%"><img src="docs/screenshots/03-files.webp" alt="The case files index"></td>
+    <td width="33%"><img src="docs/screenshots/04-case-file.webp" alt="One case file"></td>
   </tr>
   <tr>
-    <td align="center"><code>night</code> · the lobby</td>
-    <td align="center"><code>day</code> · the terrace</td>
+    <td align="center"><code>/#work</code> · live sites stack as you scroll</td>
+    <td align="center"><code>/#files</code> · search, filter, sort every repo</td>
+    <td align="center"><code>/work/:slug</code> · README, stack and commits</td>
   </tr>
 </table>
 
 <img src="docs/media/divider.svg" width="100%" alt="">
 
-## What's on the site
+## Features
 
-| Section | |
+| | |
 |---|---|
-| **The Lobby** | The hero with the live neon sign, a skills marquee and the full story. |
-| **Case Studies** | Featured projects in scrubbable modals, so you can tour each app without leaving the page. |
-| **The Workshop** | Every public repo, pulled live from the GitHub API on each visit. No redeploy needed. |
-| **Credentials** | The GoIT Full Stack certificate, framed and downloadable. |
-| **Blog, Now and Uses** | Writing, current focus and the daily toolkit, in the hotel's voice. |
-| **The Guest Book** | A contact form and a live LinkedIn feed. |
-
-<table>
-  <tr>
-    <td width="33%"><img src="docs/screenshots/04-workshop.png" alt="The Workshop"></td>
-    <td width="33%"><img src="docs/screenshots/05-logbook.png" alt="The logbook"></td>
-    <td width="33%"><img src="docs/screenshots/06-case-file.png" alt="A case file"></td>
-  </tr>
-</table>
+| **Notebook hero** | A greeting types itself, then docks into the ruled nav. The headline gets a marker stroke, the portrait is a pencil sketch made from a photo, and a red rubber stamp sits beside it. |
+| **Experience badges** | Hotels, Amazon and ReBuildReBreak open a small card with the role and the years. |
+| **The deck** | Every live site as a full-width card that stacks as you scroll. Only the cards near the viewport are rendered. |
+| **Phone screenshots** | On small screens the cards switch to a portrait shot of each site, taken at 390 × 780. |
+| **Case files** | Every public repo in one searchable drawer, with live/code-only and language filters and three sort orders. |
+| **Case file page** | Facts (repo, status, started, last push, license, stars, topics), a language bar, the rendered README and the latest commits. |
+| **README rendering** | Raw HTML is allowed through a sanitizer. Relative images go through jsDelivr, so SVG heroes draw. |
+| **About and path** | The story, a taped photo, live counts, the path from 2009 to today, and the GoIT team projects. |
+| **Toolkit and credentials** | Four groups of tools, and the GoIT certificate as an index card. |
+| **Notes, Now, Uses** | Writing, current focus and the desk, all in the same notebook. |
+| **Contact** | A form that posts to Web3Forms and falls back to the email address if sending fails. |
+| **Live presence** | The footer shows how many people are reading right now and the total visits. |
+| **Old links** | `/workshop` and `/workshop/:name` redirect to the case files. |
 
 <img src="docs/media/divider.svg" width="100%" alt="">
 
-## Rooms
+## How the data moves
 
-| Route | Room |
+```mermaid
+flowchart LR
+  GH[(GitHub API<br/>kutluhangil)] -->|every 30 min, CDN-cached| P[api/projects]
+  GH -->|README · languages · commits, 1 h| R[api/repo]
+  GH -->|on every build| S[script/sync-projects.ts]
+  S --> SNAP[projects.snapshot.json<br/>first paint]
+  S --> FILES[public/files/*.json<br/>case file fallback]
+  S --> MAP[sitemap.xml]
+  SRV[home server<br/>nightly Playwright] --> SHOTS[shots.kutluhangil.dev<br/>index.json + WebP]
+  P --> SITE[the site]
+  R --> SITE
+  SNAP --> SITE
+  FILES --> SITE
+  SHOTS --> SITE
+```
+
+| Layer | What it does |
 |---|---|
-| `/` | The lobby: hero, story, statistics, timeline, skills, case studies, gallery, testimonials, credentials, guest book |
-| `/workshop` · `/workshop/:name` | Every public repo, fetched live from the GitHub API, with a page per repo |
-| `/blog` | Writing, served from the site's own API |
+| `api/projects.ts` | Live repo list, trimmed to the fields the site uses. Cached at the edge for 30 minutes, so a new repo shows up within half an hour. |
+| `api/repo.ts` | One repo's README, language bytes and last six commits. Cached for an hour and served stale for a week while it refreshes. |
+| `script/sync-projects.ts` | Runs before every build. Writes the snapshot (first paint and offline fallback), the per-repo detail files when a GitHub token is around, and the sitemap. With `--snap` it also screenshots the live sites. |
+| `deploy/shots` | A Docker job on my home server that screenshots every live site each night at 03:30, desktop and phone, and serves them through Cloudflare Tunnel with a content-hash index. |
+| Fallbacks | Server shot → the copy shipped with the build → a remote screenshot service. Live API → the built snapshot. |
+
+<img src="docs/media/divider.svg" width="100%" alt="">
+
+## Pages
+
+| Route | Page |
+|---|---|
+| `/` | Hero, the deck, case files, about and path, toolkit, credentials, notes, contact |
+| `/work/:slug` | One repository's case file |
+| `/blog` | Notes, filterable by category |
 | `/now` | What I am focused on right now |
-| `/uses` | The daily toolkit |
-
-<img src="docs/media/divider.svg" width="100%" alt="">
-
-## Behind the front desk
-
-| Piece | Detail |
-|---|---|
-| **Live presence** | A serverless `api/presence` keeps each visitor's heartbeat in an Upstash Redis sorted set, evicts stale ones, and counts total views, so the lobby can say how many guests are in right now. |
-| **Content API** | An Express server with Drizzle ORM on Postgres serves blog posts and the Now page, and stores contact messages (`posts`, `now_content`, `messages`). |
-| **Forms** | The contact form and the newsletter post to Web3Forms; the access key is a public form key by design. |
-| **GitHub** | Profile stats and the Workshop list come straight from the GitHub API on each visit. |
-| **Copy in one file** | Every visible string lives in `client/src/data/content.ts`; components never hold text. |
-| **Feel** | Page transitions, a custom cursor, reveal-on-scroll sections, film grain and the neon sign component. |
+| `/uses` | Hardware, editor, shipping and stack |
 
 <img src="docs/media/divider.svg" width="100%" alt="">
 
 ## Türkçe özet
 
-**kutluhangul.com**, büyük bir otel temasıyla tasarlanmış kişisel portfolyo sitem. Gece lobisi ile sabah terası arasında, güneşin gerçekten doğup battığı bir animasyonla geçiş yapıyor. Öne çıkan projeler, GitHub'dan her ziyarette canlı çekilen tüm depolar, sertifikalar, yazılar ve iletişim formu burada. Tüm metinler tek bir içerik dosyasından yönetiliyor.
+**kutluhangul.com**, defter temalı kişisel portfolyo sitem: daktilo yazısı, kâğıt dokusu, fosforlu kalem ve kırmızı mühür. Yayındaki her sitem kaydırdıkça üst üste dizilen bir kart, her açık depom da arama ve filtreyle gezilebilen bir proje dosyası olarak görünüyor. Proje dosyasında README, dil oranları ve son commit'ler var. Veri doğrudan GitHub'dan geliyor: yeni bir repo açıp homepage eklediğimde site kendiliğinden güncelleniyor. Sitelerin ekran görüntülerini her gece ev sunucumdaki bir Docker işi alıyor.
 
 <img src="docs/media/divider.svg" width="100%" alt="">
 
@@ -94,16 +113,35 @@ Toggle the light and the sun really rises or sets across the screen: stars switc
 
 ```sh
 npm install
-PORT=3000 npm run dev     # port 5000 may be taken by AirPlay on macOS
-npm run check             # tsc
-npm run db:push           # Drizzle schema → Postgres
-npm run build
+PORT=5180 npm run dev          # Express + Vite, serves /api/projects and /api/repo too
+npm run check                  # tsc
+npm run build                  # sync from GitHub, then build client and server
+
+npm run projects:sync          # refresh snapshot, case file details, sitemap
+npm run projects:snap          # + screenshot new or updated sites into client/public/projects
+npm run projects:snap -- --force   # re-shoot every site
+
+deploy/shots/deploy.sh         # build and start the screenshot job on the home server
+deploy/shots/deploy.sh --now   # + shoot every site right away
 ```
 
-All site copy lives in `client/src/data/content.ts`: edit that one file to change text, never the components.
+Environment variable names: `VITE_WEB3FORMS_KEY` (contact form, a public form key), `GITHUB_TOKEN` (optional, raises GitHub's rate limit), `KV_REST_API_URL` and `KV_REST_API_TOKEN` (presence counter).
+
+```
+api/                    Vercel functions: projects, repo, presence
+client/src/
+  components/notebook/  every section of the notebook
+  components/ui/        henry.tsx (hero), scroll-stacking-cards.tsx (deck)
+  data/                 content.ts (all copy), posts.tsx, projects.overrides.ts, projects.snapshot.json
+  lib/projects.ts       GitHub repo → case file → deck card
+  pages/                Home, CaseFile, Blog, Now, Uses
+client/public/          hero art, screenshots, case file fallbacks, sitemap
+deploy/shots/           the nightly screenshot service (Docker + Cloudflare Tunnel)
+script/                 sync-projects.ts, shots.ts, github.ts, build.ts
+```
 
 <div align="center">
 <br>
 <a href="https://github.com/kutluhangil"><img src="docs/media/signature.svg" width="100%" alt="Built by kutluhangil"></a>
-<sub>From front desk to front-end · the lights are always on · the banner is an illustration of the site.</sub>
+<sub>Courier Prime on paper · the banner is an illustration of the site, its card names are examples.</sub>
 </div>

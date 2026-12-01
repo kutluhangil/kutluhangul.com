@@ -3,7 +3,7 @@
  * Edit this file — never the components — to change content.
  */
 
-// Flip to false when you land a job: the lobby sign switches to "NO VACANCY".
+// Flip to false when you land a job: the status line and the contact label change.
 export const AVAILABLE_FOR_WORK = true
 
 export const profile = {
@@ -17,12 +17,6 @@ export const profile = {
   linkedin: 'https://linkedin.com/in/kutluhangil',
 }
 
-export const stats = [
-  { value: '2.5+', label: 'years in tech' },
-  { value: '10+', label: 'projects built' },
-  { value: '8+', label: 'years of professional experience' },
-  { value: '∞', label: 'coffee consumed' },
-]
 
 export const story = [
   'I spent eight years in rooms where the customer is always present — hotel front desks in Park City and Istanbul, then two and a half years at Amazon untangling marketplace problems for sellers across Europe. Service teaches you to read people fast, stay calm under pressure, and never ship a sloppy experience.',
@@ -102,6 +96,7 @@ export const itinerary: Stop[] = [
   },
 ]
 
+/** GoIT team projects, listed under the path on the home page. */
 export type Project = {
   id: string
   title: string
@@ -112,8 +107,6 @@ export type Project = {
   highlights: string[]
   role?: string
   tech: string[]
-  cover: string
-  shots: string[]
   links: { github?: string; live?: string }
 }
 
@@ -139,13 +132,6 @@ export const projects: Project[] = [
     role:
       'I owned the transaction CRUD and modal logic: the floating add button, ModalAddTransaction, AddTransactionForm (react-hook-form + Yup) and the automatic balance synchronization system.',
     tech: ['React 18', 'Redux Toolkit', 'React Router', 'react-hook-form', 'Yup', 'Chart.js', 'Axios', 'Vite'],
-    cover: '/images/projects/covers/moneyguard.png',
-    shots: [
-      '/images/projects/moneyguard/1.jpg',
-      '/images/projects/moneyguard/2.jpg',
-      '/images/projects/moneyguard/3.jpg',
-      '/images/projects/moneyguard/4.jpg',
-    ],
     links: { github: 'https://github.com/kutluhangil' },
   },
   {
@@ -168,14 +154,6 @@ export const projects: Project[] = [
     ],
     role: 'Full-stack team project on the GoIT Node.js track — frontend features and REST endpoints.',
     tech: ['React 19', 'Redux Toolkit', 'Node.js', 'Express', 'MongoDB', 'JWT', 'Swagger UI', 'Axios', 'Vite'],
-    cover: '/images/projects/covers/slimmoms.png',
-    shots: [
-      '/images/projects/slimmoms/1.jpg',
-      '/images/projects/slimmoms/2.jpg',
-      '/images/projects/slimmoms/3.jpg',
-      '/images/projects/slimmoms/4.jpg',
-      '/images/projects/slimmoms/5.jpg',
-    ],
     links: {
       github: 'https://github.com/goit-nodejs-project/slim-moms',
       live: 'https://goit-slim-moms.vercel.app/',
@@ -202,8 +180,6 @@ export const projects: Project[] = [
     role:
       'Group project in the GoIT program — I built the footer and the team modal, and wired their responsive integration with the rest of the app.',
     tech: ['HTML5', 'CSS3', 'Vanilla JS (ES6+)', 'Vite', 'TMDB API', 'Git & GitHub'],
-    cover: '/images/projects/covers/cinemania.png',
-    shots: ['/images/projects/cinemania.jpg'],
     links: {
       github: 'https://github.com/kutluhangil',
       live: 'https://january-javascript-project.github.io/cinemania/',
@@ -229,8 +205,6 @@ export const projects: Project[] = [
     role:
       'Team project — I delivered the complete footer section; we collaborated through GitHub branches, pull requests and Trello.',
     tech: ['HTML5', 'CSS3', 'Flexbox & Grid', 'Figma', 'Git & GitHub'],
-    cover: '/images/projects/covers/focusframe.png',
-    shots: ['/images/projects/focusframe.png'],
     links: {
       github: 'https://github.com/kutluhangil/goit-focusframe-project',
       live: 'https://kutluhangil.github.io/goit-focusframe-project/',
@@ -238,101 +212,181 @@ export const projects: Project[] = [
   },
 ]
 
-export const marqueeSkills = [
-  'React',
-  'TypeScript',
-  'JavaScript',
-  'Node.js',
-  'Redux Toolkit',
-  'REST API',
-  'Express',
-  'MongoDB',
-  'HTML / CSS',
-  'Tailwind CSS',
-  'Git & GitHub',
-  'Prompt Engineering',
-  'Vibecoding',
-]
 
-export const amenities: { heading: string; sub: string; items: string[] }[] = [
+export const toolkit: { heading: string; sub: string; items: string[] }[] = [
   {
-    heading: 'Front of House',
-    sub: 'what the guest sees',
-    items: ['React & React Router', 'TypeScript', 'JavaScript (ES6+)', 'Redux Toolkit', 'HTML5 / CSS3', 'Tailwind CSS', 'Framer Motion', 'React Query'],
+    heading: 'Front end',
+    sub: 'what people see',
+    items: ['React & Next.js', 'TypeScript', 'Tailwind CSS', 'Motion & GSAP', 'Three.js / R3F', 'TanStack Query', 'Astro', 'Vite'],
   },
   {
-    heading: 'Back of House',
+    heading: 'Back end',
     sub: 'where the work happens',
-    items: ['Node.js', 'Express', 'REST API design', 'PostgreSQL', 'MongoDB', 'Drizzle ORM', 'JWT authentication'],
+    items: ['Node.js & Express', 'Supabase', 'PostgreSQL', 'MongoDB', 'Drizzle ORM', 'REST API design', 'Go (small services)'],
   },
   {
-    heading: 'Housekeeping',
-    sub: 'kept spotless, always',
-    items: ['Git & GitHub flow', 'VS Code', 'Vite', 'Postman', 'Figma → pixel-perfect', 'W3C validation', 'npm'],
+    heading: 'Apps & ops',
+    sub: 'off the browser',
+    items: ['Flutter', 'SwiftUI', 'Docker', 'Cloudflare Tunnel', 'Tailscale', 'GitHub Actions', 'Vercel', 'Playwright & Vitest'],
   },
   {
-    heading: 'Concierge',
-    sub: 'special requests welcome',
-    items: ['Prompt engineering', 'AI-assisted workflows', 'Vibecoding, responsibly', 'Clean UI sensibility', 'English — professional', 'Turkish — native'],
+    heading: 'Ways of working',
+    sub: 'carried over from service',
+    items: ['Plan first, ship in phases', 'AI-assisted, human-reviewed', 'Figma → pixel-perfect', 'Accessible by default', 'English — professional', 'Turkish — native'],
   },
 ]
 
-export const testimonials = [
+
+
+
+// ——— /now and /uses ———
+
+export const now = {
+  updated: 'December 2026',
+  items: [
+    {
+      label: 'Building',
+      text: 'Perde, a film archive that turns a folder of films into a cinema, is out as v0.1.0 for macOS, Linux and Windows. Pulse watches my home server from the menu bar. Lunula and Silicon Duel are on the bench, and this site was rebuilt from scratch as a notebook.',
+    },
+    {
+      label: 'Focus',
+      text: AVAILABLE_FOR_WORK
+        ? 'Looking for a full-time developer role, and open to freelance work. I plan before I build, ship in phases and keep things running after launch. If that sounds useful, write to me.'
+        : 'Heads down on the current role. Not taking new work for now.',
+    },
+    {
+      label: 'Running',
+      text: 'A 2012 Mac mini in the corner runs Ubuntu Server and Docker. The sites I host myself go out through Cloudflare Tunnel; the screenshots on this page are taken there every night.',
+    },
+    {
+      label: 'Reading',
+      text: '“The Pragmatic Programmer” by David Thomas & Andrew Hunt, with “Clean Code” in parallel. Both keep reshaping how I think about code quality.',
+    },
+    {
+      label: 'Listening',
+      text: 'Ambient electronic and post-rock for deep work: Ólafur Arnalds and 65daysofstatic. Lo-fi hip-hop for lighter tasks.',
+    },
+    {
+      label: 'Location',
+      text: 'Istanbul, Türkiye. Open to remote work worldwide and on-site roles in Türkiye.',
+    },
+  ],
+}
+
+export const uses: { heading: string; sub: string; items: { name: string; note: string; url?: string }[] }[] = [
   {
-    quote:
-      'Kutluhan brings a rare combination of technical precision and creative thinking. His attention to detail in both code quality and visual design consistently raised the bar for our team.',
-    author: 'Deniz Yılmaz',
-    role: 'Team Lead · GoIT Full Stack Program',
+    heading: 'Hardware',
+    sub: 'the desk itself',
+    items: [
+      { name: 'Mac mini (Apple M6, 32 GB)', note: 'Primary machine' },
+      { name: 'Mac mini 2012, Ubuntu Server', note: 'Home server: Docker, Portainer, Cockpit' },
+      { name: 'External monitor', note: 'For the extra workspace' },
+      { name: 'Mechanical keyboard', note: 'Daily driver' },
+    ],
   },
   {
-    quote:
-      'Working with Kutluhan during our Cinemania project was seamless. He owned his features independently, communicated clearly, and delivered pixel-perfect results every sprint.',
-    author: 'Alina Marchenko',
-    role: 'Frontend Developer · Cinemania Team',
+    heading: 'Editor & AI',
+    sub: 'where the code gets written',
+    items: [
+      { name: 'VS Code', note: 'Primary editor', url: 'https://code.visualstudio.com' },
+      { name: 'Claude Code', note: 'Inside VS Code, one window per project', url: 'https://claude.com/claude-code' },
+      { name: 'Codex & Antigravity', note: 'Second opinions' },
+      { name: 'LM Studio', note: 'Local models', url: 'https://lmstudio.ai' },
+    ],
   },
   {
-    quote:
-      "Kutluhan's problem-solving approach impressed me throughout our collaboration. He doesn't just fix bugs — he understands the root cause and prevents the next three.",
-    author: 'Mykola Hrytsenko',
-    role: 'Fullstack Developer · GoIT Cohort',
+    heading: 'Shipping',
+    sub: 'from commit to address',
+    items: [
+      { name: 'GitHub', note: 'Every project starts as a repo', url: 'https://github.com' },
+      { name: 'Docker', note: 'Everything on the home server runs in containers' },
+      { name: 'Cloudflare Tunnel', note: 'Public addresses without open ports', url: 'https://www.cloudflare.com/products/tunnel/' },
+      { name: 'Tailscale', note: 'Private access to the server', url: 'https://tailscale.com' },
+      { name: 'Vercel & GitHub Pages', note: 'Static sites and serverless functions' },
+    ],
+  },
+  {
+    heading: 'Stack',
+    sub: 'the house blend',
+    items: [
+      { name: 'React, Next.js & TypeScript', note: 'Front end of choice' },
+      { name: 'Tailwind CSS', note: 'Styling' },
+      { name: 'Supabase & Node.js', note: 'Back end' },
+      { name: 'Flutter & SwiftUI', note: 'Apps' },
+      { name: 'Figma', note: 'Design and prototypes', url: 'https://figma.com' },
+    ],
   },
 ]
 
-export const featuredPosts = [
-  {
-    id: 1,
-    title: 'From Operations to Code: My Career Transition Story',
-    excerpt:
-      "After 8+ years in hospitality and logistics, making the decision to pivot into software development was the most deliberate choice I've made.",
-    category: 'Notes',
-    date: '2025-03-15',
-  },
-  {
-    id: 2,
-    title: 'Building Cinemania: Lessons from My First Team Project',
-    excerpt:
-      'Working in a team of 5 across different timezones taught me more about real-world development than any solo project.',
-    category: 'Dev',
-    date: '2025-02-28',
-  },
-  {
-    id: 3,
-    title: 'CSS Architecture: Why I Stopped Fighting with Specificity',
-    excerpt:
-      "After months of !important abuse, I finally understood BEM and utility-first CSS. Here's what actually made it click.",
-    category: 'Dev',
-    date: '2024-12-05',
-  },
-]
+// ——— Notebook redesign (home page) ———
 
-export const navLinks = [
-  { href: '/', label: 'Home', isRoute: true },
-  { href: '/#about', label: 'About', isRoute: false },
-  { href: '/#projects', label: 'Projects', isRoute: false },
-  { href: '/workshop', label: 'GitHub', isRoute: true },
-  { href: '/#certificate', label: 'Certificate', isRoute: false },
-  { href: '/blog', label: 'Blog & Notes', isRoute: true },
-  { href: '/now', label: 'Now', isRoute: true },
-  { href: '/uses', label: 'Uses', isRoute: true },
-  { href: '/#contact', label: 'Contact', isRoute: false },
-]
+export type Experience = {
+  label: string
+  role: string
+  period: string
+  chip: string
+  dot: string
+}
+
+export const notebook = {
+  greeting: 'Hi, I’m Kutluhan.',
+  label: 'Who am I',
+  status: AVAILABLE_FOR_WORK ? 'Open to full-time roles & freelance' : 'Heads down, building',
+  experience: {
+    hotels: {
+      label: 'Hotels',
+      role: 'Guest service · Radisson Blu, Crowne Plaza, Park City resorts',
+      period: '2013 – 2022',
+      chip: 'bg-nb-tag-studio',
+      dot: 'bg-nb-dot-studio',
+    },
+    amazon: {
+      label: 'Amazon',
+      role: 'Senior Selling Partner Support Associate',
+      period: '2022 – 2024',
+      chip: 'bg-nb-tag-startup',
+      dot: 'bg-nb-dot-startup',
+    },
+    studio: {
+      label: 'ReBuildReBreak',
+      role: 'Independent full stack studio',
+      period: '2024 – Present',
+      chip: 'bg-nb-tag-freelance',
+      dot: 'bg-nb-dot-freelance',
+    },
+  } satisfies Record<string, Experience>,
+  work: {
+    label: 'Work',
+    intro:
+      'Every card is a real front page, screenshotted from the live site. The deck reads my GitHub on its own: a public repo with a homepage shows up here, and an update to the repo updates its card.',
+  },
+  files: {
+    intro:
+      'The deck shows what is live. This is the whole drawer: every public repository with what it is for, what it is built with and when it last moved. Open a file for the README, the language mix and the latest commits.',
+  },
+  about: {
+    label: 'About · the story so far',
+  },
+  path: {
+    label: 'Path · 2009 — today',
+    intro: 'Hotels on two continents, Amazon’s seller support desk, then a deliberate jump into software. The order matters: each stop taught something the next one needed.',
+  },
+  team: {
+    label: 'Team projects · GoIT years',
+  },
+  toolkit: {
+    label: 'Toolkit',
+    intro: 'What I reach for today. The case files above show where each of these has been used in earnest.',
+  },
+  certificate: {
+    label: 'Credentials',
+    body: 'Ten months and 700+ hours of training across front end and back end: HTML5, CSS3, JavaScript (ES6+), React, Node.js, MongoDB, TypeScript and REST APIs, with 36 graded assignments and four team projects.',
+  },
+  notes: {
+    label: 'Notes',
+  },
+  contact: {
+    title: 'Write to me.',
+    note: 'A role, a project, or a question about something on this page — I answer every email.',
+  },
+}

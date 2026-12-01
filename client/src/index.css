@@ -3,240 +3,119 @@
 @tailwind utilities;
 
 /* ============================================================
-   THE GRAND HOTEL — day & night
-   Night: brass lamplight, neon vacancy sign, deep ink lobby.
-   Day:   sun-bleached linen, espresso ink, the morning terrace.
-   Same hotel. The light changes everything.
+   THE NOTEBOOK — one typewriter face on paper. Plan: docs/redesign-plan.md
+   Palette lives in tailwind.config.ts (`nb.*`); Henry's hero keeps its own copy.
    ============================================================ */
 
 @layer base {
   :root {
-    /* ——— DAY ——— */
-    --ink: 242 234 215;        /* sun-bleached linen */
-    --ink-2: 233 222 196;
-    --ink-3: 221 206 171;
-    --cream: 43 32 19;         /* espresso ink */
-    --dim: 122 106 80;
-    --brass: 141 90 33;        /* antique bronze */
-    --bright: 107 66 17;
-    --wine: 161 67 52;
-
-    --font-display: 'Fraunces', Georgia, serif;
-    --font-body: 'Schibsted Grotesk', system-ui, sans-serif;
-    --font-mono: 'Spline Sans Mono', ui-monospace, monospace;
-    --font-sans: 'Schibsted Grotesk', system-ui, sans-serif;
-    --font-serif: 'Fraunces', Georgia, serif;
-
-    /* legacy shadcn vars (toaster, tooltip) mapped to the hotel palette */
-    --background: 40 51% 90%;
-    --foreground: 30 39% 12%;
-    --card: 41 45% 84%;
-    --card-foreground: 30 39% 12%;
-    --card-border: 33 28% 70%;
-    --popover: 41 45% 84%;
-    --popover-foreground: 30 39% 12%;
-    --popover-border: 33 28% 70%;
-    --primary: 32 62% 34%;
-    --primary-foreground: 40 51% 92%;
-    --primary-border: hsl(32 62% 28%);
-    --secondary: 39 40% 80%;
-    --secondary-foreground: 30 39% 12%;
-    --secondary-border: hsl(33 28% 70%);
-    --muted: 39 40% 80%;
-    --muted-foreground: 33 21% 40%;
-    --muted-border: hsl(33 28% 70%);
-    --accent: 32 62% 34%;
-    --accent-foreground: 40 51% 92%;
-    --accent-border: hsl(32 62% 28%);
-    --destructive: 8 51% 42%;
-    --destructive-foreground: 40 51% 92%;
-    --destructive-border: hsl(8 51% 36%);
-    --border: 33 28% 68%;
-    --input: 33 28% 60%;
-    --ring: 32 62% 34%;
-    --radius: 0rem;
-  }
-
-  .dark {
-    /* ——— NIGHT ——— */
-    --ink: 14 12 9;            /* lobby after midnight */
-    --ink-2: 21 18 13;
-    --ink-3: 30 26 18;
-    --cream: 235 226 207;
-    --dim: 156 144 128;
-    --brass: 201 165 87;
-    --bright: 236 202 124;
-    --wine: 161 67 52;
-
-    --background: 36 22% 5%;
-    --foreground: 43 41% 87%;
-    --card: 38 24% 7%;
-    --card-foreground: 43 41% 87%;
-    --card-border: 42 25% 18%;
-    --popover: 38 24% 7%;
-    --popover-foreground: 43 41% 87%;
-    --popover-border: 42 25% 18%;
-    --primary: 41 51% 56%;
-    --primary-foreground: 36 22% 5%;
-    --primary-border: hsl(41 51% 48%);
-    --secondary: 40 25% 12%;
-    --secondary-foreground: 43 41% 87%;
-    --secondary-border: hsl(42 25% 20%);
-    --muted: 40 25% 11%;
-    --muted-foreground: 38 12% 55%;
-    --muted-border: hsl(42 25% 20%);
-    --accent: 41 51% 56%;
-    --accent-foreground: 36 22% 5%;
-    --accent-border: hsl(41 51% 48%);
-    --destructive: 8 51% 48%;
-    --destructive-foreground: 43 41% 90%;
-    --destructive-border: hsl(8 51% 40%);
-    --border: 42 25% 18%;
-    --input: 42 25% 24%;
-    --ring: 41 51% 56%;
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
+    /* shadcn tokens, for the few ui-kit pieces that read them */
+    --background: 37 39% 92%;
+    --foreground: 34 17% 10%;
+    --card: 40 56% 96%;
+    --card-foreground: 34 17% 10%;
+    --popover: 40 56% 96%;
+    --popover-foreground: 34 17% 10%;
+    --primary: 34 17% 10%;
+    --primary-foreground: 37 39% 92%;
+    --secondary: 36 21% 84%;
+    --secondary-foreground: 34 17% 10%;
+    --muted: 36 21% 84%;
+    --muted-foreground: 32 13% 26%;
+    --accent: 36 100% 56%;
+    --accent-foreground: 34 17% 10%;
+    --destructive: 4 62% 44%;
+    --destructive-foreground: 37 39% 92%;
+    --border: 36 21% 75%;
+    --input: 36 21% 75%;
+    --ring: 34 17% 10%;
+    --radius: 0.75rem;
   }
 
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply bg-ink text-cream font-body antialiased;
-    /* day: morning sun pouring over the terrace */
-    background-image:
-      radial-gradient(ellipse 75% 55% at 50% -12%, rgb(255 248 224 / 0.85), transparent 70%),
-      radial-gradient(ellipse 55% 35% at 85% 0%, rgb(176 196 198 / 0.28), transparent 70%),
-      radial-gradient(ellipse 60% 40% at 50% 112%, rgb(141 90 33 / 0.10), transparent 70%);
-    background-attachment: fixed;
-  }
-
-  /* night: amber lamp pools above and below the lobby */
-  .dark body {
-    background-image:
-      radial-gradient(ellipse 80% 50% at 50% -10%, rgb(201 165 87 / 0.07), transparent 70%),
-      radial-gradient(ellipse 60% 40% at 50% 110%, rgb(201 165 87 / 0.04), transparent 70%);
+    @apply bg-nb-paper font-notebook text-nb-ink antialiased;
   }
 
   ::selection {
-    background: rgb(var(--brass));
-    color: rgb(var(--ink));
+    background: rgb(255 174 33 / 0.45);
+    color: #1f1b16;
   }
 
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: rgb(var(--brass) / 0.35) transparent;
-  }
-
-  :focus-visible {
-    outline: 1px solid rgb(var(--brass));
-    outline-offset: 3px;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display);
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-@layer utilities {
-  .label-mono {
-    font-family: var(--font-mono);
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
+@layer components {
+  .notebook {
+    @apply bg-nb-paper font-notebook text-nb-ink antialiased;
   }
 
-  .wonk {
-    font-variation-settings: 'SOFT' 50, 'WONK' 1;
+  .nb-page-gutter {
+    padding-inline: 20px;
+  }
+  @media (min-width: 640px) {
+    .nb-page-gutter { padding-inline: 40px; }
+  }
+  @media (min-width: 1024px) {
+    .nb-page-gutter { padding-inline: clamp(48px, 5.9vw, 112px); }
   }
 
-  /* double pinstripe rule, like the lines on hotel stationery */
-  .rule-double {
+  /* type scale shared by every section */
+  .nb-label {
+    @apply text-[clamp(0.8rem,0.75rem+0.2vw,0.95rem)] tracking-[0.08em] text-nb-label uppercase;
+  }
+  .nb-h2 {
+    @apply max-w-[22ch] text-[clamp(1.9rem,0.8rem+3vw,3.8rem)] leading-[1.12] font-bold tracking-[-0.02em];
+  }
+  .nb-body {
+    @apply text-[clamp(0.875rem,0.78rem+0.3vw,1.05rem)] leading-[2.15] text-nb-muted;
+  }
+  .nb-link {
+    @apply font-bold text-nb-ink underline decoration-nb-rule underline-offset-4 transition-colors hover:decoration-nb-ink;
+  }
+  .nb-focus {
+    @apply focus-visible:outline focus-visible:outline-[1.5px] focus-visible:outline-offset-4 focus-visible:outline-nb-ink;
+  }
+  /* a pill that reads like a label on an index card */
+  .nb-chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-nb-rule px-3.5 py-1.5 text-sm text-nb-muted transition-colors hover:border-nb-ink hover:text-nb-ink;
+  }
+  .nb-chip[aria-pressed='true'] {
+    @apply border-nb-ink bg-nb-ink text-nb-paper;
+  }
+  .nb-button {
+    @apply inline-flex items-center gap-2 rounded-full bg-nb-ink px-6 py-3 text-sm font-bold text-nb-paper transition-transform hover:-translate-y-0.5;
+  }
+  .nb-button-ghost {
+    @apply inline-flex items-center gap-2 rounded-full border border-nb-ink px-6 py-3 text-sm font-bold text-nb-ink transition-colors hover:bg-nb-ink hover:text-nb-paper;
+  }
+
+  /* the same two-layer paper grain as the hero */
+  .nb-sheet {
     position: relative;
-    border-top: 1px solid rgb(var(--cream) / 0.18);
+    isolation: isolate;
   }
-  .rule-double::after {
+  .nb-sheet::before {
     content: '';
     position: absolute;
-    top: 3px;
-    left: 0;
-    right: 0;
-    border-top: 1px solid rgb(var(--cream) / 0.1);
-  }
-}
-
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-/* one tired neon letter, the way every honest motel sign has */
-@keyframes neon-flicker {
-  0%, 100% { opacity: 1; }
-  3% { opacity: 0.3; }
-  6% { opacity: 1; }
-  7% { opacity: 0.4; }
-  8% { opacity: 1; }
-  44% { opacity: 1; }
-  46% { opacity: 0.2; }
-  48% { opacity: 1; }
-  81% { opacity: 1; }
-  82% { opacity: 0.5; }
-  84% { opacity: 1; }
-}
-
-@keyframes bell-ring {
-  0%, 100% { transform: rotate(0deg); }
-  15% { transform: rotate(14deg); }
-  30% { transform: rotate(-12deg); }
-  45% { transform: rotate(9deg); }
-  60% { transform: rotate(-6deg); }
-  75% { transform: rotate(3deg); }
-}
-
-@keyframes pulse-soft {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
-}
-
-.marquee-track {
-  animation: marquee 48s linear infinite;
-}
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-.neon-flicker {
-  animation: neon-flicker 5s step-end infinite;
-}
-
-.bell-hover:hover .bell-icon {
-  animation: bell-ring 0.7s ease-in-out;
-}
-
-.pulse-soft {
-  animation: pulse-soft 2.4s ease-in-out infinite;
-}
-
-.custom-scrollbar::-webkit-scrollbar {
-  width: 6px;
-}
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgb(var(--brass) / 0.4);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .marquee-track,
-  .neon-flicker,
-  .pulse-soft,
-  .bell-hover:hover .bell-icon {
-    animation: none;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.45;
+    pointer-events: none;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.29 0 0 0 0 0.2 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.05' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.42 0 0 0 0 0.3 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+    background-size: 240px 240px, 520px 520px;
   }
 }
