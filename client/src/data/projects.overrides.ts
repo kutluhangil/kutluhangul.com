@@ -36,12 +36,11 @@ export const projectOverrides: ProjectOverrides = {
   },
 
   shotDelay: {
-    Astrobender: 6_000,
     GalacticArchives: 12_000,
     Iteron: 10_000,
     Pokedex: 10_000,
     VORTEX: 12_000,
   },
 
-  localShotsOnly: ["Marble", "CityVerse", "BeyondHorizon", "Cathode", "Nebula", "Gravity", "VORTEX"],
+  localShotsOnly: ["Astrobender", "Marble", "CityVerse", "BeyondHorizon", "Cathode", "Nebula", "Gravity", "VORTEX"],
 };
