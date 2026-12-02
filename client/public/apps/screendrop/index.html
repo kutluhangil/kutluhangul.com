@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ScreenDrop · tour</title>
+<style>
+/* ScreenDrop (Swift + Metal, macOS) for the kutluhangul.com tour. The ripple is the app's own shader (ScreenDrop/Ripple.metal)
+   ported to WebGL: it only moves the pixels of both displays, from the point where the pointer crossed the seam.
+   The settings window follows SettingsView.swift, in English. */
+@font-face{font-family:Inter;src:url(/apps/_kit/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font:13px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;background:radial-gradient(80% 60% at 50% 30%,#2c2b33,#121116 70%)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.desk{position:absolute;left:20px;top:110px;width:1160px;height:362px}
+canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:4px}
+.bezel{position:absolute;top:-10px;bottom:-10px;width:590px;border:10px solid #0b0b0d;border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.05);pointer-events:none}
+.bezel.l{left:-10px}.bezel.r{right:-10px}
+.stand{position:absolute;top:482px;width:120px;height:80px;background:linear-gradient(#2a2a2e,#1a1a1d);clip-path:polygon(35% 0,65% 0,72% 100%,28% 100%)}
+.foot{position:absolute;top:558px;width:200px;height:12px;border-radius:6px;background:#26262a}
+.tray{position:absolute;z-index:3;top:4px;left:470px;width:22px;height:14px;border-radius:4px;display:grid;place-items:center}
+.tray.on{background:rgba(255,255,255,.25)}
+.tray svg{width:14px;height:12px}
+.menu{position:absolute;z-index:4;top:22px;left:430px;width:200px;padding:5px;border-radius:9px;background:rgba(40,40,46,.86);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 12px 30px rgba(0,0,0,.5),inset 0 0 0 .5px rgba(255,255,255,.18);font-size:12.5px;display:none}
+.menu.on{display:block}
+.menu button,.menu p{display:flex;justify-content:space-between;width:100%;padding:4px 9px;border-radius:5px;text-align:left}
+.menu button:hover{background:#0a84ff}
+.menu hr{border:0;border-top:.5px solid rgba(255,255,255,.15);margin:4px 6px}
+.menu input{width:100%;accent-color:#0a84ff}
+.cursor{position:absolute;z-index:5;width:18px;height:24px;pointer-events:none;transition:opacity .3s}
+.label{position:absolute;top:600px;left:0;right:0;display:flex;justify-content:center;gap:12px;font-size:12px;color:rgba(255,255,255,.55)}
+.label b{color:#fff;font-weight:600}
+.pill{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.1)}
+/* settings */
+.win{position:absolute;z-index:6;left:330px;top:70px;width:540px;border-radius:14px;overflow:hidden;background:rgba(36,35,42,.92);backdrop-filter:blur(40px) saturate(1.6);-webkit-backdrop-filter:blur(40px) saturate(1.6);box-shadow:0 40px 90px -30px rgba(0,0,0,.85),inset 0 0 0 .5px rgba(255,255,255,.18);
+  transform-origin:50% 0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.win.off{opacity:0;transform:scale(.94) translateY(12px);pointer-events:none}
+.wtop{display:flex;align-items:center;gap:8px;padding:12px 14px}
+.wtop i{width:12px;height:12px;border-radius:50%}
+.head{display:flex;gap:14px;align-items:center;padding:4px 22px 16px}
+.icon{width:52px;height:52px;border-radius:13px;background:linear-gradient(135deg,#6b9eff,#c785ff);display:grid;place-items:center;box-shadow:0 4px 12px rgba(150,140,255,.45)}
+.head b{font-size:17px}.head small{display:block;color:rgba(255,255,255,.55);font-size:12.5px}
+.body{padding:0 22px 20px;max-height:520px;overflow:auto}
+.sec{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.5);margin:12px 4px 6px}
+.group{border-radius:10px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.08)}
+.row{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:.5px solid rgba(255,255,255,.08)}
+.row:last-child{border:0}.row .sp{flex:1}.row small{display:block;color:rgba(255,255,255,.5);font-size:11.5px}
+.sw{width:38px;height:22px;border-radius:999px;background:rgba(255,255,255,.2);position:relative;transition:background .2s;flex:none}
+.sw:after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw.on{background:#0a84ff}.sw.on:after{transform:translateX(16px)}
+.row input[type=range]{width:180px;accent-color:#0a84ff}
+.seg{display:flex;padding:2px;border-radius:7px;background:rgba(0,0,0,.25)}
+.seg button{padding:4px 11px;border-radius:5px;font-size:12px;color:rgba(255,255,255,.75)}
+.seg button.on{background:rgba(255,255,255,.2);color:#fff}
+.perm{display:flex;align-items:center;gap:8px;font-size:12px;color:#7be3a0}.perm i{width:8px;height:8px;border-radius:50%;background:#34c759}
+.test{margin-top:14px;width:100%;height:34px;border-radius:8px;background:#0a84ff;font-weight:600}
+</style>
+
+<div class="desk" data-desk>
+  <canvas data-gl></canvas>
+  <div class="bezel l"></div><div class="bezel r"></div>
+  <button class="tray" data-tray aria-label="ScreenDrop"><svg viewBox="0 0 14 12"><path d="M7 1C5 4 3.5 5.6 3.5 7.6a3.5 3.5 0 0 0 7 0C10.5 5.6 9 4 7 1z" fill="#fff"/></svg></button>
+  <div class="menu" data-menu>
+    <p style="font-weight:700">ScreenDrop</p>
+    <button data-m-enabled>Enabled <span data-check>✓</span></button>
+    <p style="flex-direction:column;gap:4px">Intensity<input type="range" min="0.2" max="1.6" step="0.1" value="1" data-m-intensity></p>
+    <hr><button data-m-test>Test the effect</button><button data-m-settings>Settings… <span style="opacity:.5">⌘,</span></button>
+  </div>
+  <svg class="cursor" data-cursor viewBox="0 0 18 24"><path d="M2 2l13 12.5H9.6l3.3 7-2.6 1.2-3.3-7.2L2 20z" fill="#fff" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/></svg>
+</div>
+<div class="stand" style="left:240px"></div><div class="stand" style="left:840px"></div>
+<div class="foot" style="left:200px"></div><div class="foot" style="left:800px"></div>
+<div class="label"><span class="pill">MacBook Pro · built-in</span><span class="pill"><b>Move the pointer across the seam</b></span><span class="pill">Studio Display</span></div>
+
+<div class="win off" data-win>
+  <div class="wtop"><i style="background:#ff5f57;cursor:pointer" data-close></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
+  <div class="head"><span class="icon"><svg width="26" height="26" viewBox="0 0 14 12"><path d="M7 1C5 4 3.5 5.6 3.5 7.6a3.5 3.5 0 0 0 7 0C10.5 5.6 9 4 7 1z" fill="#fff"/></svg></span><div><b>ScreenDrop</b><small>A water-like crossing between monitors · v1.2</small></div></div>
+  <div class="body">
+    <p class="sec">Effect</p>
+    <div class="group">
+      <div class="row"><span class="sp">Enabled</span><button class="sw on" data-enabled></button></div>
+      <div class="row"><span class="sp">Intensity</span><input type="range" min="0.2" max="1.6" step="0.1" value="1" data-intensity></div>
+      <div class="row"><span class="sp">Colour shift<small>A faint colour split at the wave’s edge</small></span><button class="sw" data-chroma></button></div>
+    </div>
+    <p class="sec">Behaviour</p>
+    <div class="group">
+      <div class="row"><span class="sp">Launch at login<small>Ready in the menu bar when the Mac starts</small></span><button class="sw on" data-sw></button></div>
+      <div class="row"><span class="sp">Play over full screen</span><button class="sw" data-sw></button></div>
+      <div class="row"><span class="sp">Reduce motion<small>On: the wave moves much more gently</small></span><span class="seg" data-seg><button class="on" data-v="1">System</button><button data-v="0.45">On</button><button data-v="1">Off</button></span></div>
+    </div>
+    <p class="sec">Screen Recording</p>
+    <div class="group"><div class="row"><span class="sp">Needed to bend what is on screen</span><span class="perm"><i></i>Allowed</span></div></div>
+    <button class="test" data-test>Test the effect</button>
+  </div>
+</div>
+
+<script src="/apps/_kit/tour.js"></script>
+<script>
+var desk = $('[data-desk]'), W = 1160, H = 362, SEAM = 580, DPR = Math.min(2, devicePixelRatio || 1);
+var opt = { enabled: true, intensity: 1, chroma: false, gentle: 1 };
+var ripple = null;
+
+// both desktops, painted once into the texture the shader bends
+function paintDesktops() {
+  var c = document.createElement('canvas'); c.width = W * DPR; c.height = H * DPR;
+  var g = c.getContext('2d'); g.scale(DPR, DPR);
+  function wall(x, a, b, d) {
+    var gr = g.createLinearGradient(x, 0, x + SEAM, H); gr.addColorStop(0, a); gr.addColorStop(.55, b); gr.addColorStop(1, d);
+    g.fillStyle = gr; g.fillRect(x, 0, SEAM, H);
+    var rg = g.createRadialGradient(x + SEAM * .3, H * .3, 10, x + SEAM * .3, H * .3, 320); rg.addColorStop(0, 'rgba(255,255,255,.18)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = rg; g.fillRect(x, 0, SEAM, H);
+  }
+  wall(0, '#4b2fd1', '#2a1f7a', '#0e1440'); wall(SEAM, '#ff8a4c', '#c2456b', '#2b1f5c');
+  function bar(x, apple) {
+    g.fillStyle = 'rgba(0,0,0,.22)'; g.fillRect(x, 0, SEAM, 18);
+    g.fillStyle = '#fff'; g.font = '600 10px -apple-system, Inter, sans-serif';
+    if (apple) { g.fillText('Finder', x + 14, 13); g.font = '10px -apple-system, Inter, sans-serif'; ['File', 'Edit', 'View', 'Go', 'Window'].forEach(function (t, i) { g.fillText(t, x + 56 + i * 34, 13); }); }
+    g.font = '10px -apple-system, Inter, sans-serif'; g.fillText('Mon 14:20', x + SEAM - 62, 13);
+  }
+  bar(0, true); bar(SEAM, false);
+  function win(x, y, w, h, title, body) {
+    g.save(); g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 24; g.shadowOffsetY = 10;
+    g.fillStyle = '#1e1e24'; roundRect(x, y, w, h, 9); g.fill(); g.restore();
+    g.fillStyle = '#2a2a31'; roundRect(x, y, w, 22, 9); g.fill(); g.fillRect(x, y + 12, w, 10);
+    ['#ff5f57', '#febc2e', '#28c840'].forEach(function (col, i) { g.fillStyle = col; g.beginPath(); g.arc(x + 12 + i * 14, y + 11, 4, 0, 7); g.fill(); });
+    g.fillStyle = 'rgba(255,255,255,.7)'; g.font = '600 10px -apple-system, Inter, sans-serif'; g.fillText(title, x + w / 2 - g.measureText(title).width / 2, y + 15);
+    body(x, y + 22, w, h - 22);
+  }
+  function roundRect(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  win(60, 60, 330, 210, 'ScreenDrop — Ripple.metal', function (x, y, w, h) {
+    var lines = [['#c586c0', 'fragment'], ['#9cdcfe', '  float d = length(delta);'], ['#9cdcfe', '  float r = u.speed * t;'], ['#dcdcaa', '  float front = exp(-pow(d - r, 2.0)'], ['#6a9955', '  // a jelly wobble, across the wave'], ['#9cdcfe', '  displacement *= mask;'], ['#ce9178', '  return color;']];
+    g.font = '10px ui-monospace, Menlo, monospace';
+    lines.forEach(function (l, i) { g.fillStyle = 'rgba(255,255,255,.25)'; g.fillText(String(i + 1), x + 10, y + 22 + i * 18); g.fillStyle = l[0]; g.fillText(l[1], x + 30, y + 22 + i * 18); });
+  });
+  win(SEAM + 150, 70, 330, 220, 'kutluhangul.com', function (x, y, w, h) {
+    g.fillStyle = '#f1ebe1'; g.fillRect(x, y, w, h);
+    g.fillStyle = '#1f1b16'; g.font = '700 20px Georgia, serif'; g.fillText('Things you install.', x + 18, y + 44);
+    g.fillStyle = '#ffae21'; g.fillRect(x + 128, y + 30, 66, 8);
+    g.fillStyle = '#cbc1b2'; for (var i = 0; i < 4; i++) g.fillRect(x + 18, y + 66 + i * 14, w - 40 - i * 30, 6);
+    g.fillStyle = '#121214'; roundRect(x + 18, y + 128, w - 36, 60, 6); g.fill();
+  });
+  function dock(x) { g.fillStyle = 'rgba(255,255,255,.18)'; roundRect(x + SEAM / 2 - 90, H - 34, 180, 28, 9); g.fill(); ['#6aa7ff', '#ffb35c', '#3a3a40', '#9be38a', '#c9a2ff'].forEach(function (col, i) { g.fillStyle = col; roundRect(x + SEAM / 2 - 82 + i * 34, H - 30, 24, 20, 6); g.fill(); }); }
+  dock(0);
+  return c;
+}
+
+// WebGL port of Ripple.metal
+var canvas = $('[data-gl]'), gl = canvas.getContext('webgl', { premultipliedAlpha: false });
+canvas.width = W * DPR; canvas.height = H * DPR;
+var tex = paintDesktops(), draw;
+if (gl) {
+  var vs = 'attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+  var fs = [
+    'precision highp float;varying vec2 uv;uniform sampler2D src;uniform vec2 size;uniform vec2 hit;uniform float t,amp,seam;uniform int chroma;',
+    'float h(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}',
+    'float n(vec3 p){vec3 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),u.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),u.x),u.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),u.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),u.x),u.y),u.z)*2.-1.;}',
+    'void main(){vec2 p=uv*size;vec2 d0=p-hit;float d=length(d0);vec2 dir=d>.001?d0/d:vec2(0,1);',
+    'float speed=420.,width=46.,wl=58.,tau=.6,dur=1.8;float r=speed*t;float front=exp(-pow(d-r,2.)/(2.*width*width));',
+    'float decay=exp(-t/tau)*(1.-smoothstep(dur*.7,dur,t));float k=6.28318/wl;',
+    'vec2 disp=dir*amp*sin(k*(d-r))*front*decay;disp+=vec2(-dir.y,dir.x)*amp*.35*n(vec3(p*.02,t*6.))*front*decay;',
+    'disp*=1.+.6*exp(-abs(p.x-seam)/60.);',
+    'float m=smoothstep(0.,40.,p.x)*smoothstep(0.,40.,size.x-p.x)*smoothstep(0.,40.,p.y)*smoothstep(0.,40.,size.y-p.y);disp*=m;',
+    'vec2 o=disp/size;vec4 c=texture2D(src,uv+o);if(chroma==1){c.r=texture2D(src,uv+o*1.04).r;c.b=texture2D(src,uv+o*.96).b;}gl_FragColor=c;}'
+  ].join('');
+  function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+  var prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog); gl.useProgram(prog);
+  var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  var loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, tex);
+  var U = {}; ['size', 'hit', 't', 'amp', 'seam', 'chroma'].forEach(function (k) { U[k] = gl.getUniformLocation(prog, k); });
+  gl.uniform2f(U.size, W, H); gl.uniform1f(U.seam, SEAM); gl.viewport(0, 0, canvas.width, canvas.height);
+  draw = function (now) {
+    var time = ripple ? (now - ripple.t0) / 1000 : 9;
+    if (ripple && time > 1.8) ripple = null;
+    gl.uniform2f(U.hit, ripple ? ripple.x : 0, ripple ? ripple.y : 0);
+    gl.uniform1f(U.t, time); gl.uniform1f(U.amp, 16 * opt.intensity * opt.gentle); gl.uniform1i(U.chroma, opt.chroma ? 1 : 0);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  };
+} else {
+  canvas.getContext('2d').drawImage(tex, 0, 0);
+  draw = function () {};
+}
+(function loop(now) { draw(now); requestAnimationFrame(loop); })(performance.now());
+
+function fire(y) { if (opt.enabled) ripple = { x: SEAM, y: y, t0: performance.now() }; }
+
+// the pointer: the visitor's own, or a demo hand drifting back and forth across the seam
+var cursor = $('[data-cursor]'), last = null, human = 0, demo = true, phase = 0;
+desk.addEventListener('pointermove', function (e) {
+  var r = desk.getBoundingClientRect(), k = r.width / W, x = (e.clientX - r.left) / k, y = (e.clientY - r.top) / k;
+  human = performance.now(); cursor.style.opacity = 0;
+  if (last !== null && (last - SEAM) * (x - SEAM) < 0) fire(y);
+  last = x;
+});
+desk.addEventListener('pointerleave', function () { last = null; });
+(function auto(now) {
+  requestAnimationFrame(auto);
+  if (!demo || now - human < 2500) return;
+  cursor.style.opacity = 1;
+  phase += 0.012;
+  var x = SEAM + Math.sin(phase) * 230, y = 190 + Math.sin(phase * 0.7) * 70;
+  cursor.style.left = x + 'px'; cursor.style.top = y + 'px';
+  if (auto.px !== undefined && (auto.px - SEAM) * (x - SEAM) < 0) fire(y);
+  auto.px = x;
+})(performance.now());
+
+// menu bar item and settings
+var menu = $('[data-menu]'), win = $('[data-win]');
+$('[data-tray]').addEventListener('click', function (e) { e.stopPropagation(); menu.classList.toggle('on'); this.classList.toggle('on'); });
+document.addEventListener('click', function (e) { if (!e.target.closest('[data-menu]')) { menu.classList.remove('on'); $('[data-tray]').classList.remove('on'); } });
+function setEnabled(on) { opt.enabled = on; $('[data-enabled]').classList.toggle('on', on); $('[data-check]').textContent = on ? '✓' : ''; }
+function setIntensity(v) { opt.intensity = +v; $('[data-intensity]').value = v; $('[data-m-intensity]').value = v; }
+$('[data-m-enabled]').addEventListener('click', function () { setEnabled(!opt.enabled); });
+$('[data-enabled]').addEventListener('click', function () { setEnabled(!opt.enabled); });
+$('[data-m-intensity]').addEventListener('input', function (e) { setIntensity(e.target.value); });
+$('[data-intensity]').addEventListener('input', function (e) { setIntensity(e.target.value); });
+$('[data-chroma]').addEventListener('click', function () { opt.chroma = !opt.chroma; this.classList.toggle('on', opt.chroma); fire(181); });
+$('[data-m-test]').addEventListener('click', function () { fire(181); });
+$('[data-test]').addEventListener('click', function () { fire(181); });
+$('[data-m-settings]').addEventListener('click', function () { win.classList.remove('off'); });
+$('[data-close]').addEventListener('click', function () { win.classList.add('off'); });
+$$('[data-sw]').forEach(function (s) { s.addEventListener('click', function () { s.classList.toggle('on'); }); });
+$$('[data-seg] button').forEach(function (b) { b.addEventListener('click', function () { $$('[data-seg] button').forEach(function (x) { x.classList.toggle('on', x === b); }); opt.gentle = +b.dataset.v; fire(181); }); });
+
+tour({
+  chapters: {
+    seam: function () { win.classList.add('off'); demo = true; },
+    settings: function (auto) { win.classList.remove('off'); if (auto) setTimeout(function () { fire(181); }, 900); }
+  }
+});
+</script>

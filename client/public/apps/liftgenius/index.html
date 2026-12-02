@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>LiftGenius · tour</title>
+<style>
+/* LiftGenius (SwiftUI, iOS) for the kutluhangul.com tour. Colours and gradients from AIFitnessApp/Design/DesignTokens.swift,
+   screens after Views/Main, Clients, Calendar and Profile. Made-up clients. */
+@font-face{font-family:Inter;src:url(/apps/_kit/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--accent:#ff6b1a;--mid:#ff4455;--pink:#ff2d8b;--ok:#34d399;--warn:#ff9f0a;--grad:linear-gradient(135deg,#ff6b1a,#ff4455);
+  --bg:#fbf3ee;--card:rgba(255,255,255,.72);--line:rgba(30,20,10,.08);--text:#17120f;--muted:#7b7069;--faint:#a39890}
+:root[data-theme=dark]{--bg:#0f0b0a;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.08);--text:#f6efe9;--muted:#a79b93;--faint:#7c716b}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;color:var(--text);font:15px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(70% 40% at 15% 0%,rgba(255,140,90,.28),transparent 70%),radial-gradient(60% 40% at 100% 30%,rgba(255,60,120,.14),transparent 70%),var(--bg);transition:background-color .3s}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.screen{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;padding:6px 16px 120px;opacity:0;transform:translateX(16px);pointer-events:none;transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.screen.on{opacity:1;transform:none;pointer-events:auto}
+.caps{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.title{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:8px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 10px 30px -22px rgba(80,30,10,.35)}
+.gtext{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--accent)}
+.plus{width:34px;height:34px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center}
+.plus i{width:22px;height:22px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:17px;line-height:1}
+.badge{font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:6px}
+.b-active{color:#1f9d6b;background:rgba(52,211,153,.18)}.b-trial{color:#d17a00;background:rgba(255,159,10,.18)}.b-frozen{color:#e5486a;background:rgba(255,68,85,.14)}.b-passive{color:var(--muted);background:var(--line)}
+.av{flex:none;width:46px;height:46px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;box-shadow:0 6px 14px -6px rgba(255,80,60,.7)}
+.av.p{background:linear-gradient(135deg,#ff4455,#ff2d8b)}
+/* home */
+.stat{display:flex;justify-content:space-between;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line)}
+.stat:last-child{border:0}.stat b{font-size:20px;font-weight:600;font-family:ui-serif,Georgia,serif}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mid);margin-left:6px;vertical-align:middle}
+.bars{display:flex;align-items:flex-end;gap:12px;height:120px;padding:10px 4px 0;border-bottom:1px solid var(--line);position:relative}
+.bars span{flex:1;background:linear-gradient(180deg,#ffb38a,#ff9a6a);border-radius:4px 4px 0 0;height:0;transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.days{display:flex;gap:12px;padding:6px 4px 0;font-size:10.5px;color:var(--faint)}.days span{flex:1;text-align:center}
+/* clients */
+.search{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:12px;background:rgba(120,110,100,.12);color:var(--muted);margin:2px 0 12px}
+.search input{flex:1;border:0;background:none;outline:none;font:inherit;color:var(--text)}
+.filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 12px;padding:0 16px}
+.filters button{flex:none;padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13.5px;font-weight:500}
+.filters button.on{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 6px 16px -8px rgba(255,80,40,.8)}
+.client{display:flex;align-items:center;gap:12px;padding:12px;margin-bottom:10px;width:100%;text-align:left;transition:transform .2s}
+.client:active{transform:scale(.98)}
+.client .meta{flex:1;min-width:0}.client b{font-size:15.5px}
+.client small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.client small em{font-style:normal;color:var(--accent)}
+.chev{color:var(--faint);font-size:18px}
+/* profile of a client */
+.navbar{display:flex;align-items:center;justify-content:space-between;height:44px}
+.navbar b{font-size:17px}
+.round{width:36px;height:36px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:18px}
+.edit{padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--accent);font-weight:600;font-size:14px}
+.hero{display:grid;justify-items:center;gap:6px;padding:16px 0 18px}
+.hero .av{width:72px;height:72px;font-size:24px}
+.hero h2{font-size:21px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+.tabs button{padding:8px 0;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13.5px;font-weight:500}
+.tabs button.on{background:var(--grad);color:#fff;border-color:transparent}
+.kv{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:14px}
+.kv .k{flex:1;color:var(--text)}.kv .v{font-weight:600}
+.kv i{font-style:normal;width:20px;text-align:center}
+.box{padding:14px 16px;margin-bottom:12px}
+.box .caps{font-size:10px;margin-bottom:6px}
+/* calendar */
+.strip{display:flex;gap:7px;margin:0 -16px 14px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
+.strip button{flex:none;width:44px;padding:8px 0;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;justify-items:center;gap:2px}
+.strip small{font-size:9.5px;font-weight:600;letter-spacing:.06em;color:var(--muted)}
+.strip b{font-size:17px;font-family:ui-serif,Georgia,serif;font-weight:500}
+.strip button.on{background:var(--grad);border-color:transparent;color:#fff}.strip button.on small{color:#fff}
+.session{padding:13px 14px;margin-bottom:12px}
+.session .t{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:var(--accent)}
+.session .who{display:flex;gap:12px;align-items:center;margin:10px 0 4px}
+.session .who .av{width:38px;height:38px;font-size:12px;background:rgba(120,110,100,.18);color:var(--muted);box-shadow:none}
+.session small{display:block;color:var(--muted);font-size:13px}
+.session .acts{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.go{padding:7px 12px;border-radius:999px;background:var(--grad);color:#fff;font-size:12.5px;font-weight:600;display:inline-flex;gap:6px;align-items:center}
+.done{font-size:12.5px;font-weight:600;color:#1f9d6b}
+.live{font-variant-numeric:tabular-nums}
+/* trainer profile */
+.me{display:grid;justify-items:center;gap:4px;padding:6px 0 18px}
+.me .av{width:96px;height:96px;font-size:32px;position:relative}
+.me .cam{position:absolute;right:-2px;bottom:4px;width:28px;height:28px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:13px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.me h2{font-size:21px;margin-top:10px}.me small{color:var(--muted)}
+.owner{font-size:11px;font-weight:600;color:#e5486a;background:rgba(255,68,85,.12);padding:3px 9px;border-radius:999px;margin-top:6px}
+.list{padding:2px 14px;margin:8px 0 16px}
+.li{display:flex;align-items:center;gap:12px;height:48px;border-bottom:1px solid var(--line);font-size:15px;width:100%;text-align:left}
+.li:last-child{border:0}.li .sp{flex:1}
+.ico{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:14px;background:rgba(255,107,26,.14)}
+.sw{width:50px;height:30px;border-radius:999px;background:rgba(120,110,100,.25);position:relative;transition:background .25s}
+.sw:after{content:"";position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.sw.on{background:var(--ok)}.sw.on:after{transform:translateX(20px)}
+/* tab bar */
+.tabbar{position:absolute;left:14px;right:14px;bottom:22px;height:64px;display:grid;grid-template-columns:repeat(4,1fr);padding:6px;border-radius:32px;background:rgba(255,255,255,.7);border:1px solid var(--line);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);box-shadow:0 14px 40px -18px rgba(60,20,0,.4)}
+:root[data-theme=dark] .tabbar{background:rgba(40,32,30,.7)}
+.tabbar button{display:grid;justify-items:center;align-content:center;gap:2px;font-size:10.5px;font-weight:600;border-radius:26px;color:var(--text);transition:background .3s,color .3s}
+.tabbar button svg{width:23px;height:23px}
+.tabbar button.on{background:rgba(255,107,26,.12);color:var(--accent)}
+.toast{position:absolute;left:50%;bottom:100px;transform:translate(-50%,16px);opacity:0;padding:10px 16px;border-radius:14px;background:rgba(20,16,14,.88);color:#fff;font-size:13.5px;transition:.3s;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+
+<section class="screen on" data-screen="home">
+  <p class="caps" style="margin-top:8px">1 December — Monday</p>
+  <h1 style="font-size:22px;font-weight:700;margin-top:4px">Good evening, Eray</h1>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin:16px 0 6px">
+    <span style="font-size:14px;color:var(--muted)">👥 Trainer filter:</span><button class="pill" data-toast="Filter the numbers by trainer">All gym ⌄</button>
+  </div>
+  <p class="caps" style="margin-top:14px">Income this month ›</p>
+  <p class="gtext" style="font-size:42px;font-weight:800;letter-spacing:-.02em;font-family:ui-serif,Georgia,serif" data-income>₺0</p>
+  <p style="font-size:12px;color:var(--mid);font-weight:600">↘ 15% vs last month</p>
+  <div class="card" style="padding:4px 14px;margin:16px 0">
+    <div class="stat"><span class="caps">Active clients</span><b>4</b></div>
+    <div class="stat"><span class="caps">Sessions today</span><b>5</b></div>
+    <div class="stat"><span class="caps">Packages ending</span><b>2<span class="dot"></span></b></div>
+    <div class="stat"><span class="caps">Late payments</span><b>1<span class="dot"></span></b></div>
+  </div>
+  <p class="caps" style="margin:18px 0 8px">Performance</p>
+  <div class="card" style="padding:14px">
+    <b style="font-size:15px">Weekly sessions</b><p style="font-size:11.5px;color:var(--muted)">8 sessions this week</p>
+    <div class="bars" data-bars><span data-h="72"></span><span data-h="40"></span><span data-h="100"></span><span data-h="72"></span><span data-h="0"></span><span data-h="0"></span><span data-h="0"></span></div>
+    <div class="days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+  </div>
+  <div class="card" style="padding:14px;margin-top:12px">
+    <b style="font-size:15px">Monthly income</b><p style="font-size:11.5px;color:var(--muted)">What the last four months brought in</p>
+    <svg viewBox="0 0 300 90" style="width:100%;height:90px;margin-top:8px"><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff6b1a" stop-opacity=".25"/><stop offset="1" stop-color="#ff6b1a" stop-opacity="0"/></linearGradient></defs><path d="M10 30 L100 22 L190 58 L290 66 L290 90 L10 90Z" fill="url(#fill)"/><path d="M10 30 L100 22 L190 58 L290 66" fill="none" stroke="#ff6b1a" stroke-width="2.5" stroke-linecap="round"/><g fill="#ff6b1a"><circle cx="10" cy="30" r="3.5"/><circle cx="100" cy="22" r="3.5"/><circle cx="190" cy="58" r="3.5"/><circle cx="290" cy="66" r="3.5"/></g></svg>
+  </div>
+</section>
+
+<section class="screen" data-screen="clients">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px"><button class="pill">👥 All gym</button><button class="plus" data-toast="New client: name, goal and a package"><i>+</i></button></div>
+  <h1 class="title">Clients</h1>
+  <label class="search">⌕ <input placeholder="Search name, phone or e-mail" data-search></label>
+  <div class="filters" data-filters><button class="on" data-f="all">All</button><button data-f="active">Active</button><button data-f="passive">Passive</button><button data-f="trial">Trial</button><button data-f="frozen">Frozen</button></div>
+  <div data-clients></div>
+</section>
+
+<section class="screen" data-screen="client">
+  <div class="navbar"><button class="round" data-back aria-label="Back">‹</button><b>Client Profile</b><button class="edit" data-toast="Edit the client's details">Edit</button></div>
+  <div class="hero"><span class="av" data-c-av>AY</span><h2 data-c-name>Ali Yılmaz</h2><span class="badge b-active">Active</span></div>
+  <div class="tabs" data-ctabs><button class="on">Info</button><button>Plans</button><button>Packages</button><button>Sessions</button></div>
+  <div data-cbody></div>
+</section>
+
+<section class="screen" data-screen="calendar">
+  <div style="display:flex;justify-content:flex-end;margin-top:4px"><button class="plus" data-toast="Book a session"><i>+</i></button></div>
+  <h1 class="title">Calendar</h1>
+  <div class="strip" data-strip></div>
+  <div data-sessions></div>
+</section>
+
+<section class="screen" data-screen="profile">
+  <h1 class="title">Profile</h1>
+  <div class="me"><span class="av">EY<span class="cam">📷</span></span><h2>Eray Yalçın</h2><small>eray@ironhouse.fit</small><span class="owner">Gym owner (Iron House Fitness Club)</span></div>
+  <p class="caps">Account</p>
+  <div class="card list">
+    <button class="li" data-toast="Name, photo and contact"><span class="ico">👤</span><span class="sp">Personal details</span><span class="chev">›</span></button>
+    <button class="li" data-toast="The gym's name, address and hours"><span class="ico" style="background:rgba(255,45,139,.12)">🏢</span><span class="sp">Business profile</span><span class="chev">›</span></button>
+    <button class="li" data-toast="Invite trainers and share clients"><span class="ico">👥</span><span class="sp">Team &amp; gym</span><span class="chev">›</span></button>
+    <button class="li" data-toast="Gemini-written plans and PDF exports"><span class="ico" style="background:rgba(255,159,10,.16)">👑</span><span class="sp">Go LiftGenius Pro</span><span class="chev">›</span></button>
+  </div>
+  <p class="caps">Preferences</p>
+  <div class="card list">
+    <div class="li"><span class="ico">🌐</span><span class="sp">Language</span><span style="color:var(--muted)">English ⌃⌄</span></div>
+    <div class="li"><span class="ico" style="background:rgba(255,68,85,.12)">🔔</span><span class="sp">Notifications</span><button class="sw on" data-sw aria-label="Notifications"></button></div>
+    <div class="li"><span class="ico" style="background:rgba(120,110,100,.15)">🌙</span><span class="sp">Dark mode</span><button class="sw" data-dark aria-label="Dark mode"></button></div>
+  </div>
+</section>
+
+<nav class="tabbar" data-tabbar>
+  <button class="on" data-go="home"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 2.8 11h2.7v9h5v-6h3v6h5v-9h2.7z"/></svg>Home</button>
+  <button data-go="clients"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="8" r="3.4"/><circle cx="16.5" cy="9" r="2.7"/><path d="M2.5 19c0-3.6 2.9-5.8 6.5-5.8s6.5 2.2 6.5 5.8zM15.6 13.4c3.3-.4 6 1.4 6 4.8h-4.7c0-1.9-.5-3.4-1.3-4.8z"/></svg>Clients</button>
+  <button data-go="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendar</button>
+  <button data-go="profile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zm0 4a3.3 3.3 0 1 1 0 6.6 3.3 3.3 0 0 1 0-6.6zm0 13a7.4 7.4 0 0 1-5.6-2.6c.9-1.7 3.1-2.8 5.6-2.8s4.7 1.1 5.6 2.8A7.4 7.4 0 0 1 12 19.5z"/></svg>Profile</button>
+</nav>
+<div class="toast" data-toast-box></div>
+
+<script src="/apps/_kit/tour.js"></script>
+<script>
+var CLIENTS = [
+  { i: 'AY', n: 'Ali Yılmaz', s: 'active', g: '🏋️ Muscle gain', left: 9, phone: '0532 123 45 67', mail: 'ali@email.com', w: 82, h: 178, curve: [86, 85.2, 84.6, 84, 83.1, 82.4, 82] },
+  { i: 'AK', n: 'Ayşe Kara', s: 'active', g: '🔥 Weight loss', left: 7, phone: '0533 765 43 21', mail: 'ayse@email.com', w: 64, h: 166, curve: [71, 70, 68.8, 67.5, 66.2, 65, 64] },
+  { i: 'MD', n: 'Mehmet Demir', s: 'active', g: '❤️ General health', left: 5, phone: '0535 222 10 10', mail: 'mehmet@email.com', w: 91, h: 182, curve: [95, 94.1, 93.6, 92.8, 92, 91.5, 91] },
+  { i: 'ZA', n: 'Zeynep Aydın', s: 'trial', g: '🧘 Flexibility', left: 2, phone: '0536 444 55 66', mail: 'zeynep@email.com', w: 58, h: 170, curve: [58, 58.2, 57.9, 58.1, 58, 57.8, 58] },
+  { i: 'CÖ', n: 'Can Öztürk', s: 'active', g: '⚡ Endurance', left: 1, phone: '0537 909 08 07', mail: 'can@email.com', w: 76, h: 180, curve: [79, 78.4, 77.9, 77.1, 76.8, 76.2, 76] },
+  { i: 'EY', n: 'Elif Yıldız', s: 'frozen', g: '🏋️ Muscle gain', left: 1, phone: '0538 121 21 21', mail: 'elif@email.com', w: 55, h: 163, curve: [54, 54.2, 54.5, 54.6, 54.9, 55, 55] },
+  { i: 'BT', n: 'Burak Tan', s: 'passive', g: '🔥 Weight loss', left: 0, phone: '0539 303 03 03', mail: 'burak@email.com', w: 101, h: 185, curve: [104, 103, 102.5, 102, 101.6, 101.2, 101] },
+];
+var LABEL = { active: 'Active', trial: 'Trial', frozen: 'Frozen', passive: 'Passive' };
+var SESSIONS = [
+  { t: '09:00 – 10:00', c: 0, w: 'Chest + triceps', st: 'done' },
+  { t: '10:30 – 11:30', c: 1, w: 'Back + core', st: 'done' },
+  { t: '14:00 – 14:45', c: 2, w: 'Cardio + core', note: 'Lower back pain, take it easy', st: 'planned' },
+  { t: '16:00 – 17:00', c: 3, w: 'Full body', st: 'planned' },
+  { t: '18:00 – 19:00', c: 4, w: 'Intervals', st: 'planned' },
+];
+var filter = 'all', query = '', current = CLIENTS[0], liveTimer = null;
+
+function renderClients() {
+  var list = CLIENTS.filter(function (c) { return (filter === 'all' || c.s === filter) && c.n.toLowerCase().indexOf(query) >= 0; });
+  $('[data-clients]').innerHTML = list.map(function (c, k) {
+    return '<button class="card client" data-c="' + CLIENTS.indexOf(c) + '"><span class="av' + (k % 2 ? ' p' : '') + '">' + c.i + '</span><span class="meta"><b>' + c.n + '</b> <span class="badge b-' + c.s + '">' + LABEL[c.s] + '</span>' +
+      '<small>' + c.g + ' · <em>' + (c.left ? c.left + (c.left === 1 ? ' session left' : ' sessions left') : 'no package') + '</em></small></span><span class="chev">›</span></button>';
+  }).join('') || '<p style="text-align:center;color:var(--muted);padding:40px 0">No clients here</p>';
+  $$('[data-c]').forEach(function (b) { b.addEventListener('click', function () { openClient(CLIENTS[+b.dataset.c]); }); });
+}
+function openClient(c) {
+  current = c;
+  $('[data-c-av]').textContent = c.i;
+  $('[data-c-name]').textContent = c.n;
+  var min = Math.min.apply(null, c.curve) - 2, max = Math.max.apply(null, c.curve) + 2;
+  var pts = c.curve.map(function (v, k) { return [12 + k * 46, 12 + (max - v) / (max - min) * 70]; });
+  $('[data-cbody]').innerHTML =
+    '<div class="card box"><p class="caps">Contact</p><div class="kv"><i>📞</i><span class="k">Phone</span><span class="v">' + c.phone + '</span></div><div class="kv"><i>✉️</i><span class="k">E-mail</span><span class="v">' + c.mail + '</span></div></div>' +
+    '<div class="card box"><p class="caps">Body data</p><div class="kv"><i>🎯</i><span class="k">Goal</span><span class="v">' + c.g.slice(c.g.indexOf(' ') + 1) + '</span></div><div class="kv"><i>⚖️</i><span class="k">Weight</span><span class="v">' + c.w.toFixed(1) + ' kg</span></div><div class="kv"><i>📏</i><span class="k">Height</span><span class="v">' + c.h.toFixed(1) + ' cm</span></div></div>' +
+    '<div class="card box"><p class="caps" style="display:flex;justify-content:space-between">Progress <span style="color:var(--accent);letter-spacing:0;text-transform:none">+ Add measurement</span></p><p style="font-size:11.5px">Weight change (kg)</p>' +
+    '<svg viewBox="0 0 300 94" style="width:100%;height:94px"><path d="M' + pts.map(function (p) { return p.join(' '); }).join(' L') + '" fill="none" stroke="#ff6b1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' + pts.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.5" fill="#fff" stroke="#ff6b1a" stroke-width="2"/>'; }).join('') + '</svg></div>';
+  show('client');
+}
+function renderStrip() {
+  var names = ['SAT', 'SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'], days = [29, 30, 1, 2, 3, 4, 5, 6];
+  $('[data-strip]').innerHTML = days.map(function (d, k) { return '<button class="' + (d === 1 ? 'on' : '') + '"><small>' + names[k] + '</small><b>' + d + '</b></button>'; }).join('');
+  $$('[data-strip] button').forEach(function (b) { b.addEventListener('click', function () { $$('[data-strip] button').forEach(function (x) { x.classList.toggle('on', x === b); }); }); });
+}
+function renderSessions() {
+  $('[data-sessions]').innerHTML = SESSIONS.map(function (s, k) {
+    var c = CLIENTS[s.c], badge = s.st === 'done' ? '<span class="badge b-active">Done</span>' : s.st === 'live' ? '<span class="badge b-frozen live" data-live>● 00:00</span>' : '<span class="badge b-trial">Planned</span>';
+    return '<div class="card session"><p class="t"><span>◷ ' + s.t + '</span>' + badge + '</p><div class="who"><span class="av">' + c.i + '</span><div><b>' + c.n + '</b><small>' + s.w + '</small>' + (s.note ? '<small style="font-size:11.5px">' + s.note + '</small>' : '') + '</div></div>' +
+      (s.st === 'done' ? '' : '<div class="acts">' + (s.st === 'live' ? '<span class="go" style="background:#1d1a18">■ Live activity on the lock screen</span>' : '<button class="go" data-start="' + k + '">▶ Start session</button>') + '<button class="done" data-done="' + k + '">Mark done</button></div>') + '</div>';
+  }).join('');
+  $$('[data-start]').forEach(function (b) { b.addEventListener('click', function () { startSession(+b.dataset.start); }); });
+  $$('[data-done]').forEach(function (b) { b.addEventListener('click', function () { SESSIONS[+b.dataset.done].st = 'done'; clearInterval(liveTimer); renderSessions(); toast('Session marked done, package updated'); }); });
+}
+function startSession(k) {
+  SESSIONS.forEach(function (s) { if (s.st === 'live') s.st = 'planned'; });
+  SESSIONS[k].st = 'live'; renderSessions();
+  var t0 = Date.now(); clearInterval(liveTimer);
+  liveTimer = setInterval(function () {
+    var el = $('[data-live]'); if (!el) return clearInterval(liveTimer);
+    var s = Math.floor((Date.now() - t0) / 1000); el.textContent = '● ' + String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  }, 500);
+}
+function countIncome() {
+  var el = $('[data-income]'), t0 = performance.now();
+  (function tick(now) { var k = Math.min(1, (now - t0) / 900); el.textContent = '₺' + Math.round(4000 * (1 - Math.pow(1 - k, 3))).toLocaleString('en-US'); if (k < 1) requestAnimationFrame(tick); })(t0);
+  $$('[data-bars] span').forEach(function (s) { s.style.height = '0'; requestAnimationFrame(function () { s.style.height = s.dataset.h + '%'; }); });
+}
+function show(name) {
+  $$('[data-screen]').forEach(function (s) { s.classList.toggle('on', s.dataset.screen === name); });
+  var tab = name === 'client' ? 'clients' : name;
+  $$('[data-go]').forEach(function (b) { b.classList.toggle('on', b.dataset.go === tab); });
+  if (name === 'home') countIncome();
+  $('[data-screen="' + name + '"]').scrollTop = 0;
+}
+$$('[data-go]').forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.go); }); });
+$$('[data-filters] button').forEach(function (b) { b.addEventListener('click', function () { filter = b.dataset.f; $$('[data-filters] button').forEach(function (x) { x.classList.toggle('on', x === b); }); renderClients(); }); });
+$('[data-search]').addEventListener('input', function (e) { query = e.target.value.toLowerCase(); renderClients(); });
+$('[data-back]').addEventListener('click', function () { show('clients'); });
+$$('[data-ctabs] button').forEach(function (b) { b.addEventListener('click', function () { $$('[data-ctabs] button').forEach(function (x) { x.classList.toggle('on', x === b); }); if (b.textContent !== 'Info') toast(b.textContent + ': in the app, with Gemini-written plans'); }); });
+$('[data-sw]').addEventListener('click', function (e) { e.currentTarget.classList.toggle('on'); });
+$('[data-dark]').addEventListener('click', function (e) { var on = e.currentTarget.classList.toggle('on'); document.documentElement.dataset.theme = on ? 'dark' : ''; });
+$$('[data-toast]').forEach(function (b) { b.addEventListener('click', function () { toast(b.dataset.toast); }); });
+var toastTimer;
+function toast(text) { var box = $('[data-toast-box]'); box.textContent = text; box.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { box.classList.remove('on'); }, 1900); }
+
+renderClients(); renderStrip(); renderSessions(); countIncome();
+tour({
+  chapters: {
+    home: function () { show('home'); },
+    clients: function () { show('clients'); },
+    client: function () { openClient(current); },
+    calendar: function (auto) { show('calendar'); if (auto) setTimeout(function () { if (!SESSIONS.some(function (s) { return s.st === 'live'; })) startSession(2); }, 1800); },
+    profile: function () { show('profile'); }
+  }
+});
+</script>

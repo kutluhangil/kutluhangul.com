@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Echo Map · tour</title>
+<style>
+/* Echo Map (Expo, iOS and Android) for the kutluhangul.com tour, in the app's dark scheme: theme/colors.ts and theme/fonts.ts.
+   The map is drawn here instead of Mapbox; an echo plays a little synthesised ambience instead of a real recording. */
+@font-face{font-family:Clash;src:url(clash.ttf) format("truetype");font-display:swap}
+@font-face{font-family:General;src:url(general.ttf) format("truetype");font-display:swap}
+@font-face{font-family:General;src:url(general-medium.ttf) format("truetype");font-weight:600;font-display:swap}
+:root{--ink:#171a1f;--slate-deep:#1e242c;--slate:#2a323c;--slate-light:#3a434e;--fog:#9aa3ad;--fog-deep:#6b7480;--mist:#e9ebe8;--ember:#e08a3c;--ember-bright:#f0a55c;--glow:rgba(224,138,60,.18);--error:#c75d5d;--land:#1b2128;--water:#11161b;--contour:#2c3640}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--mist);font:15px/1.4 General,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.screen{position:absolute;inset:0 0 64px;opacity:0;pointer-events:none;transition:opacity .35s}
+.screen.on{opacity:1;pointer-events:auto}
+.full{bottom:0}
+/* map */
+.map{position:absolute;inset:0;background:var(--land);overflow:hidden;touch-action:none;cursor:grab}
+.map svg.tiles{position:absolute;left:-200px;top:-200px;width:790px;height:1200px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center}
+.pin i{width:14px;height:14px;border-radius:50%;background:var(--ember-bright);box-shadow:0 0 0 3px rgba(240,165,92,.35),0 0 18px var(--ember)}
+.pin:before,.pin:after{content:"";position:absolute;inset:8px;border-radius:50%;border:2px solid var(--ember);opacity:0;animation:ring 2.6s infinite}
+.pin:after{animation-delay:1.3s}
+@keyframes ring{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.pin.me i{background:#5aa9d6;box-shadow:0 0 0 4px rgba(90,169,214,.3)}.pin.me:before,.pin.me:after{display:none}
+.brand{position:absolute;left:12px;bottom:12px;font:600 11px General,sans-serif;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:5px}
+.locate{position:absolute;right:16px;bottom:24px;width:44px;height:44px;border-radius:50%;background:rgba(30,36,44,.9);border:1px solid var(--slate-light);display:grid;place-items:center}
+.mic{position:absolute;left:50%;bottom:20px;width:64px;height:64px;margin-left:-32px;border-radius:50%;background:var(--ember);color:var(--ink);display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(224,138,60,.8);transition:transform .2s}
+.mic:active{transform:scale(.94)}
+.mic svg,.locate svg{width:26px;height:26px}.locate svg{width:20px;height:20px}
+.sheet{position:absolute;left:10px;right:10px;bottom:96px;padding:16px;border-radius:22px;background:rgba(30,36,44,.96);border:1px solid var(--slate-light);transform:translateY(30px);opacity:0;pointer-events:none;transition:.35s cubic-bezier(.2,.8,.2,1)}
+.sheet.on{transform:none;opacity:1;pointer-events:auto}
+.sheet h3{font:600 22px Clash,General,sans-serif;letter-spacing:.01em}
+.sheet small{color:var(--fog);font-size:12.5px}
+.player{display:flex;align-items:center;gap:12px;margin-top:14px}
+.play{flex:none;width:46px;height:46px;border-radius:50%;background:var(--ember);color:var(--ink);display:grid;place-items:center}
+.play svg{width:20px;height:20px}
+.wave{flex:1;height:38px;display:flex;align-items:center;gap:2px}
+.wave i{flex:1;border-radius:2px;background:var(--slate-light);transition:background .15s}
+.wave i.done{background:var(--ember-bright)}
+.mem{margin-top:12px;font-size:14px;color:var(--mist);font-style:italic;opacity:.85}
+/* record + save */
+.head{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 18px;font:600 18px General,sans-serif}
+.head svg{width:22px;height:22px}
+.rec{display:grid;justify-items:center;align-content:center;gap:22px;height:calc(100% - 56px)}
+.live{display:flex;align-items:center;gap:3px;height:80px}
+.live i{width:4px;border-radius:2px;background:var(--ember);height:6px;transition:height .12s}
+.big{width:96px;height:96px;border-radius:50%;background:var(--error);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(199,93,93,.5);animation:pulse 1.6s infinite}
+.big b{width:30px;height:30px;border-radius:6px;background:var(--ink)}
+.big.idle{animation:none;background:var(--ember)}.big.idle b{width:34px;height:34px;border-radius:50%}
+@keyframes pulse{70%{box-shadow:0 0 0 22px rgba(199,93,93,0)}}
+.time{font:16px ui-monospace,Menlo,monospace;color:var(--fog);letter-spacing:.1em}
+.form{padding:18px 26px;display:grid;gap:8px}
+.dots{height:2px;border-top:3px dotted var(--ember);margin:18px 0 26px}
+.where{justify-self:center;font:13px ui-monospace,Menlo,monospace;color:var(--fog);display:flex;gap:6px;align-items:center;margin-bottom:10px}
+.form label{font-size:13.5px;color:var(--fog);margin-top:10px}
+.form input,.form textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--slate-light);background:var(--slate-deep);color:var(--mist);font:inherit;outline:none;resize:none}
+.form input:focus,.form textarea:focus{border-color:var(--ember)}
+.save{position:absolute;left:22px;right:22px;bottom:70px;height:52px;border-radius:999px;background:var(--ember);color:var(--ink);font-weight:600;font-size:15.5px}
+.discard{position:absolute;left:0;right:0;bottom:24px;color:var(--fog);font-weight:600}
+/* timeline */
+.tl{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;padding:8px 18px 100px}
+.tl h1{font:600 30px Clash,General,sans-serif;margin:10px 0 4px}
+.year{font:13px ui-monospace,Menlo,monospace;color:var(--ember);letter-spacing:.12em;margin:22px 0 10px;display:flex;align-items:center;gap:10px}
+.year:after{content:"";flex:1;height:1px;background:var(--slate)}
+.echo{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:12px;border-radius:16px;background:var(--slate-deep);border:1px solid var(--slate);margin-bottom:10px;transition:border-color .2s}
+.echo:hover{border-color:var(--slate-light)}
+.echo .ring{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--glow);color:var(--ember-bright)}
+.echo .ring svg{width:18px;height:18px}
+.echo b{font:600 16px Clash,General,sans-serif;letter-spacing:.01em}
+.echo small{display:block;color:var(--fog);font-size:12.5px}
+.echo .d{margin-left:auto;font:12px ui-monospace,Menlo,monospace;color:var(--fog-deep)}
+.echo.new{border-color:var(--ember)}
+/* tabs */
+.tabs{position:absolute;inset:auto 0 0;height:64px;display:grid;grid-template-columns:1fr 1fr;background:var(--slate-deep);border-top:1px solid var(--slate)}
+.tabs button{display:grid;justify-items:center;align-content:center;gap:3px;font-size:11.5px;color:var(--fog)}
+.tabs svg{width:22px;height:22px}
+.tabs button.on{color:var(--ember)}
+.tabs.hide{display:none}
+</style>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7.5 5h3v14h-3zM13.5 5h3v14h-3z" fill="currentColor"/></symbol>
+  <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10M21 12h0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<section class="screen on" data-screen="map">
+  <div class="map" data-map>
+    <svg class="tiles" data-tiles viewBox="0 0 790 1200" aria-hidden="true">
+      <rect width="790" height="1200" fill="#1b2128"/>
+      <path d="M0 0h790v300c-90 30-160 10-240 60s-170 40-260 10S100 330 0 360z" fill="#11161b"/>
+      <path d="M560 760c60-30 140-20 230 10v430H520c-30-90-40-170-10-260 10-50 20-160 50-180z" fill="#11161b"/>
+      <path d="M220 520c70-40 170-30 220 20s30 140-40 170-180 20-220-30-30-120 40-160z" fill="#1f2a24"/>
+      <g fill="none" stroke="#2c3640" stroke-width="1"><path d="M0 420c140 30 280 10 400 60s250 40 390 10"/><path d="M0 470c150 20 290 20 420 70s240 20 370 0"/><path d="M60 0c40 200 30 400 90 600s30 400 70 600"/><path d="M520 0c-20 160 20 330-10 500s40 420 0 700"/></g>
+      <g fill="none" stroke="#38424e" stroke-linecap="round"><path d="M0 600h790" stroke-width="6"/><path d="M300 360v840" stroke-width="6"/><path d="M0 860c200-20 400 40 560-20" stroke-width="5"/><path d="M640 300c-40 200-140 400-160 900" stroke-width="5"/></g>
+      <g fill="none" stroke="#2e3742" stroke-linecap="round" stroke-width="2.5"><path d="M0 700h560M0 980h520M120 360v840M420 380v820M200 600l100 120M300 760h260M180 1080h340M0 520h200M420 480h300"/></g>
+      <g font-family="General,sans-serif" font-size="12" fill="#6b7480" font-style="italic"><text x="248" y="610" font-size="15" fill="#7e8893">Moda Park</text><text x="610" y="900" font-size="13">Marmara</text><text x="330" y="160" font-size="15">Bosphorus</text></g>
+      <g font-family="General,sans-serif" font-size="11" fill="#5d6773"><text x="20" y="594">Bağdat Cd.</text><text x="306" y="480" transform="rotate(90 306 480)">Moda Cd.</text><text x="40" y="694">Şair Nefi Sk.</text><text x="190" y="974">Caferağa Sk.</text><text x="430" y="1074">Kadıköy İskele</text></g>
+    </svg>
+    <div data-pins></div>
+    <span class="brand">◐ mapbox</span>
+  </div>
+  <button class="locate" data-locate aria-label="My location"><svg><use href="#i-locate"/></svg></button>
+  <button class="mic" data-record aria-label="Record an echo"><svg><use href="#i-mic"/></svg></button>
+  <div class="sheet" data-sheet>
+    <small class="mono" data-s-where>📍 Moda, İstanbul</small>
+    <h3 data-s-title>Ferry horns at dusk</h3>
+    <small data-s-date>12 June 2024 · 0:24</small>
+    <div class="player"><button class="play" data-play aria-label="Play"><svg><use href="#i-play" data-play-ico/></svg></button><div class="wave" data-wave></div></div>
+    <p class="mem" data-s-mem>“The ferry left right as the sun went down.”</p>
+  </div>
+</section>
+
+<section class="screen full" data-screen="record">
+  <div class="head">New echo <button data-cancel aria-label="Close"><svg><use href="#i-x"/></svg></button></div>
+  <div class="rec">
+    <div class="live" data-live></div>
+    <button class="big" data-stop aria-label="Stop"><b></b></button>
+    <p class="time" data-time>0:00</p>
+  </div>
+</section>
+
+<section class="screen full" data-screen="save">
+  <div class="head">New echo <button data-cancel aria-label="Close"><svg><use href="#i-x"/></svg></button></div>
+  <div class="form">
+    <div class="dots"></div>
+    <p class="where"><svg width="15" height="15"><use href="#i-pin"/></svg>Kadıköy, İstanbul</p>
+    <label for="t">Title</label><input id="t" data-title value="Kadıköy, İstanbul">
+    <label for="m">Memory</label><textarea id="m" rows="3" data-memory placeholder="What do you want to remember?"></textarea>
+  </div>
+  <button class="save" data-save>Save this echo</button>
+  <button class="discard" data-cancel>Discard</button>
+</section>
+
+<section class="screen" data-screen="timeline">
+  <div class="tl"><h1>Timeline</h1><p style="color:var(--fog);font-size:14px">The sounds you saved, oldest memories and all.</p><div data-list></div></div>
+</section>
+
+<nav class="tabs" data-tabs>
+  <button class="on" data-go="map"><svg><use href="#i-pin"/></svg>Map</button>
+  <button data-go="timeline"><svg><use href="#i-clock"/></svg>Timeline</button>
+</nav>
+
+<script src="/apps/_kit/tour.js"></script>
+<script>
+// x, y on the drawn map; tone shapes the synthesised ambience
+var ECHOES = [
+  { t: 'Ferry horns at dusk', w: 'Moda, İstanbul', d: '12 June 2024', y: 2024, len: 24, x: 380, y2: 400, tone: 'sea', m: '“The ferry left right as the sun went down.”' },
+  { t: 'Rain on the market roof', w: 'Kadıköy, İstanbul', d: '3 March 2023', y: 2023, len: 41, x: 170, y2: 650, tone: 'rain', m: '“Everyone hid under the fish stalls.”' },
+  { t: 'Seagulls over the pier', w: 'Kadıköy İskele', d: '28 August 2022', y: 2022, len: 18, x: 470, y2: 1040, tone: 'sea', m: '' },
+  { t: 'Night tram bell', w: 'Moda Cd., İstanbul', d: '9 January 2021', y: 2021, len: 12, x: 310, y2: 760, tone: 'city', m: '“The last tram, almost empty.”' },
+];
+var pan = { x: 0, y: 0 }, open = null, audio = null;
+
+function renderPins() {
+  $('[data-pins]').innerHTML = ECHOES.map(function (e, k) {
+    return '<button class="pin" data-pin="' + k + '" style="left:' + (e.x - 200 + pan.x) + 'px;top:' + (e.y2 - 200 + pan.y) + 'px" aria-label="' + e.t + '"><i></i></button>';
+  }).join('') + '<span class="pin me" style="left:' + (195 + pan.x) + 'px;top:' + (420 + pan.y) + 'px"><i></i></span>';
+  $$('[data-pin]').forEach(function (b) { b.addEventListener('click', function (ev) { ev.stopPropagation(); openEcho(+b.dataset.pin); }); });
+}
+function moveMap() { $('[data-tiles]').style.transform = 'translate(' + pan.x + 'px,' + pan.y + 'px)'; renderPins(); }
+function openEcho(k) {
+  var e = ECHOES[k]; open = k; stop();
+  $('[data-s-where]').textContent = '📍 ' + e.w;
+  $('[data-s-title]').textContent = e.t;
+  $('[data-s-date]').textContent = e.d + ' · 0:' + String(e.len).padStart(2, '0');
+  $('[data-s-mem]').textContent = e.m;
+  $('[data-wave]').innerHTML = Array.from({ length: 42 }, function (_, i) { var h = 18 + Math.abs(Math.sin(i * 1.7 + k) * 60 + Math.sin(i * 0.4) * 20); return '<i style="height:' + Math.min(100, h) + '%"></i>'; }).join('');
+  $('[data-sheet]').classList.add('on');
+  pan = { x: Math.max(-380, Math.min(200, 195 - (e.x - 200))), y: Math.max(-640, Math.min(200, 250 - (e.y2 - 200))) }; moveMap();
+}
+// a little ambience synthesised in the browser: filtered noise, with gulls or a bell on top
+function play() {
+  if (open === null) return;
+  var e = ECHOES[open], ctx = new (window.AudioContext || window.webkitAudioContext)(), len = Math.min(e.len, 8);
+  var buf = ctx.createBuffer(1, ctx.sampleRate * len, ctx.sampleRate), d = buf.getChannelData(0), last = 0;
+  for (var i = 0; i < d.length; i++) { var w = Math.random() * 2 - 1; last = e.tone === 'rain' ? w * 0.5 : (last + 0.02 * w) / 1.02; d[i] = last * (e.tone === 'rain' ? 0.35 : 3.2); }
+  var src = ctx.createBufferSource(); src.buffer = buf;
+  var f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = e.tone === 'rain' ? 2400 : 700;
+  var g = ctx.createGain(); g.gain.setValueAtTime(0, 0); g.gain.linearRampToValueAtTime(0.5, 0.6); g.gain.linearRampToValueAtTime(0, len);
+  src.connect(f).connect(g).connect(ctx.destination); src.start();
+  if (e.tone !== 'rain') for (var n = 0; n < 3; n++) { var o = ctx.createOscillator(), og = ctx.createGain(), t = 1 + n * 2.1; o.type = e.tone === 'city' ? 'sine' : 'triangle'; o.frequency.setValueAtTime(e.tone === 'city' ? 1320 : 1900, t); if (e.tone !== 'city') o.frequency.exponentialRampToValueAtTime(1200, t + 0.35); og.gain.setValueAtTime(0, t); og.gain.linearRampToValueAtTime(0.05, t + 0.05); og.gain.exponentialRampToValueAtTime(0.0001, t + (e.tone === 'city' ? 1.2 : 0.4)); o.connect(og).connect(ctx.destination); o.start(t); o.stop(t + 1.3); }
+  var bars = $$('[data-wave] i'), t0 = performance.now();
+  audio = { ctx: ctx, raf: 0 };
+  $('[data-play-ico]').setAttribute('href', '#i-pause');
+  (function tick(now) { var k = (now - t0) / (len * 1000); bars.forEach(function (b, i) { b.classList.toggle('done', i / bars.length < k); }); if (k < 1 && audio) audio.raf = requestAnimationFrame(tick); else stop(); })(t0);
+}
+function stop() {
+  if (!audio) return;
+  cancelAnimationFrame(audio.raf); audio.ctx.close(); audio = null;
+  $('[data-play-ico]').setAttribute('href', '#i-play');
+  $$('[data-wave] i').forEach(function (b) { b.classList.remove('done'); });
+}
+var recTimer = null;
+function record() {
+  stop(); show('record');
+  var live = $('[data-live]'); live.innerHTML = Array.from({ length: 34 }, function () { return '<i></i>'; }).join('');
+  var t0 = Date.now(); clearInterval(recTimer);
+  recTimer = setInterval(function () {
+    var s = Math.floor((Date.now() - t0) / 1000);
+    $('[data-time]').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    $$('i', live).forEach(function (b, i) { b.style.height = 6 + Math.random() * (30 + 40 * Math.abs(Math.sin(Date.now() / 400 + i / 3))) + 'px'; });
+  }, 120);
+}
+function renderList(fresh) {
+  var years = {};
+  ECHOES.forEach(function (e, k) { (years[e.y] = years[e.y] || []).push(k); });
+  $('[data-list]').innerHTML = Object.keys(years).sort().reverse().map(function (y) {
+    return '<p class="year">' + y + '</p>' + years[y].map(function (k) { var e = ECHOES[k]; return '<button class="echo' + (fresh === k ? ' new' : '') + '" data-echo="' + k + '"><span class="ring"><svg><use href="#i-wave"/></svg></span><span><b>' + e.t + '</b><small>' + e.w + ' · ' + e.d + '</small></span><span class="d">0:' + String(e.len).padStart(2, '0') + '</span></button>'; }).join('');
+  }).join('');
+  $$('[data-echo]').forEach(function (b) { b.addEventListener('click', function () { show('map'); openEcho(+b.dataset.echo); }); });
+}
+function show(name) {
+  if (name !== 'record') clearInterval(recTimer);
+  $$('[data-screen]').forEach(function (s) { s.classList.toggle('on', s.dataset.screen === name); });
+  $('[data-tabs]').classList.toggle('hide', name === 'record' || name === 'save');
+  $$('[data-go]').forEach(function (b) { b.classList.toggle('on', b.dataset.go === name); });
+  if (name !== 'map') { stop(); $('[data-sheet]').classList.remove('on'); }
+}
+
+// drag the map around
+(function () {
+  var map = $('[data-map]'), start = null;
+  map.addEventListener('pointerdown', function (e) { if (e.target.closest('.pin')) return; start = { x: e.clientX - pan.x, y: e.clientY - pan.y, moved: false }; map.setPointerCapture(e.pointerId); });
+  map.addEventListener('pointermove', function (e) { if (!start) return; start.moved = true; pan = { x: Math.max(-380, Math.min(200, e.clientX - start.x)), y: Math.max(-640, Math.min(200, e.clientY - start.y)) }; $('[data-tiles]').style.transition = 'none'; moveMap(); });
+  map.addEventListener('pointerup', function () { if (start && !start.moved) { $('[data-sheet]').classList.remove('on'); stop(); } start = null; $('[data-tiles]').style.transition = ''; });
+})();
+$('[data-play]').addEventListener('click', function () { audio ? stop() : play(); });
+$('[data-locate]').addEventListener('click', function () { pan = { x: 0, y: 0 }; $('[data-sheet]').classList.remove('on'); moveMap(); });
+$('[data-record]').addEventListener('click', record);
+$('[data-stop]').addEventListener('click', function () { show('save'); });
+$$('[data-cancel]').forEach(function (b) { b.addEventListener('click', function () { show('map'); }); });
+$('[data-save]').addEventListener('click', function () {
+  ECHOES.unshift({ t: $('[data-title]').value || 'Untitled echo', w: 'Kadıköy, İstanbul', d: '1 December 2026', y: 2026, len: Math.max(3, parseInt($('[data-time]').textContent.split(':')[1], 10) || 6), x: 395, y2: 620, tone: 'city', m: $('[data-memory]').value ? '“' + $('[data-memory]').value + '”' : '' });
+  renderList(0); show('timeline');
+});
+$$('[data-go]').forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.go); }); });
+
+moveMap(); renderList();
+tour({
+  chapters: {
+    map: function (auto) { show('map'); if (auto) setTimeout(function () { openEcho(0); }, 900); },
+    record: function () { record(); },
+    save: function () { show('save'); },
+    timeline: function () { show('timeline'); }
+  }
+});
+</script>

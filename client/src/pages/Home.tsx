@@ -1,4 +1,5 @@
 import { NotebookHero } from "@/components/notebook/NotebookHero";
+import { AppsSection } from "@/components/notebook/AppsSection";
 import { WorkSection } from "@/components/notebook/WorkSection";
 import { CaseFilesSection } from "@/components/notebook/CaseFilesSection";
 import { AboutSection } from "@/components/notebook/AboutSection";
@@ -14,6 +15,7 @@ export default function Home() {
     <div className="notebook">
       <main id="main">
         <NotebookHero />
+        <AppsSection />
         <WorkSection />
         <CaseFilesSection />
         <AboutSection />

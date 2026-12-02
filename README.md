@@ -9,10 +9,10 @@
   <img alt="GitHub" src="https://img.shields.io/badge/GitHub-synced-ffae21?style=for-the-badge&labelColor=14100c">
 </p>
 
-<p><em>My portfolio, written like a notebook: one typewriter face on paper, a highlighter and a rubber stamp.<br>
-Every site I have shipped is a card in the deck, and every repository has its own case file. GitHub keeps both up to date.</em></p>
+<p><em>My portfolio, written like a notebook: one typewriter face on paper and a highlighter.<br>
+Every app I have shipped runs in one window that turns into each of them, every site is a card in the deck, and every repository has its own case file. GitHub keeps both up to date.</em></p>
 
-<a href="https://www.kutluhangul.com/"><img src="docs/screenshots/01-hero.webp" alt="The hero: a pencil portrait, the typed headline and the experience badges" width="100%"></a>
+<a href="https://www.kutluhangul.com/"><img src="docs/screenshots/01-hero.webp" alt="The hero: the typed headline, the experience badges and an index of the apps" width="100%"></a>
 
 </div>
 
@@ -47,7 +47,8 @@ A portfolio goes stale the week after it ships. This one reads my GitHub instead
 
 | | |
 |---|---|
-| **Notebook hero** | A greeting types itself, then docks into the ruled nav. The headline gets a marker stroke, the portrait is a pencil sketch made from a photo, and a red rubber stamp sits beside it. |
+| **Notebook hero** | A greeting types itself, then docks into the ruled nav. The headline gets a marker stroke, and the right half is an index of the apps: each line opens its app below. |
+| **Apps** | Eleven Mac, Linux and phone apps, each running as a working copy you can click through, like the tour on the Perde site. Perde and Pulse are their own sites' tours, QuotaDeck and SubSense are the real apps built on demo data, the rest are copies drawn from each app's source (ScreenDrop's ripple is its Metal shader ported to WebGL). Pick one and the frame morphs (a Mac window into a phone and back) while a scan line sweeps down; chapters play by themselves, a dock of icons jumps to any of them, and a platform switch flips macOS / Windows / Linux or iOS / Android. |
 | **Experience badges** | Hotels, Amazon and ReBuildReBreak open a small card with the role and the years. |
 | **The deck** | Every live site as a full-width card that stacks as you scroll. Only the cards near the viewport are rendered. |
 | **Phone screenshots** | On small screens the cards switch to a portrait shot of each site, taken at 390 × 780. |
@@ -95,7 +96,7 @@ flowchart LR
 
 | Route | Page |
 |---|---|
-| `/` | Hero, the deck, case files, about and path, toolkit, credentials, notes, contact |
+| `/` | Hero, apps, the deck, case files, about and path, toolkit, credentials, notes, contact |
 | `/work/:slug` | One repository's case file |
 | `/blog` | Notes, filterable by category |
 | `/now` | What I am focused on right now |
@@ -105,7 +106,7 @@ flowchart LR
 
 ## Türkçe özet
 
-**kutluhangul.com**, defter temalı kişisel portfolyo sitem: daktilo yazısı, kâğıt dokusu, fosforlu kalem ve kırmızı mühür. Yayındaki her sitem kaydırdıkça üst üste dizilen bir kart, her açık depom da arama ve filtreyle gezilebilen bir proje dosyası olarak görünüyor. Proje dosyasında README, dil oranları ve son commit'ler var. Veri doğrudan GitHub'dan geliyor: yeni bir repo açıp homepage eklediğimde site kendiliğinden güncelleniyor. Sitelerin ekran görüntülerini her gece ev sunucumdaki bir Docker işi alıyor.
+**kutluhangul.com**, defter temalı kişisel portfolyo sitem: daktilo yazısı, kâğıt dokusu ve fosforlu kalem. Mac, Linux ve telefon uygulamalarım tek bir pencerede, her biri tıklanabilir çalışan bir kopya olarak: Perde ve Pulse kendi sitelerinin turları, QuotaDeck ve SubSense demo verisiyle derlenmiş gerçek uygulamalar, kalanlar uygulamanın kaynağından birebir çizilmiş kopyalar. Bir uygulama seçince pencere ona dönüşüyor, bölümler kendiliğinden ilerliyor. Yayındaki her sitem kaydırdıkça üst üste dizilen bir kart, her açık depom da arama ve filtreyle gezilebilen bir proje dosyası olarak görünüyor. Proje dosyasında README, dil oranları ve son commit'ler var. Veri doğrudan GitHub'dan geliyor: yeni bir repo açıp homepage eklediğimde site kendiliğinden güncelleniyor. Sitelerin ekran görüntülerini her gece ev sunucumdaki bir Docker işi alıyor.
 
 <img src="docs/media/divider.svg" width="100%" alt="">
 
@@ -131,11 +132,12 @@ Environment variable names: `VITE_WEB3FORMS_KEY` (contact form, a public form ke
 api/                    Vercel functions: projects, repo, presence
 client/src/
   components/notebook/  every section of the notebook
+  components/apps/      AppStage.tsx (the morphing window that runs each copy in an iframe)
   components/ui/        henry.tsx (hero), scroll-stacking-cards.tsx (deck)
-  data/                 content.ts (all copy), posts.tsx, projects.overrides.ts, projects.snapshot.json
+  data/                 content.ts (all copy), apps.ts (the app tour), posts.tsx, projects.overrides.ts, projects.snapshot.json
   lib/projects.ts       GitHub repo → case file → deck card
   pages/                Home, CaseFile, Blog, Now, Uses
-client/public/          hero art, screenshots, case file fallbacks, sitemap
+client/public/          apps/ (a working copy per app, _kit/tour.js the chapter bridge), hero avatars, site screenshots, case file fallbacks, sitemap
 deploy/shots/           the nightly screenshot service (Docker + Cloudflare Tunnel)
 script/                 sync-projects.ts, shots.ts, github.ts, build.ts
 ```

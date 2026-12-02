@@ -26,7 +26,7 @@ export function AboutSection() {
 
       <div className="nb-page-gutter grid gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-24">
         {/* a photo taped into the notebook */}
-        <figure className="relative mx-auto w-full max-w-sm -rotate-2 bg-nb-card p-3 pb-12 shadow-[0_30px_60px_-30px_rgba(31,27,22,0.45)] lg:mx-0">
+        <figure className="relative mx-auto w-full max-w-sm -rotate-2 bg-nb-card p-3 pb-12 shadow-[0_30px_60px_-30px_rgba(31,27,22,0.45)] lg:mx-0 lg:self-start">
           <span aria-hidden className="absolute -top-3 left-1/2 h-7 w-28 -translate-x-1/2 rotate-3 bg-nb-highlight/35 mix-blend-multiply" />
           <img src="/images/profile-avatar.jpg" alt="Kutluhan Gül" width={600} height={750} loading="lazy" className="aspect-[4/5] w-full object-cover grayscale-[0.25] sepia-[0.15]" />
           <figcaption className="absolute right-4 bottom-3 left-4 flex justify-between text-sm text-nb-muted">

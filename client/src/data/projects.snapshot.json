@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T10:40:22.756Z",
+  "generatedAt": "2026-12-02T00:57:44.846Z",
   "repos": [
     {
       "name": "aipointerfind",
@@ -83,7 +83,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-07-23T12:52:21Z",
-      "pushed_at": "2026-11-28T09:00:13Z",
+      "pushed_at": "2026-12-01T22:50:41Z",
       "archived": false
     },
     {
@@ -827,7 +827,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-04-07T22:16:48Z",
-      "pushed_at": "2026-12-01T10:38:40Z",
+      "pushed_at": "2026-12-01T10:41:02Z",
       "archived": false
     },
     {
@@ -1559,12 +1559,12 @@
       "homepage": null,
       "html_url": "https://github.com/kutluhangil/silicon-duel",
       "default_branch": "main",
-      "language": null,
+      "language": "TypeScript",
       "topics": [],
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-11-28T21:16:38Z",
-      "pushed_at": "2026-11-28T21:16:39Z",
+      "pushed_at": "2026-12-02T00:53:44Z",
       "archived": false
     },
     {

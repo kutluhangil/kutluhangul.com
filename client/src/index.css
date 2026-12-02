@@ -68,7 +68,8 @@
     .nb-page-gutter { padding-inline: 40px; }
   }
   @media (min-width: 1024px) {
-    .nb-page-gutter { padding-inline: clamp(48px, 5.9vw, 112px); }
+    /* the text keeps a fixed measure: past 1200px the extra width goes to the margins, not the lines */
+    .nb-page-gutter { padding-inline: max(clamp(48px, 5.9vw, 112px), calc((100% - 1200px) / 2)); }
   }
 
   /* type scale shared by every section */

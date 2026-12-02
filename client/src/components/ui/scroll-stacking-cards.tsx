@@ -115,7 +115,7 @@ function Card({ p, i, count, progress, still, ground }: {
   return (
     <motion.article
       aria-label={`${p.name}: ${p.summary}`}
-      className="col-start-1 row-start-1 mt-[4svh] w-[min(100%,calc(84svh*16/9),1480px)] origin-[50%_25%] will-change-[transform,filter] max-sm:w-full"
+      className="col-start-1 row-start-1 mt-[4svh] w-[min(100%,calc(84svh*16/9),1200px)] origin-[50%_25%] will-change-[transform,filter] max-sm:w-full"
       style={{ zIndex: i + 1, display, ...(still ? { y: stillY } : { y, rotateX, scale, filter }) }}
     >
       <div className="relative overflow-hidden rounded-[24px] shadow-[0_50px_90px_-35px_rgba(10,12,20,0.5)]" style={{ background: ground }}>

@@ -1,10 +1,11 @@
 import Henry, { ExperienceBadge, MarkerHighlight, NoWrap, SoftBreak, type HenryNavItem } from "@/components/ui/henry";
+import { HeroAppIndex } from "@/components/notebook/HeroAppIndex";
 import { notebook, profile } from "@/data/content";
 
 // three links: with the greeting beside them, a fourth no longer fits a phone's width
 const NAV: HenryNavItem[] = [
+  { label: "Apps", key: "a", href: "#apps" },
   { label: "Work", key: "w", href: "#work" },
-  { label: "Notes", key: "n", href: "/blog" },
   { label: "Contact", key: "c", href: "#contact" },
 ];
 
@@ -12,9 +13,6 @@ const AVATARS = [
   { src: "/hero/avatar-photo.webp", alt: "" },
   { src: "/hero/avatar-blueprint.webp", alt: "" },
 ];
-
-const SKETCH = { poster: "/hero/sketch.webp", width: 1280, height: 720 };
-const STAMP = { src: "/hero/stamp.svg", width: 768, height: 512 };
 
 export function NotebookHero() {
   const { hotels, amazon, studio } = notebook.experience;
@@ -49,11 +47,10 @@ export function NotebookHero() {
           </NoWrap>
         </>
       }
-      primaryAction={{ label: "See the work", href: "#work" }}
+      primaryAction={{ label: "See the apps", href: "#apps" }}
       secondaryAction={{ label: "Download CV", href: profile.cv }}
       avatars={AVATARS}
-      sketch={SKETCH}
-      stamp={STAMP}
+      aside={<HeroAppIndex />}
     />
   );
 }

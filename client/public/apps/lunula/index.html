@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lunula · tour</title>
+<style>
+/* Lunula (SwiftUI, macOS) for the kutluhangul.com tour, after the app's own design studio (docs/design/lunula-v25-craft-studio.html):
+   the island in the notch with Home, Shelf and Tools, the obsidian or Liquid Glass surface, and the settings window. */
+@font-face{font-family:Inter;src:url(/apps/_kit/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;user-select:none}
+body{font:13px/1.25 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(60% 70% at 18% 30%,rgba(120,70,230,.55),transparent 70%),radial-gradient(55% 60% at 85% 20%,rgba(40,120,220,.45),transparent 70%),radial-gradient(70% 50% at 50% 100%,rgba(200,80,120,.3),transparent 70%),#0b0a1c}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.menubar{position:absolute;inset:0 0 auto;height:32px;display:flex;align-items:center;gap:18px;padding:0 18px;font-size:13.5px;font-weight:500;background:rgba(0,0,0,.18)}
+.menubar b{font-weight:700}.menubar .sp{flex:1}
+/* the island */
+.island{position:absolute;z-index:5;left:50%;top:0;transform:translateX(-50%);width:200px;height:32px;background:#000;border-radius:0 0 14px 14px;overflow:hidden;
+  transition:width .55s cubic-bezier(.2,1.1,.3,1),height .55s cubic-bezier(.2,1.1,.3,1),border-radius .5s,box-shadow .4s}
+.island.glass{background:rgba(20,20,28,.55);backdrop-filter:blur(26px) saturate(1.8);-webkit-backdrop-filter:blur(26px) saturate(1.8);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.25)}
+.island.open{width:560px;height:212px;border-radius:0 0 30px 30px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.island.drop{box-shadow:0 0 0 2px #f5bd62,0 0 40px -6px #f5bd62}
+.compact{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 14px;transition:opacity .25s}
+.island.open .compact{opacity:0}
+.eq{display:flex;gap:2px;align-items:flex-end;height:12px}
+.eq i{width:3px;border-radius:1px;background:linear-gradient(#ff7ac6,#a86bff);animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}.eq i:nth-child(4){animation-delay:-.15s}
+.eq.paused i{animation-play-state:paused}
+@keyframes eq{0%,100%{height:3px}50%{height:12px}}
+.cmini{font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;color:#ffb35c}
+.full{position:absolute;left:0;right:0;top:0;height:212px;padding:8px 16px 14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.island.open .full{opacity:1;transition-delay:.18s;pointer-events:auto}
+.top{display:flex;align-items:center;gap:12px;height:22px;color:rgba(255,255,255,.75);font-size:12px}
+.top .cam{width:9px;height:9px;border-radius:50%;background:#1d2238;box-shadow:inset 0 0 0 2px #0c0e18;margin:0 auto}
+.tabs{display:flex;gap:4px}
+.tabs button{padding:3px 11px;border-radius:999px;font-size:12px;color:rgba(255,255,255,.6)}
+.tabs button.on{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2)}
+.pane{display:none;margin-top:10px}.pane.on{display:block;animation:in .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.np{display:flex;gap:12px;align-items:center}
+.cover{flex:none;width:58px;height:58px;border-radius:12px;background:linear-gradient(135deg,#ff4fa3,#7b4dff 60%,#2a6bff);display:grid;place-items:center;font-size:20px;box-shadow:0 8px 20px -8px #7b4dff}
+.np .meta{flex:1;min-width:0}.np b{font-size:14px}.np small{display:block;color:rgba(255,255,255,.55);font-size:12px}
+.prog{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:10.5px;color:rgba(255,255,255,.55);font-variant-numeric:tabular-nums}
+.bar{flex:1;height:4px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff4fa3,#ff9f43)}
+.ctl{display:flex;gap:10px;align-items:center}
+.ctl button{color:rgba(255,255,255,.8);font-size:11px}
+.ctl .pp{width:30px;height:30px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:11px}
+.lyric{margin:7px 0 0 70px;font-size:11.5px;color:rgba(255,255,255,.85)}.lyric span{display:block;color:rgba(255,255,255,.4)}
+.cards{display:grid;grid-template-columns:1fr 1fr .8fr;gap:8px;margin-top:10px}
+.cards div{padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.08);font-size:12px;font-weight:600;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.1)}
+.cards small{display:block;font-weight:400;color:rgba(255,255,255,.55);font-size:11px;margin-top:2px}
+/* shelf */
+.shelf{display:flex;gap:10px;min-height:120px;padding:12px;border-radius:16px;border:1.5px dashed rgba(255,255,255,.22);align-items:center}
+.shelf .empty{flex:1;text-align:center;color:rgba(255,255,255,.5);font-size:12px}
+.file{width:76px;display:grid;justify-items:center;gap:6px;text-align:center;font-size:11px;color:rgba(255,255,255,.85);cursor:grab;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.doc{width:46px;height:56px;border-radius:6px;position:relative;background:var(--c);box-shadow:0 6px 14px -6px rgba(0,0,0,.6)}
+.doc:after{content:attr(data-ext);position:absolute;inset:auto 0 6px;text-align:center;font-size:9px;font-weight:800;letter-spacing:.06em;color:rgba(0,0,0,.6)}
+/* tools */
+.tools{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
+.timer{padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.08);display:grid;gap:8px}
+.timer .big{font-size:40px;font-weight:300;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.timer .row{display:flex;gap:6px}
+.timer .row button{padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.12);font-size:12px;font-weight:600}
+.timer .row button.go{background:#ff9f43;color:#1a0d00}
+.mini{display:grid;gap:8px}
+.mini button{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.08);font-size:12px;text-align:left}
+.mini button.on{background:rgba(255,77,77,.22);box-shadow:inset 0 0 0 .5px rgba(255,90,90,.6)}
+.mini i{font-style:normal;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:rgba(255,255,255,.12)}
+/* desktop */
+.icons{position:absolute;right:26px;top:70px;display:grid;gap:22px}
+.dicon{display:grid;justify-items:center;gap:5px;width:82px;font-size:11.5px;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.6);cursor:grab;touch-action:none}
+.dicon.drag{position:fixed;z-index:9;pointer-events:none;opacity:.9}
+.coach{position:absolute;left:50%;top:250px;transform:translateX(-50%);padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.35);font-size:12px;color:rgba(255,255,255,.8);backdrop-filter:blur(10px);transition:opacity .4s}
+.dock{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:10px;padding:8px 10px;border-radius:20px;background:rgba(255,255,255,.14);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.3)}
+.dock span{width:46px;height:46px;border-radius:12px;background:linear-gradient(160deg,var(--a),var(--b))}
+.dock .lun{background:#0b0b0f;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);cursor:pointer}
+/* settings window */
+.win{position:absolute;z-index:6;left:50%;top:150px;width:720px;height:470px;margin-left:-360px;display:flex;border-radius:14px;overflow:hidden;background:rgba(32,30,40,.82);backdrop-filter:blur(40px) saturate(1.6);-webkit-backdrop-filter:blur(40px) saturate(1.6);box-shadow:0 40px 90px -30px rgba(0,0,0,.8),inset 0 0 0 .5px rgba(255,255,255,.18);
+  transform-origin:50% 0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.win.off{opacity:0;transform:scale(.94) translateY(12px);pointer-events:none}
+.side{width:200px;padding:14px 10px;background:rgba(255,255,255,.04);border-right:.5px solid rgba(255,255,255,.1)}
+.lights{display:flex;gap:8px;margin:0 0 22px 6px}.lights i{width:12px;height:12px;border-radius:50%}
+.side button{display:flex;align-items:center;gap:9px;width:100%;padding:6px 9px;border-radius:7px;font-size:13px;text-align:left;color:rgba(255,255,255,.85)}
+.side button.on{background:rgba(255,255,255,.12)}
+.side i{font-style:normal;width:20px;height:20px;border-radius:5px;display:grid;place-items:center;font-size:11px}
+.content{flex:1;padding:22px 26px;overflow:auto}
+.content h2{font-size:20px;font-weight:700;margin-bottom:14px}
+.group{border-radius:10px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.08);margin-bottom:16px}
+.srow{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:.5px solid rgba(255,255,255,.08)}
+.srow:last-child{border:0}.srow .sp{flex:1}.srow small{display:block;color:rgba(255,255,255,.5);font-size:11.5px}
+.seg{display:flex;padding:2px;border-radius:7px;background:rgba(0,0,0,.25)}
+.seg button{padding:4px 12px;border-radius:5px;font-size:12px;color:rgba(255,255,255,.75)}
+.seg button.on{background:rgba(255,255,255,.2);color:#fff}
+.sw{width:38px;height:22px;border-radius:999px;background:rgba(255,255,255,.2);position:relative;transition:background .2s}
+.sw:after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw.on{background:#0a84ff}.sw.on:after{transform:translateX(16px)}
+.grip{color:rgba(255,255,255,.35);letter-spacing:-2px}
+</style>
+
+<div class="menubar">
+  <svg width="14" height="17" viewBox="0 0 14 17" fill="#fff" aria-hidden="true"><path d="M11.6 9c0-2 1.7-3 1.8-3a3.9 3.9 0 0 0-3-1.7c-1.3-.1-2.5.8-3.2.8s-1.7-.8-2.8-.7A4.2 4.2 0 0 0 .9 6.5c-1.5 2.6-.4 6.4 1 8.5.7 1 1.5 2.1 2.6 2.1s1.4-.7 2.7-.7 1.6.7 2.7.7 1.8-1 2.5-2a8.6 8.6 0 0 0 1.1-2.3A3.6 3.6 0 0 1 11.6 9zM9.6 2.9A3.6 3.6 0 0 0 10.4.3a3.7 3.7 0 0 0-2.4 1.2 3.5 3.5 0 0 0-.9 2.5 3 3 0 0 0 2.5-1.1z"/></svg>
+  <b>Xcode</b><span>File</span><span>Edit</span><span>View</span>
+  <span class="sp"></span><span>Wi-Fi</span><span>94%</span><span>Mon 14:20</span>
+</div>
+
+<div class="island" data-island>
+  <div class="compact"><span class="eq" data-eq><i></i><i></i><i></i><i></i></span><span class="cmini" data-cmini></span></div>
+  <div class="full">
+    <div class="top"><span>♫</span><span>☕︎</span><span>◉</span><span class="cam"></span><span class="tabs" data-tabs><button class="on" data-tab="home">Home</button><button data-tab="shelf">Shelf</button><button data-tab="tools">Tools</button></span></div>
+    <div class="pane on" data-pane="home">
+      <div class="np">
+        <span class="cover">♫</span>
+        <div class="meta"><b>Midnight City</b><small>M83 · Hurry Up, We’re Dreaming</small>
+          <div class="prog"><span data-pos>1:42</span><span class="bar"><i data-bar style="width:42%"></i></span><span>-2:21</span></div></div>
+        <div class="ctl"><button aria-label="Previous">⏮</button><button class="pp" data-pp aria-label="Pause">❚❚</button><button aria-label="Next">⏭</button></div>
+      </div>
+      <p class="lyric">Waiting in a car, waiting for a ride in the dark<span>The night city grows, look and see her eyes, they glow</span></p>
+      <div class="cards"><div>14:30 Design review<small>Google Meet · in 10 min</small></div><div>İstanbul · 19°C<small>Clear · wind 11 km/h</small></div><div>↓ 4.8 MB/s<small>↑ 0.6 MB/s</small></div></div>
+    </div>
+    <div class="pane" data-pane="shelf"><div class="shelf" data-shelf><p class="empty">Drag a file from the desktop up to the notch.<br>It waits here until you drop it somewhere.</p></div></div>
+    <div class="pane" data-pane="tools">
+      <div class="tools">
+        <div class="timer"><span style="font-size:11.5px;color:rgba(255,255,255,.6)">Focus timer</span><span class="big" data-tbig>25:00</span><div class="row"><button class="go" data-tgo>Start</button><button data-treset>Reset</button><button data-t5>+5 min</button></div></div>
+        <div class="mini"><button data-rec><i>●</i>Screen recording<span style="margin-left:auto;color:rgba(255,255,255,.5)">2×</span></button><button data-ai><i>✦</i>Mini AI · ask the notch</button><button data-cb><i>⧉</i>Clipboard · 8 items</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p class="coach" data-coach>Hover the notch</p>
+
+<div class="icons">
+  <div class="dicon" data-file="pdf" data-c="#ff8a80"><span class="doc" style="--c:#ff8a80" data-ext="PDF"></span>Brief.pdf</div>
+  <div class="dicon" data-file="png" data-c="#80d8ff"><span class="doc" style="--c:#80d8ff" data-ext="PNG"></span>Cover.png</div>
+  <div class="dicon" data-file="zip" data-c="#ffe082"><span class="doc" style="--c:#ffe082" data-ext="ZIP"></span>Build.zip</div>
+</div>
+
+<div class="win off" data-win>
+  <div class="side">
+    <div class="lights"><i style="background:#ff5f57;cursor:pointer" data-close></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
+    <button><i style="background:#8e8e93">⚙</i>General</button><button class="on"><i style="background:#5e5ce6">◖</i>Island</button><button><i style="background:#ff9f0a">▦</i>Modules</button><button><i style="background:#30b0c7">⇩</i>Shelf</button><button><i style="background:#34c759">✓</i>Permissions</button><button><i style="background:#636366">i</i>About</button>
+  </div>
+  <div class="content">
+    <h2>Island</h2>
+    <div class="group">
+      <div class="srow"><span class="sp">Style<small>How the island grows out of the notch</small></span><span class="seg" data-seg="style"><button class="on">Lunula</button><button>Alcove</button><button>Boring</button></span></div>
+      <div class="srow"><span class="sp">Surface</span><span class="seg" data-seg="surface"><button class="on" data-v="obsidian">Obsidian</button><button data-v="glass">Liquid Glass</button></span></div>
+      <div class="srow"><span class="sp">Open on hover<small>Or only on click</small></span><button class="sw on" data-sw></button></div>
+    </div>
+    <div class="group">
+      <div class="srow"><span class="grip">⋮⋮</span><span class="sp">Now playing</span><button class="sw on" data-sw></button></div>
+      <div class="srow"><span class="grip">⋮⋮</span><span class="sp">Next event</span><button class="sw on" data-sw></button></div>
+      <div class="srow"><span class="grip">⋮⋮</span><span class="sp">Weather</span><button class="sw on" data-sw></button></div>
+      <div class="srow"><span class="grip">⋮⋮</span><span class="sp">Network speed</span><button class="sw on" data-sw></button></div>
+      <div class="srow"><span class="grip">⋮⋮</span><span class="sp">Battery and charging</span><button class="sw" data-sw></button></div>
+    </div>
+  </div>
+</div>
+
+<div class="dock">
+  <span style="--a:#6aa7ff;--b:#2155d6"></span><span style="--a:#ffb35c;--b:#e2552d"></span><span style="--a:#3a3a40;--b:#121214"></span>
+  <span class="lun" data-open-settings title="Lunula settings"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="9" fill="none" stroke="#f5c76b" stroke-width="2.4"/><circle cx="16" cy="11" r="7.5" fill="#0b0b0f"/></svg></span>
+  <span style="--a:#c9a2ff;--b:#6d3de0"></span>
+</div>
+
+<script src="/apps/_kit/tour.js"></script>
+<script>
+var island = $('[data-island]'), pinned = false, timer = { left: 1500, run: null }, playing = true, pos = 102;
+function setOpen(on) { island.classList.toggle('open', on); $('[data-coach]').style.opacity = on ? 0 : 1; }
+function tab(name) {
+  $$('[data-tab]').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === name); });
+  $$('[data-pane]').forEach(function (p) { p.classList.toggle('on', p.dataset.pane === name); });
+}
+island.addEventListener('pointerenter', function () { setOpen(true); });
+island.addEventListener('pointerleave', function () { if (!pinned) setOpen(false); });
+$$('[data-tab]').forEach(function (b) { b.addEventListener('click', function () { tab(b.dataset.tab); }); });
+
+// now playing: the song keeps time, the equaliser follows play and pause
+$('[data-pp]').addEventListener('click', function () { playing = !playing; this.textContent = playing ? '❚❚' : '▶'; $('[data-eq]').classList.toggle('paused', !playing); });
+setInterval(function () {
+  if (!playing) return;
+  pos = pos >= 243 ? 0 : pos + 1;
+  $('[data-pos]').textContent = Math.floor(pos / 60) + ':' + String(pos % 60).padStart(2, '0');
+  $('[data-bar]').style.width = (pos / 243 * 100) + '%';
+}, 1000);
+
+// focus timer: keeps counting in the closed notch
+function fmt(s) { return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+function drawTimer() { $('[data-tbig]').textContent = fmt(timer.left); $('[data-cmini]').textContent = timer.run ? '◷ ' + fmt(timer.left) : ''; $('[data-tgo]').textContent = timer.run ? 'Pause' : 'Start'; }
+function startTimer() {
+  if (timer.run) { clearInterval(timer.run); timer.run = null; return drawTimer(); }
+  timer.run = setInterval(function () { timer.left = Math.max(0, timer.left - 1); drawTimer(); }, 1000); drawTimer();
+}
+$('[data-tgo]').addEventListener('click', startTimer);
+$('[data-treset]').addEventListener('click', function () { clearInterval(timer.run); timer.run = null; timer.left = 1500; drawTimer(); });
+$('[data-t5]').addEventListener('click', function () { timer.left += 300; drawTimer(); });
+$('[data-rec]').addEventListener('click', function () { this.classList.toggle('on'); });
+
+// shelf: drag a desktop file onto the notch
+function addToShelf(icon) {
+  var shelf = $('[data-shelf]'), empty = $('.empty', shelf);
+  if (empty) empty.remove();
+  if ($('[data-has="' + icon.dataset.file + '"]', shelf)) return;
+  var f = document.createElement('div');
+  f.className = 'file'; f.dataset.has = icon.dataset.file;
+  f.innerHTML = '<span class="doc" style="--c:' + icon.dataset.c + '" data-ext="' + icon.dataset.file.toUpperCase() + '"></span>' + icon.textContent.trim();
+  shelf.appendChild(f);
+}
+$$('[data-file]').forEach(function (icon) {
+  icon.addEventListener('pointerdown', function (e) {
+    var ghost = icon.cloneNode(true); ghost.classList.add('drag'); document.body.appendChild(ghost);
+    var move = function (ev) {
+      ghost.style.left = ev.clientX - 41 + 'px'; ghost.style.top = ev.clientY - 30 + 'px';
+      var r = island.getBoundingClientRect(), over = ev.clientY < r.bottom + 40 && ev.clientX > r.left - 60 && ev.clientX < r.right + 60;
+      island.classList.toggle('drop', over);
+      if (over) { setOpen(true); tab('shelf'); }
+    };
+    var up = function () {
+      removeEventListener('pointermove', move); removeEventListener('pointerup', up);
+      if (island.classList.contains('drop')) addToShelf(icon);
+      island.classList.remove('drop'); ghost.remove();
+    };
+    move(e); addEventListener('pointermove', move); addEventListener('pointerup', up);
+  });
+});
+
+// settings window, with a surface that changes the island live
+var win = $('[data-win]');
+$('[data-open-settings]').addEventListener('click', function () { win.classList.remove('off'); });
+$('[data-close]').addEventListener('click', function () { win.classList.add('off'); });
+$$('[data-seg]').forEach(function (seg) {
+  $$('button', seg).forEach(function (b) {
+    b.addEventListener('click', function () {
+      $$('button', seg).forEach(function (x) { x.classList.toggle('on', x === b); });
+      if (seg.dataset.seg === 'surface') island.classList.toggle('glass', b.dataset.v === 'glass');
+    });
+  });
+});
+$$('[data-sw]').forEach(function (s) { s.addEventListener('click', function () { s.classList.toggle('on'); }); });
+
+drawTimer();
+function chapter(open, name) { win.classList.add('off'); pinned = open; setOpen(open); if (name) tab(name); }
+tour({
+  chapters: {
+    notch: function (auto) { chapter(false); if (auto) setTimeout(function () { pinned = true; setOpen(true); tab('home'); }, 2200); },
+    music: function () { chapter(true, 'home'); },
+    timer: function (auto) {
+      chapter(true, 'tools');
+      if (auto && !timer.run) { timer.left = 1500; startTimer(); setTimeout(function () { pinned = false; setOpen(false); }, 2600); }
+    },
+    shelf: function (auto) {
+      chapter(true, 'shelf');
+      if (auto) $$('[data-file]').slice(0, 2).forEach(function (icon, i) { setTimeout(function () { addToShelf(icon); }, 900 + i * 700); });
+    },
+    settings: function () { chapter(false); win.classList.remove('off'); }
+  }
+});
+</script>

@@ -35,7 +35,7 @@ GitHub (kutluhangil, public, fork değil, homepage dolu)
 
 ### Faz 1 — Hero + proje destesi + otomatik senkron ✅
 - `components/ui/henry.tsx` (hero), `components/ui/scroll-stacking-cards.tsx` (deste)
-- Karakalem portre `public/hero/sketch.webp` (fotoğraftan üretildi), mühür `public/hero/stamp.svg`
+- Hero'nun sağ yarısı uygulama dizini (`HeroAppIndex`); karakalem çizim ve mühür 2026-12-01'de kaldırıldı, yerine uygulama turu geldi (`docs/apps-plan.md`)
 
 ### Faz 2 — Proje dosyaları ✅
 - Ana sayfada `#files`: tüm açık repolar; arama, canlı/yalnız kod ve dil filtresi, sıralama

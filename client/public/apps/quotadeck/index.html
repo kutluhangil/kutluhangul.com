@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>QuotaDeck · tour</title>
+<style>
+/* QuotaDeck in the kutluhangul.com tour: a Mac desktop around the real app. The panel and the dashboard
+   are QuotaDeck's own interface (panel/), built for the browser on the app's demo numbers. */
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}
+body{font:13px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(120% 90% at 18% 10%,#3a6fd8 0%,#22388a 38%,transparent 70%),radial-gradient(90% 80% at 90% 100%,#c2563c 0%,#5a2350 40%,transparent 72%),#101433}
+.bar{position:absolute;inset:0 0 auto;height:30px;display:flex;align-items:center;gap:20px;padding:0 16px;background:rgba(10,14,40,.28);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);font-size:13.5px}
+.bar b{font-weight:700}.bar .sp{flex:1}
+.tray{display:flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:6px;background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+.tray.on{background:rgba(255,255,255,.2)}
+.tray i{display:flex;gap:2px;align-items:flex-end;height:13px}.tray i s{width:3px;border-radius:1px;background:#fff}
+.tray em{font-style:normal;font-variant-numeric:tabular-nums;font-size:12px;font-weight:600}
+.panel{position:absolute;top:36px;right:118px;width:360px;height:581px;border:0;border-radius:20px;background:#0a0e17;box-shadow:0 30px 80px -20px rgba(0,0,0,.6),0 0 0 .5px rgba(255,255,255,.18);
+  transform-origin:calc(100% - 40px) 0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.panel.off{opacity:0;transform:scale(.92) translateY(-8px);pointer-events:none}
+.win{position:absolute;left:50%;top:54px;width:1040px;height:660px;margin-left:-560px;border-radius:14px;overflow:hidden;background:#111;box-shadow:0 40px 100px -30px rgba(0,0,0,.75),0 0 0 .5px rgba(255,255,255,.16);
+  transform-origin:50% 0;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.win.off{opacity:0;transform:scale(.94) translateY(14px);pointer-events:none}
+.win iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lights{position:absolute;z-index:2;left:16px;top:16px;display:flex;gap:8px}
+.lights button{width:12px;height:12px;border-radius:50%;border:0;padding:0;cursor:pointer}
+.lights .r{background:#ff5f57}.lights .y{background:#febc2e}.lights .g{background:#28c840}
+.dock{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:10px;padding:8px 10px;border-radius:20px;background:rgba(255,255,255,.16);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.3)}
+.dock span{width:44px;height:44px;border-radius:11px;background:linear-gradient(160deg,var(--a),var(--b))}
+/* a phone: the panel alone, the dashboard full screen */
+@media (max-width:719px){
+  body{background:#0c0e14}.bar,.dock{display:none}
+  .panel{top:0;right:auto;left:50%;margin-left:-180px;border-radius:0 0 20px 20px;height:581px}
+  .win{top:0;left:0;margin:0;width:100%;height:100%;border-radius:0}.lights{display:none}
+}
+</style>
+<div class="bar">
+  <svg width="14" height="17" viewBox="0 0 14 17" fill="#fff" aria-hidden="true"><path d="M11.6 9c0-2 1.7-3 1.8-3a3.9 3.9 0 0 0-3-1.7c-1.3-.1-2.5.8-3.2.8s-1.7-.8-2.8-.7A4.2 4.2 0 0 0 .9 6.5c-1.5 2.6-.4 6.4 1 8.5.7 1 1.5 2.1 2.6 2.1s1.4-.7 2.7-.7 1.6.7 2.7.7 1.8-1 2.5-2a8.6 8.6 0 0 0 1.1-2.3A3.6 3.6 0 0 1 11.6 9zM9.6 2.9A3.6 3.6 0 0 0 10.4.3a3.7 3.7 0 0 0-2.4 1.2 3.5 3.5 0 0 0-.9 2.5 3 3 0 0 0 2.5-1.1z"/></svg>
+  <b>QuotaDeck</b><span>File</span><span>Edit</span><span>View</span><span>Window</span>
+  <span class="sp"></span>
+  <button class="tray on" data-tray aria-label="QuotaDeck"><i><s style="height:5px"></s><s style="height:9px"></s><s style="height:13px"></s></i><em>Claude 5%</em></button>
+  <svg width="16" height="12" viewBox="0 0 16 12" fill="#fff" aria-hidden="true"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3A10.6 10.6 0 0 0 8 .4 10.6 10.6 0 0 0 .5 3.4l1.2 1.3A9 9 0 0 1 8 2.2zm0 3.4c1.5 0 2.9.5 4 1.5l1.2-1.3A7.6 7.6 0 0 0 8 3.8a7.6 7.6 0 0 0-5.2 2l1.2 1.3c1.1-1 2.5-1.5 4-1.5zM8 9l-2.2 2.4L8 11.9l2.2-.5z"/></svg><span data-clock>Mon 9:41</span>
+</div>
+<iframe class="panel" data-panel src="panel/" title="QuotaDeck panel"></iframe>
+<div class="win off" data-win>
+  <div class="lights"><button class="r" data-close aria-label="Close"></button><button class="y" aria-label="Minimise"></button><button class="g" aria-label="Zoom"></button></div>
+</div>
+<div class="dock" aria-hidden="true">
+  <span style="--a:#6aa7ff;--b:#2155d6"></span><span style="--a:#ffb35c;--b:#e2552d"></span><span style="--a:#3a3a40;--b:#121214"></span><span style="--a:#9be38a;--b:#2f9a52"></span><span style="--a:#c9a2ff;--b:#6d3de0"></span>
+</div>
+<script src="/apps/_kit/tour.js"></script>
+<script>
+var panel = $('[data-panel]'), win = $('[data-win]'), tray = $('[data-tray]'), board = null;
+function setPanel(on) { panel.classList.toggle('off', !on); tray.classList.toggle('on', on); }
+function openBoard() {
+  if (!board) {
+    board = document.createElement('iframe');
+    board.src = 'panel/#dashboard';
+    board.title = 'QuotaDeck dashboard';
+    win.appendChild(board);
+  }
+  setPanel(false);
+  win.classList.remove('off');
+  return new Promise(function (done) {
+    if (board.dataset.ready) return done();
+    board.addEventListener('load', function () { board.dataset.ready = 1; setTimeout(done, 400); }, { once: true });
+  });
+}
+function tab(name) {
+  openBoard().then(function () {
+    var doc = board.contentDocument;
+    var button = doc && $$('button', doc).find(function (b) { return b.textContent.trim() === name; });
+    if (button) button.click();
+  });
+}
+tray.addEventListener('click', function () { win.classList.add('off'); setPanel(panel.classList.contains('off')); });
+$('[data-close]').addEventListener('click', function () { win.classList.add('off'); });
+// the panel's own "Open Dashboard" button asks the Tauri shell for a window; here the desktop opens it
+panel.addEventListener('load', function () {
+  panel.contentDocument.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button');
+    if (b && /Dashboard/.test(b.textContent)) tab('Overview');
+  }, true);
+});
+tour({
+  chapters: {
+    panel: function () { win.classList.add('off'); setPanel(true); },
+    dashboard: function () { tab('Overview'); },
+    docker: function () { tab('Docker'); },
+    ai: function () { tab('AI'); }
+  }
+});
+</script>

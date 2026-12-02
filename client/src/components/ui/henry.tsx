@@ -2,8 +2,7 @@
 
 /**
  * Henry: a notebook-style portfolio hero. A typed greeting docks into a ruled nav, the copy fades up line by line,
- * a highlighter draws across a word, and (on laptops) a pencil sketch of the designer follows the cursor with a
- * rubber stamp pressed beside it.
+ * a highlighter draws across a word, and an optional `aside` fills the right half on laptops.
  *
  * Dependencies: react, motion
  *
@@ -12,7 +11,7 @@
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import type { ComponentProps, CSSProperties, PointerEvent as ReactPointerEvent, ReactNode, RefObject, SVGProps } from 'react'
-import { AnimatePresence, LayoutGroup, LazyMotion, MotionConfig, animate, domMax, m, useInView, useMotionValue } from 'motion/react'
+import { AnimatePresence, LayoutGroup, LazyMotion, MotionConfig, domMax, m, useMotionValue } from 'motion/react'
 
 /* ---------------------------------------------------------------------------------------------------------------
  * Public types
@@ -58,17 +57,6 @@ export interface HenryAsset {
   height: number
 }
 
-export interface HenrySketch {
-  /** Optional video URL. The cursor scrubs it. Without it, `poster` is shown as a still. */
-  src?: string
-  /** Still image shown before the video is ready, or instead of it when `src` is omitted. */
-  poster?: string
-  /** Intrinsic width in px. Default 1280 (the clip is 16:9). */
-  width: number
-  /** Intrinsic height in px. Default 720. */
-  height: number
-}
-
 export interface HenryTiming {
   typeStart?: number
   typeSpeed?: number
@@ -84,36 +72,6 @@ export interface HenryTiming {
   rise?: number
   marker?: number
   markerDraw?: number
-  sketch?: number
-  sketchFade?: number
-  stamp?: number
-}
-
-export interface HenryScrub {
-  /** Share of the hero's width the whole turn spreads across (1 = edge to edge). Default 1. */
-  range?: number
-  /** How quickly the frame catches up with the cursor, 0–1. Default 0.14. */
-  ease?: number
-  /** Flips the direction. Default false. */
-  invert?: boolean
-  /** Where the sketch rests: 0 first frame, 1 last, 0.5 facing you. Default 0.5. */
-  restAt?: number
-}
-
-export interface HenryPlacement {
-  /** Where the subject sits across the hero, % of its width. Default 75. */
-  x?: number
-  /** Which part survives a wide crop, 0 keeps the top. Default 35. */
-  y?: number
-  /** Where the subject is inside the clip, % of its width. Default 72.3. */
-  subjectX?: number
-}
-
-export interface HenryStamp extends HenryAsset {
-  x?: number
-  y?: number
-  size?: number
-  rotate?: number
 }
 
 export interface HenryAvatarHover {
@@ -141,10 +99,8 @@ export interface HenryProps {
   nav?: HenryNavItem[]
   avatars?: HenryAvatar[]
   avatarSize?: number
-  sketch?: HenrySketch
-  stamp?: HenryStamp
-  placement?: HenryPlacement
-  scrub?: HenryScrub
+  /** Shown to the right of the copy on laptops. */
+  aside?: ReactNode
   avatarHover?: HenryAvatarHover
   cursor?: HenryCursor
   timing?: HenryTiming
@@ -173,23 +129,15 @@ const DEFAULT_TIMING = {
   reveal: 0.9,
   rise: 14,
   marker: 0.2,
-  markerDraw: 1.1,
-  sketch: 1.9,
-  sketchFade: 1.4,
-  stamp: 0
+  markerDraw: 1.1
 }
 
-const DEFAULT_SCRUB = { range: 1, ease: 0.14, invert: false, restAt: 0.5 }
-const DEFAULT_PLACEMENT = { x: 75, y: 35, subjectX: 72.3 }
-const DEFAULT_STAMP = { x: 88, y: 85, size: 19, rotate: -10 }
 const DEFAULT_AVATAR_HOVER = { spread: 12, lift: 4, scale: 1.12, tilt: 4 }
 const DEFAULT_CURSOR = { pixel: 1.5, ctaScale: 1.25 }
-const DEFAULT_SKETCH_SIZE = { width: 1280, height: 720 }
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const
 const EASE_IN_OUT = [0.65, 0, 0.35, 1] as const
 
-const SKETCH_QUERY = '(min-width: 1024px) and (min-aspect-ratio: 4/3) and (hover: hover) and (pointer: fine)'
 const FINE_POINTER = '(hover: hover) and (pointer: fine)'
 const CLICKABLE = 'a[href], button, [role="button"], summary, label'
 
@@ -261,11 +209,6 @@ const CURSOR_SPRITES = { arrow: draw(ARROW), hand: draw(HAND) }
 
 const cn = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' ')
 
-const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
-
-// One frame of the clip. A smaller difference resolves to the frame already on screen, so it isn't worth a seek.
-const FRAME = 1 / 30
-
 /* ---------------------------------------------------------------------------------------------------------------
  * Scoped styles
  * ------------------------------------------------------------------------------------------------------------- */
@@ -307,7 +250,7 @@ const HENRY_CSS = `
 }
 
 @media (min-width: 1024px) {
-  .nb-root { --nb-gutter: clamp(48px, 5.9vw, 112px); }
+  .nb-root { --nb-gutter: max(clamp(48px, 5.9vw, 112px), calc((100% - 1200px) / 2)); }
 }
 
 .nb-gutter { padding-inline: var(--nb-gutter); }
@@ -406,7 +349,7 @@ const HENRY_CSS = `
   .nb-caret { animation: none; }
 }
 
-.nb-body { padding-block: clamp(32px, 6dvh, 72px); }
+.nb-hero-body { padding-block: clamp(32px, 6dvh, 72px); }
 
 .nb-label {
   display: flex;
@@ -721,54 +664,6 @@ const HENRY_CSS = `
   box-shadow: 0 0 0 1px rgb(31 27 22 / 0.35), 0 8px 16px -8px rgb(60 40 20 / 0.45);
 }
 
-.nb-sketch-frame {
-  position: absolute;
-  inset: 0;
-  container-type: size;
-  pointer-events: none;
-}
-
-.nb-sketch {
-  --nb-clip-w: max(100cqw, 100cqh * 16 / 9);
-  --nb-clip-h: calc(var(--nb-clip-w) * 9 / 16);
-  --nb-clip-left: clamp(
-    100cqw - var(--nb-clip-w),
-    var(--nb-sketch-x) * 1cqw - var(--nb-subject-x) * var(--nb-clip-w) / 100,
-    0px
-  );
-
-  position: absolute;
-  width: var(--nb-clip-w);
-  height: var(--nb-clip-h);
-  left: var(--nb-clip-left);
-  top: calc((100cqh - var(--nb-clip-h)) * var(--nb-sketch-y) / 100);
-}
-
-.nb-sketch video,
-.nb-sketch > img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-}
-
-.nb-stamp {
-  --nb-stamp-w: calc(var(--nb-clip-w) * var(--nb-stamp-size) / 100);
-  --nb-stamp-cx: min(
-    var(--nb-clip-w) * var(--nb-stamp-x) / 100,
-    100cqw - var(--nb-clip-left) - var(--nb-stamp-w) * 0.29 - 16px
-  );
-
-  position: absolute;
-  width: var(--nb-stamp-w);
-  aspect-ratio: 3 / 2;
-  left: calc(var(--nb-stamp-cx) - var(--nb-stamp-w) * 0.36);
-  top: calc(var(--nb-stamp-y) * 1% - var(--nb-stamp-size) * 1.1852 * 0.48%);
-  transform-origin: 36% 48%;
-  mix-blend-mode: multiply;
-}
-
 .nb-cursor {
   position: fixed;
   z-index: 60;
@@ -789,9 +684,6 @@ const HENRY_CSS = `
 
 type Resolved = {
   timing: typeof DEFAULT_TIMING
-  scrub: typeof DEFAULT_SCRUB
-  placement: typeof DEFAULT_PLACEMENT
-  stamp: typeof DEFAULT_STAMP
   avatarHover: typeof DEFAULT_AVATAR_HOVER
   cursor: typeof DEFAULT_CURSOR
 }
@@ -802,8 +694,6 @@ type HenryContextType = {
   nav: HenryNavItem[]
   avatars: HenryAvatar[]
   avatarSize: number
-  sketch: HenrySketch | undefined
-  stampAsset: HenryAsset | undefined
   reduce: boolean
 }
 
@@ -1233,14 +1123,15 @@ type HeroContentProps = {
   status: string
   primaryAction?: { label: string; href: string }
   secondaryAction?: { label: string; href: string }
+  aside?: ReactNode
 }
 
 // Each line's place in the entrance order. The entrance itself is CSS, so lines are hidden from the first paint
 const order = (index: number) => ({ '--nb-i': index }) as CSSProperties
 
-const HeroContent = ({ greetingNode, label, headline, description, status, primaryAction, secondaryAction }: HeroContentProps) => {
+const HeroContent = ({ greetingNode, label, headline, description, status, primaryAction, secondaryAction, aside }: HeroContentProps) => {
   return (
-    <div className='nb-body nb-gutter relative z-10 flex flex-1 items-center'>
+    <div className='nb-body nb-hero-body nb-gutter relative z-10 flex flex-1 items-center gap-12'>
       <div className='relative w-full lg:w-[58%] xl:w-[54%]'>
         {greetingNode}
 
@@ -1290,6 +1181,8 @@ const HeroContent = ({ greetingNode, label, headline, description, status, prima
           </p>
         </div>
       </div>
+
+      {aside && <div className='nb-enter hidden min-w-0 flex-1 lg:block' style={order(5)}>{aside}</div>}
     </div>
   )
 }
@@ -1364,210 +1257,6 @@ const PixelCursor = ({ areaRef }: { areaRef: RefObject<HTMLElement | null> }) =>
   )
 }
 
-const StampBadge = ({ show, settled }: { show: boolean; settled: boolean }) => {
-  const { stampAsset, cfg } = useHenry()
-  const STAMP = cfg.stamp
-  const TIMING = cfg.timing
-
-  if (!stampAsset) return null
-
-  return (
-    <m.div
-      initial={settled ? false : { opacity: 0, scale: 0.8, rotate: STAMP.rotate - 8 }}
-      animate={show ? { opacity: 1, scale: settled ? 1 : [0.8, 1.04, 1], rotate: STAMP.rotate } : undefined}
-      transition={{
-        delay: TIMING.stamp,
-        duration: 0.55,
-        ease: 'easeOut',
-        opacity: { delay: TIMING.stamp, duration: 0.2 }
-      }}
-      className='nb-stamp'
-    >
-      <img
-        src={stampAsset.src}
-        alt=''
-        width={stampAsset.width}
-        height={stampAsset.height}
-        loading='lazy'
-        decoding='async'
-        className='absolute inset-0 size-full object-contain'
-      />
-    </m.div>
-  )
-}
-
-type SketchProps = {
-  sectionRef: RefObject<HTMLElement | null>
-  started: boolean
-  introDone: boolean
-  onIntroDone: () => void
-}
-
-const SketchVideo = ({ sectionRef, started, introDone, onIntroDone }: SketchProps) => {
-  const { sketch, cfg, reduce } = useHenry()
-  const TIMING = cfg.timing
-  const SCRUB = cfg.scrub
-
-  // Read once at mount: `introDone` flips as the entrance ends, and reading it live would cut the stamp's press short
-  const [cameBack] = useState(introDone)
-  const [stamped, setStamped] = useState(cameBack)
-
-  const videoRef = useRef<HTMLVideoElement>(null)
-  const introPlayed = useRef(cameBack)
-
-  // Scrub state lives outside React: it changes every frame and nothing renders from it
-  const scrub = useRef({ target: 0, smooth: 0, seeking: false, guard: 0, frame: 0 })
-
-  const finePointer = useMediaQuery(FINE_POINTER)
-  const onScreen = useInView(sectionRef, { amount: 0.15 })
-
-  const opacity = useMotionValue(cameBack ? 1 : 0)
-
-  const hasVideo = Boolean(sketch?.src)
-  const onIntroDoneRef = useLatest(onIntroDone)
-
-  const playIntro = useLatest(() => {
-    if (introPlayed.current) return
-    introPlayed.current = true
-
-    animate(opacity, 1, { delay: TIMING.sketch, duration: TIMING.sketchFade, ease: EASE_OUT }).then(() => {
-      setStamped(true)
-      onIntroDoneRef.current()
-    })
-  })
-
-  // Waits for the greeting to reach the nav and for a decoded frame (a still has nothing to wait for)
-  useEffect(() => {
-    const video = videoRef.current
-
-    if (!started) return
-
-    if (!video || video.readyState >= 2) {
-      playIntro.current()
-
-      return
-    }
-
-    const run = () => playIntro.current()
-    const events = ['loadeddata', 'canplay', 'seeked'] as const
-
-    events.forEach(name => video.addEventListener(name, run, { once: true }))
-
-    return () => events.forEach(name => video.removeEventListener(name, run))
-  }, [started, playIntro])
-
-  // Parks the playhead on the rest frame once there's a duration
-  useEffect(() => {
-    const video = videoRef.current
-
-    if (!video) return
-
-    const park = () => {
-      const time = SCRUB.restAt * video.duration
-
-      Object.assign(scrub.current, { target: time, smooth: time })
-      video.currentTime = time
-    }
-
-    if (video.readyState >= 1) park()
-    else video.addEventListener('loadedmetadata', park, { once: true })
-
-    return () => video.removeEventListener('loadedmetadata', park)
-  }, [SCRUB.restAt])
-
-  // Cursor → playhead, mapped from the cursor's absolute position so it can't drift
-  useEffect(() => {
-    const section = sectionRef.current
-    const video = videoRef.current
-
-    if (!section || !video || reduce || !finePointer || !onScreen) return
-
-    const s = scrub.current
-
-    const release = () => {
-      s.seeking = false
-      clearTimeout(s.guard)
-    }
-
-    // One seek at a time, each waiting for the last to land
-    const tick = () => {
-      s.smooth += (s.target - s.smooth) * SCRUB.ease
-
-      if (!s.seeking && Math.abs(video.currentTime - s.smooth) > FRAME) {
-        s.seeking = true
-
-        // A stalled seek never fires `seeked`; without this the scrub would die
-        s.guard = window.setTimeout(release, 400)
-        video.currentTime = s.smooth
-      }
-
-      s.frame = s.seeking || Math.abs(s.target - s.smooth) > FRAME / 4 ? requestAnimationFrame(tick) : 0
-    }
-
-    const aim = (amount: number) => {
-      if (!video.duration) return
-
-      // Stops half a frame short of the end: seeking to exactly `duration` can blank the picture
-      s.target = clamp(amount, 0, 1) * (video.duration - FRAME / 2)
-      if (!s.frame) s.frame = requestAnimationFrame(tick)
-    }
-
-    const handlePointerMove = (event: PointerEvent) => {
-      const box = section.getBoundingClientRect()
-      const amount = clamp(((event.clientX - box.left) / box.width - 0.5) / SCRUB.range + 0.5, 0, 1)
-
-      aim(SCRUB.invert ? 1 - amount : amount)
-    }
-
-    const handlePointerRest = () => aim(SCRUB.restAt)
-
-    // pointerleave doesn't bubble, so on `window` it never fires: the root element it is
-    const root = document.documentElement
-
-    video.addEventListener('seeked', release)
-    window.addEventListener('pointermove', handlePointerMove, { passive: true })
-    root.addEventListener('pointerleave', handlePointerRest)
-    window.addEventListener('blur', handlePointerRest)
-
-    return () => {
-      video.removeEventListener('seeked', release)
-      window.removeEventListener('pointermove', handlePointerMove)
-      root.removeEventListener('pointerleave', handlePointerRest)
-      window.removeEventListener('blur', handlePointerRest)
-      cancelAnimationFrame(s.frame)
-      s.frame = 0
-      release()
-    }
-  }, [sectionRef, reduce, finePointer, onScreen, SCRUB.ease, SCRUB.range, SCRUB.invert, SCRUB.restAt])
-
-  const width = sketch?.width ?? DEFAULT_SKETCH_SIZE.width
-  const height = sketch?.height ?? DEFAULT_SKETCH_SIZE.height
-
-  return (
-    <div aria-hidden className='nb-sketch-frame'>
-      <div className='nb-sketch'>
-        {hasVideo ? (
-          <m.video
-            ref={videoRef}
-            src={sketch?.src}
-            poster={sketch?.poster}
-            width={width}
-            height={height}
-            muted
-            playsInline
-            preload='auto'
-            disablePictureInPicture
-            style={{ opacity }}
-          />
-        ) : (
-          sketch?.poster && <m.img src={sketch.poster} alt='' width={width} height={height} decoding='async' style={{ opacity }} />
-        )}
-        <StampBadge show={stamped} settled={cameBack} />
-      </div>
-    </div>
-  )
-}
-
 /* ---------------------------------------------------------------------------------------------------------------
  * Hero
  * ------------------------------------------------------------------------------------------------------------- */
@@ -1583,10 +1272,7 @@ export function Henry({
   nav = [],
   avatars = [],
   avatarSize = 160,
-  sketch,
-  stamp,
-  placement,
-  scrub,
+  aside,
   avatarHover,
   cursor,
   timing,
@@ -1596,12 +1282,8 @@ export function Henry({
 }: HenryProps) {
   const [typed, setTyped] = useState(false)
 
-  // Kept here rather than in the video: below laptop size the video unmounts, and coming back must not replay it
-  const [sketchIntroDone, setSketchIntroDone] = useState(false)
-
   const sectionRef = useRef<HTMLElement>(null)
 
-  const showSketch = useMediaQuery(SKETCH_QUERY)
   const finePointer = useMediaQuery(FINE_POINTER)
 
   // Read through useMediaQuery, not useReducedMotion: the first client render must match the server before switching
@@ -1611,18 +1293,10 @@ export function Henry({
   const cfg = useMemo<Resolved>(
     () => ({
       timing: { ...DEFAULT_TIMING, ...timing },
-      scrub: { ...DEFAULT_SCRUB, ...scrub },
-      placement: { ...DEFAULT_PLACEMENT, ...placement },
-      stamp: {
-        x: stamp?.x ?? DEFAULT_STAMP.x,
-        y: stamp?.y ?? DEFAULT_STAMP.y,
-        size: stamp?.size ?? DEFAULT_STAMP.size,
-        rotate: stamp?.rotate ?? DEFAULT_STAMP.rotate
-      },
       avatarHover: { ...DEFAULT_AVATAR_HOVER, ...avatarHover },
       cursor: { ...DEFAULT_CURSOR, ...cursor }
     }),
-    [timing, scrub, placement, stamp, avatarHover, cursor]
+    [timing, avatarHover, cursor]
   )
 
   const context = useMemo(
@@ -1632,11 +1306,9 @@ export function Henry({
       nav,
       avatars,
       avatarSize,
-      sketch,
-      stampAsset: stamp ? { src: stamp.src, width: stamp.width, height: stamp.height } : undefined,
       reduce
     }),
-    [cfg, greeting, nav, avatars, avatarSize, sketch, stamp, reduce]
+    [cfg, greeting, nav, avatars, avatarSize, reduce]
   )
 
   // With reduced motion, or no greeting, there is no typing: the greeting starts in the nav
@@ -1645,12 +1317,6 @@ export function Henry({
   // The dials the stylesheet reads, handed over once here so it never repeats a number
   const dialVars = {
     '--nb-grain': grain,
-    '--nb-sketch-x': cfg.placement.x,
-    '--nb-sketch-y': cfg.placement.y,
-    '--nb-subject-x': cfg.placement.subjectX,
-    '--nb-stamp-x': cfg.stamp.x,
-    '--nb-stamp-y': cfg.stamp.y,
-    '--nb-stamp-size': cfg.stamp.size,
     '--nb-ease': `cubic-bezier(${EASE_OUT.join(', ')})`,
     '--nb-rise': `${cfg.timing.rise}px`,
     '--nb-content': `${cfg.timing.content}s`,
@@ -1675,15 +1341,6 @@ export function Henry({
               data-pixel-cursor={finePointer ? '' : undefined}
               className='nb-paper relative isolate flex min-h-dvh w-full flex-col overflow-clip lg:h-dvh lg:min-h-[40rem]'
             >
-              {showSketch && (
-                <SketchVideo
-                  sectionRef={sectionRef}
-                  started={docked}
-                  introDone={sketchIntroDone}
-                  onIntroDone={() => setSketchIntroDone(true)}
-                />
-              )}
-
               {/* One group, so the typed greeting inside the content can glide into the nav's copy */}
               <LayoutGroup>
                 <Navbar docked={docked} />
@@ -1695,6 +1352,7 @@ export function Henry({
                   status={status}
                   primaryAction={primaryAction}
                   secondaryAction={secondaryAction}
+                  aside={aside}
                 />
               </LayoutGroup>
 
