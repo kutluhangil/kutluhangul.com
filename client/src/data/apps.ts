@@ -4,6 +4,7 @@
 // the rest are copies drawn from each app's source. A chapter drives its copy: a message the page answers
 // (public/apps/_kit/tour.js), a hash route, or a click done for the visitor.
 import {
+  Activity,
   Archive,
   BarChart3,
   Bell,
@@ -13,6 +14,7 @@ import {
   Captions,
   Clock,
   Compass,
+  Coins,
   Film,
   Folder,
   Gamepad2,
@@ -108,7 +110,31 @@ const perdeChapters: Chapter[] = [
   { id: "geribildirim", title: "Feedback", note: "The glowing row in the sidebar writes straight to the developer.", icon: MessageSquare, ms: 7000 },
 ];
 
+const usageaiChapters: Chapter[] = [
+  { id: "overview", title: "Overview", note: "Today, week, month and year at a glance — stacked by tool.", icon: BarChart3, ms: 6200 },
+  { id: "live", title: "Live Bit", note: "Bit walks in your tray while an agent writes and hops when the turn ends.", icon: Activity, ms: 6600 },
+  { id: "details", title: "Tool & project breakdown", note: "Input, output, cache hits, top model and the costliest project folders.", icon: Layers, ms: 7200 },
+  { id: "quotas", title: "Subscription limits", note: "Opt-in 5-hour and weekly quota bars with exact reset countdowns.", icon: Gauge, ms: 6800 },
+  { id: "money", title: "Multi-currency & budget", note: "USD, EUR or TRY via ECB daily rates, daily limits and plan value multiplier.", icon: Coins, ms: 6800 },
+  { id: "settings", title: "Settings & updates", note: "Four tray sprites, privacy toggles and click-only GitHub release check.", icon: Settings, ms: 6800 },
+];
+
 export const APPS: AppEntry[] = [
+  {
+    slug: "usageai",
+    name: "UsageAI Bar",
+    form: "desktop",
+    platforms: ["macOS", "Windows", "Linux"],
+    summary: "Menu bar & tray meter for Claude Code, Codex, Antigravity and Gemini CLI: tokens, API-equivalent cost and active time from local logs.",
+    repo: "UsageAI-Bar",
+    action: { label: "Download", href: "https://usageai.kutluhangil.dev/en/" },
+    src: "/apps/usageai/?lang=en",
+    views: [
+      { platform: "macOS", os: "macos", chapters: usageaiChapters },
+      { platform: "Windows", os: "windows", chapters: usageaiChapters },
+      { platform: "Linux", os: "linux", chapters: usageaiChapters },
+    ],
+  },
   {
     slug: "perde",
     name: "Perde",

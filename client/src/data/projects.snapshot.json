@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T00:57:44.846Z",
+  "generatedAt": "2026-12-03T20:18:08.448Z",
   "repos": [
     {
       "name": "aipointerfind",
@@ -83,7 +83,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-07-23T12:52:21Z",
-      "pushed_at": "2026-12-01T22:50:41Z",
+      "pushed_at": "2026-12-02T07:21:58Z",
       "archived": false
     },
     {
@@ -108,7 +108,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-05-02T11:46:54Z",
-      "pushed_at": "2026-11-12T21:44:47Z",
+      "pushed_at": "2026-12-02T08:19:46Z",
       "archived": false
     },
     {
@@ -827,7 +827,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-04-07T22:16:48Z",
-      "pushed_at": "2026-12-01T10:41:02Z",
+      "pushed_at": "2026-12-02T06:39:48Z",
       "archived": false
     },
     {
@@ -906,7 +906,7 @@
       "stargazers_count": 0,
       "license": "MIT",
       "created_at": "2026-10-28T08:15:55Z",
-      "pushed_at": "2026-11-27T21:37:56Z",
+      "pushed_at": "2026-12-02T07:56:45Z",
       "archived": false
     },
     {
@@ -1068,7 +1068,7 @@
     {
       "name": "Nebula",
       "description": "A live planet-intelligence dashboard: ISS tracking, launches, near-Earth asteroids, earthquakes, wildfires, solar activity and NASA's picture of the day in one immersive Next.js 16 app, with every upstream feed proxied, cached and health-monitored.",
-      "homepage": "https://nebula-tau-nine.vercel.app",
+      "homepage": "https://nebula.kutluhangil.dev",
       "html_url": "https://github.com/kutluhangil/Nebula",
       "default_branch": "main",
       "language": "TypeScript",
@@ -1091,7 +1091,7 @@
       "stargazers_count": 0,
       "license": "MIT",
       "created_at": "2026-07-18T06:32:43Z",
-      "pushed_at": "2026-11-27T09:13:48Z",
+      "pushed_at": "2026-12-02T08:15:16Z",
       "archived": false
     },
     {
@@ -1171,7 +1171,7 @@
       "stargazers_count": 0,
       "license": "MIT",
       "created_at": "2026-02-26T00:58:25Z",
-      "pushed_at": "2026-11-13T06:30:17Z",
+      "pushed_at": "2026-12-02T08:15:12Z",
       "archived": false
     },
     {
@@ -1204,7 +1204,7 @@
     {
       "name": "Orbitim",
       "description": "The solar system where it actually is right now: 30 bodies placed by VSOP87 ephemeris, comets on JPL orbits, and 17 live satellite groups propagated with SGP4 every frame. Scrub the clock, fly anywhere, share the exact moment. React Three Fiber, no accounts.",
-      "homepage": "https://orbitim-3d.vercel.app",
+      "homepage": "https://orbitim.kutluhangil.dev",
       "html_url": "https://github.com/kutluhangil/Orbitim",
       "default_branch": "main",
       "language": "TypeScript",
@@ -1229,7 +1229,7 @@
       "stargazers_count": 0,
       "license": "NOASSERTION",
       "created_at": "2026-07-20T15:33:05Z",
-      "pushed_at": "2026-11-28T09:37:46Z",
+      "pushed_at": "2026-12-02T08:18:42Z",
       "archived": false
     },
     {
@@ -1333,7 +1333,7 @@
       "stargazers_count": 0,
       "license": "MIT",
       "created_at": "2026-05-02T09:59:47Z",
-      "pushed_at": "2026-11-13T07:12:02Z",
+      "pushed_at": "2026-12-02T13:39:32Z",
       "archived": false
     },
     {
@@ -1357,7 +1357,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-07-04T19:06:36Z",
-      "pushed_at": "2026-11-28T09:01:31Z",
+      "pushed_at": "2026-12-02T07:19:37Z",
       "archived": false
     },
     {
@@ -1385,7 +1385,7 @@
       "stargazers_count": 0,
       "license": "GPL-3.0",
       "created_at": "2026-11-27T09:22:14Z",
-      "pushed_at": "2026-11-27T22:00:11Z",
+      "pushed_at": "2026-12-02T01:22:27Z",
       "archived": false
     },
     {
@@ -1443,7 +1443,7 @@
       "stargazers_count": 0,
       "license": "MIT",
       "created_at": "2026-08-26T15:44:16Z",
-      "pushed_at": "2026-11-27T09:06:20Z",
+      "pushed_at": "2026-12-02T08:04:13Z",
       "archived": false
     },
     {
@@ -1555,16 +1555,26 @@
     },
     {
       "name": "silicon-duel",
-      "description": "Interactive reverse-chronological hardware museum comparing Apple and Microsoft from 2026 back to 1975",
-      "homepage": null,
+      "description": "Interactive reverse-chronological hardware museum comparing Apple and Microsoft from 2026 back to 1975 — 58 transparent cutouts, vernier timeline, CPI inflation.",
+      "homepage": "https://duel.kutluhangil.dev",
       "html_url": "https://github.com/kutluhangil/silicon-duel",
       "default_branch": "main",
       "language": "TypeScript",
-      "topics": [],
+      "topics": [
+        "apple",
+        "computer-history",
+        "gsap",
+        "interactive-timeline",
+        "microsoft",
+        "museum",
+        "react",
+        "tailwindcss",
+        "typescript"
+      ],
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-11-28T21:16:38Z",
-      "pushed_at": "2026-12-02T00:53:44Z",
+      "pushed_at": "2026-12-02T07:38:20Z",
       "archived": false
     },
     {
@@ -1621,7 +1631,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-01-22T22:27:50Z",
-      "pushed_at": "2026-11-13T05:53:36Z",
+      "pushed_at": "2026-12-03T16:26:23Z",
       "archived": false
     },
     {
@@ -1720,7 +1730,39 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-04-26T11:16:39Z",
-      "pushed_at": "2026-11-13T06:47:33Z",
+      "pushed_at": "2026-12-02T08:15:09Z",
+      "archived": false
+    },
+    {
+      "name": "UsageAI-Bar",
+      "description": "Menu bar meter for Claude Code, Codex, Antigravity and Gemini CLI: tokens, API-equivalent cost and active time from local logs. macOS, Linux and Windows, Go core.",
+      "homepage": "https://usageai.kutluhangil.dev",
+      "html_url": "https://github.com/kutluhangil/UsageAI-Bar",
+      "default_branch": "main",
+      "language": "Go",
+      "topics": [
+        "ai-tools",
+        "antigravity",
+        "claude-code",
+        "codex",
+        "cost-tracking",
+        "developer-tools",
+        "gemini-cli",
+        "golang",
+        "gtk4",
+        "linux",
+        "macos",
+        "menu-bar",
+        "swiftui",
+        "system-tray",
+        "token-usage",
+        "wails",
+        "windows"
+      ],
+      "stargazers_count": 0,
+      "license": "MIT",
+      "created_at": "2026-12-02T21:13:36Z",
+      "pushed_at": "2026-12-03T19:59:17Z",
       "archived": false
     },
     {
