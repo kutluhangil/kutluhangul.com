@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T10:53:54.433Z",
+  "generatedAt": "2026-12-08T11:19:45.805Z",
   "repos": [
     {
       "name": "aipointerfind",
@@ -250,7 +250,7 @@
       "stargazers_count": 0,
       "license": "MIT",
       "created_at": "2026-06-30T14:08:57Z",
-      "pushed_at": "2026-12-08T10:53:30Z",
+      "pushed_at": "2026-12-08T11:06:18Z",
       "archived": false
     },
     {
@@ -859,7 +859,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-04-07T22:16:48Z",
-      "pushed_at": "2026-12-03T20:19:10Z",
+      "pushed_at": "2026-12-08T10:54:19Z",
       "archived": false
     },
     {
@@ -1020,30 +1020,6 @@
       "license": "GPL-3.0",
       "created_at": "2026-11-12T09:18:18Z",
       "pushed_at": "2026-11-17T21:18:01Z",
-      "archived": false
-    },
-    {
-      "name": "Mini-Project-from-AI",
-      "description": "Phonebook: a React, Redux Toolkit and Vite practice app for async thunks and Redux state. A mock login with access and refresh tokens, a private route, and contacts loaded, added, deleted and searched against JSONPlaceholder. A GoIT Full Stack learning project.",
-      "homepage": "https://mini-project-from-ai.vercel.app",
-      "html_url": "https://github.com/kutluhangil/Mini-Project-from-AI",
-      "default_branch": "main",
-      "language": "JavaScript",
-      "topics": [
-        "async-thunk",
-        "axios",
-        "contacts",
-        "goit",
-        "mockapi",
-        "phonebook",
-        "react",
-        "redux-toolkit",
-        "vite"
-      ],
-      "stargazers_count": 1,
-      "license": "MIT",
-      "created_at": "2026-01-25T21:04:10Z",
-      "pushed_at": "2026-11-13T07:34:33Z",
       "archived": false
     },
     {
@@ -1452,7 +1428,7 @@
     {
       "name": "Rafca",
       "description": "Rafça: photograph a bookshelf and your books are catalogued in seconds. Spirit-level capture, perspective warp, four-angle OCR, pure-Dart spine clustering and Open Library matching in Go + Postgres. Local-first: photos never leave the phone.",
-      "homepage": "version Flutter Dart Riverpod Drift Go Open Library Privacy First",
+      "homepage": "https://rafca.kutluhangil.dev",
       "html_url": "https://github.com/kutluhangil/Rafca",
       "default_branch": "main",
       "language": "Dart",
@@ -1669,7 +1645,7 @@
     {
       "name": "SubSense-Showcase",
       "description": "Showcase of SubSense, a free, bilingual subscription tracker that needs no account: real monthly spend, renewal reminders, a calendar and insights, with data kept on your device. Store assets and screenshots; source kept private.",
-      "homepage": "https://sub-sense-ashy.vercel.app",
+      "homepage": "https://subsense.kutluhangil.dev",
       "html_url": "https://github.com/kutluhangil/SubSense-Showcase",
       "default_branch": "main",
       "language": null,
@@ -1712,32 +1688,6 @@
       "license": null,
       "created_at": "2026-07-10T07:14:31Z",
       "pushed_at": "2026-11-13T07:24:12Z",
-      "archived": false
-    },
-    {
-      "name": "Task_Planner",
-      "description": "A React task planner for practising routing, global state, async requests and JWT auth: React Router with protected routes, Redux Toolkit with redux-persist, createAsyncThunk with Axios, Formik and Yup. A GoIT Full Stack learning project.",
-      "homepage": "https://task-planner-eta.vercel.app",
-      "html_url": "https://github.com/kutluhangil/Task_Planner",
-      "default_branch": "main",
-      "language": "JavaScript",
-      "topics": [
-        "authentication",
-        "axios",
-        "formik",
-        "goit",
-        "jwt",
-        "react",
-        "react-router",
-        "redux-persist",
-        "redux-toolkit",
-        "vite",
-        "yup"
-      ],
-      "stargazers_count": 0,
-      "license": "MIT",
-      "created_at": "2026-01-28T19:51:15Z",
-      "pushed_at": "2026-11-13T07:33:04Z",
       "archived": false
     },
     {

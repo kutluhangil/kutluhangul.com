@@ -1,4 +1,0 @@
-# Collapsible Card Accordion Stack
-
-#: 191
-Description: Vertically stacked cards that expand to reveal more content.
