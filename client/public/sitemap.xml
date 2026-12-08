@@ -1,10 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.kutluhangul.com/</loc><lastmod>2026-12-03</lastmod><priority>1.0</priority></url>
-  <url><loc>https://www.kutluhangul.com/blog</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
-  <url><loc>https://www.kutluhangul.com/now</loc><lastmod>2026-12-03</lastmod><priority>0.5</priority></url>
-  <url><loc>https://www.kutluhangul.com/uses</loc><lastmod>2026-12-03</lastmod><priority>0.5</priority></url>
-  <url><loc>https://www.kutluhangul.com/work/usageai-bar</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.kutluhangul.com/</loc><lastmod>2026-12-08</lastmod><priority>1.0</priority></url>
+  <url><loc>https://www.kutluhangul.com/blog</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
+  <url><loc>https://www.kutluhangul.com/now</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
+  <url><loc>https://www.kutluhangul.com/uses</loc><lastmod>2026-12-08</lastmod><priority>0.5</priority></url>
+  <url><loc>https://www.kutluhangul.com/work/kut-os</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.kutluhangul.com/work/cathode</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.kutluhangul.com/work/gitvitals</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.kutluhangul.com/work/galacticarchives</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.kutluhangul.com/work/operating-systems-museum</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.kutluhangul.com/work/gravity</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.kutluhangul.com/work/whispering-eaves</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.kutluhangul.com/work/beyondhorizon</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.kutluhangul.com/work/burnrate</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.kutluhangul.com/work/astrobender</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.kutluhangul.com/work/silicon-duel</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.kutluhangul.com/work/kutluhangul-com</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.kutluhangul.com/work/subsense</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.kutluhangul.com/work/pokedex-v2-0</loc><lastmod>2026-12-02</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.kutluhangul.com/work/aysenurakkayagul-com</loc><lastmod>2026-12-02</lastmod><priority>0.7</priority></url>
@@ -14,13 +25,9 @@
   <url><loc>https://www.kutluhangul.com/work/timeshift</loc><lastmod>2026-12-02</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.kutluhangul.com/work/rafca</loc><lastmod>2026-12-02</lastmod><priority>0.5</priority></url>
   <url><loc>https://www.kutluhangul.com/work/lunula</loc><lastmod>2026-12-02</lastmod><priority>0.5</priority></url>
-  <url><loc>https://www.kutluhangul.com/work/silicon-duel</loc><lastmod>2026-12-02</lastmod><priority>0.7</priority></url>
-  <url><loc>https://www.kutluhangul.com/work/astrobender</loc><lastmod>2026-12-02</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.kutluhangul.com/work/pricespawn-showcase</loc><lastmod>2026-12-02</lastmod><priority>0.7</priority></url>
-  <url><loc>https://www.kutluhangul.com/work/kutluhangul-com</loc><lastmod>2026-12-02</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.kutluhangul.com/work/pulse</loc><lastmod>2026-12-02</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.kutluhangul.com/work/perde-releases</loc><lastmod>2026-11-27</lastmod><priority>0.7</priority></url>
-  <url><loc>https://www.kutluhangul.com/work/galacticarchives</loc><lastmod>2026-11-27</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.kutluhangul.com/work/contentforge-ai</loc><lastmod>2026-11-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://www.kutluhangul.com/work/quotadeck</loc><lastmod>2026-11-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://www.kutluhangul.com/work/ses-ver</loc><lastmod>2026-11-27</lastmod><priority>0.5</priority></url>
@@ -48,7 +55,6 @@
   <url><loc>https://www.kutluhangul.com/work/comicwall</loc><lastmod>2026-11-13</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.kutluhangul.com/work/minikgezgin</loc><lastmod>2026-11-13</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.kutluhangul.com/work/mockorastudio</loc><lastmod>2026-11-13</lastmod><priority>0.7</priority></url>
-  <url><loc>https://www.kutluhangul.com/work/gitvitals</loc><lastmod>2026-11-13</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.kutluhangul.com/work/bookshelf</loc><lastmod>2026-11-13</lastmod><priority>0.5</priority></url>
   <url><loc>https://www.kutluhangul.com/work/iadex</loc><lastmod>2026-11-13</lastmod><priority>0.5</priority></url>
   <url><loc>https://www.kutluhangul.com/work/setrafitnesscrm</loc><lastmod>2026-11-13</lastmod><priority>0.7</priority></url>
@@ -61,16 +67,10 @@
   <url><loc>https://www.kutluhangul.com/work/liftgeniusapp-showcase</loc><lastmod>2026-11-12</lastmod><priority>0.5</priority></url>
   <url><loc>https://www.kutluhangul.com/work/screendrop</loc><lastmod>2026-11-12</lastmod><priority>0.5</priority></url>
   <url><loc>https://www.kutluhangul.com/work/brandnewday</loc><lastmod>2026-11-12</lastmod><priority>0.5</priority></url>
-  <url><loc>https://www.kutluhangul.com/work/kut-os</loc><lastmod>2026-11-12</lastmod><priority>0.7</priority></url>
-  <url><loc>https://www.kutluhangul.com/work/operating-systems-museum</loc><lastmod>2026-11-12</lastmod><priority>0.7</priority></url>
-  <url><loc>https://www.kutluhangul.com/work/cathode</loc><lastmod>2026-11-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.kutluhangul.com/work/interactiveannualreport</loc><lastmod>2026-11-12</lastmod><priority>0.5</priority></url>
   <url><loc>https://www.kutluhangul.com/work/lunarastudio</loc><lastmod>2026-11-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.kutluhangul.com/work/iteron</loc><lastmod>2026-11-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.kutluhangul.com/work/vibeflow</loc><lastmod>2026-11-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.kutluhangul.com/work/fragment</loc><lastmod>2026-11-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.kutluhangul.com/work/vortex</loc><lastmod>2026-11-12</lastmod><priority>0.7</priority></url>
-  <url><loc>https://www.kutluhangul.com/work/gravity</loc><lastmod>2026-11-12</lastmod><priority>0.7</priority></url>
-  <url><loc>https://www.kutluhangul.com/work/whispering-eaves</loc><lastmod>2026-11-12</lastmod><priority>0.7</priority></url>
-  <url><loc>https://www.kutluhangul.com/work/beyondhorizon</loc><lastmod>2026-11-12</lastmod><priority>0.7</priority></url>
 </urlset>

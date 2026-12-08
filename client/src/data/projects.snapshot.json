@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T20:18:08.448Z",
+  "generatedAt": "2026-12-08T10:53:54.433Z",
   "repos": [
     {
       "name": "aipointerfind",
@@ -58,7 +58,7 @@
     {
       "name": "Astrobender",
       "description": "An interactive 3D observatory in the browser: the Solar System on JPL orbits, every tracked satellite propagated live with SGP4, plus an Earth layer for wildfires, quakes, aurora and space weather. Three.js, TR / EN, no account.",
-      "homepage": "https://astrobender.vercel.app",
+      "homepage": "https://astrobender.kutluhangil.dev/",
       "html_url": "https://github.com/kutluhangil/Astrobender",
       "default_branch": "main",
       "language": "TypeScript",
@@ -83,7 +83,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-07-23T12:52:21Z",
-      "pushed_at": "2026-12-02T07:21:58Z",
+      "pushed_at": "2026-12-06T14:36:15Z",
       "archived": false
     },
     {
@@ -114,7 +114,7 @@
     {
       "name": "BeyondHorizon",
       "description": "Real-time Schwarzschild black hole raytracing: one null geodesic integrated per pixel, every frame, live in the browser. Gravitational lensing, a Novikov–Thorne accretion disk, relativistic beaming and a photon ring. No server, no mesh, no pre-rendered footage.",
-      "homepage": "https://beyond-horizon-omega.vercel.app",
+      "homepage": "https://beyond-horizon.kutluhangil.dev",
       "html_url": "https://github.com/kutluhangil/BeyondHorizon",
       "default_branch": "main",
       "language": "JavaScript",
@@ -135,7 +135,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-07-23T06:33:48Z",
-      "pushed_at": "2026-11-12T21:16:20Z",
+      "pushed_at": "2026-12-08T10:53:17Z",
       "archived": false
     },
     {
@@ -191,9 +191,41 @@
       "archived": false
     },
     {
+      "name": "Burnrate",
+      "description": "Menu bar meter for Claude Code, Codex, Antigravity and Gemini CLI: tokens, API-equivalent cost and active time from local logs. macOS, Linux and Windows, Go core.",
+      "homepage": "https://burnrate.kutluhangil.dev",
+      "html_url": "https://github.com/kutluhangil/Burnrate",
+      "default_branch": "main",
+      "language": "Go",
+      "topics": [
+        "ai-tools",
+        "antigravity",
+        "claude-code",
+        "codex",
+        "cost-tracking",
+        "developer-tools",
+        "gemini-cli",
+        "golang",
+        "gtk4",
+        "linux",
+        "macos",
+        "menu-bar",
+        "swiftui",
+        "system-tray",
+        "token-usage",
+        "wails",
+        "windows"
+      ],
+      "stargazers_count": 0,
+      "license": "MIT",
+      "created_at": "2026-12-02T21:13:36Z",
+      "pushed_at": "2026-12-07T19:35:35Z",
+      "archived": false
+    },
+    {
       "name": "Cathode",
       "description": "An original retro OS shell in the browser, with real legacy systems inside its windows: KolibriOS and FreeDOS on v86 (WebAssembly x86), DOS software on js-dos, CRT phosphor themes, synthesised UI sound. No account, no database; everything stays on your machine.",
-      "homepage": "https://cathode-kappa.vercel.app",
+      "homepage": "https://cathode.kutluhangil.dev",
       "html_url": "https://github.com/kutluhangil/Cathode",
       "default_branch": "main",
       "language": "TypeScript",
@@ -218,7 +250,7 @@
       "stargazers_count": 0,
       "license": "MIT",
       "created_at": "2026-06-30T14:08:57Z",
-      "pushed_at": "2026-11-12T21:36:32Z",
+      "pushed_at": "2026-12-08T10:53:30Z",
       "archived": false
     },
     {
@@ -454,7 +486,7 @@
     {
       "name": "GalacticArchives",
       "description": "A fan-made 3D atlas of a galaxy far, far away: fly from the galaxy disc to a star system and down to a planet's surface without a cut. 88 worlds drawn live by GLSL shaders, 23 hyperlanes, eras, a sourced bilingual Holocron. No backend; web and macOS.",
-      "homepage": "https://galactic-archives.vercel.app",
+      "homepage": "https://galactic-archives.kutluhangil.dev",
       "html_url": "https://github.com/kutluhangil/GalacticArchives",
       "default_branch": "main",
       "language": "TypeScript",
@@ -478,13 +510,13 @@
       "stargazers_count": 0,
       "license": "NOASSERTION",
       "created_at": "2026-07-23T06:44:50Z",
-      "pushed_at": "2026-11-27T09:14:15Z",
+      "pushed_at": "2026-12-08T10:53:26Z",
       "archived": false
     },
     {
       "name": "GitVitals",
       "description": "GitVitals: the health check for GitHub. Paste any public repo or profile for a health score, a risk assessment with its warnings, commit and language trends, and a developer card (PNG, GIF or embeddable SVG); compare two repos and export a PDF. No sign-up.",
-      "homepage": "https://repository-insights-kappa.vercel.app",
+      "homepage": "https://gitvitals.kutluhangil.dev",
       "html_url": "https://github.com/kutluhangil/GitVitals",
       "default_branch": "main",
       "language": "TypeScript",
@@ -504,13 +536,13 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-04-07T22:20:25Z",
-      "pushed_at": "2026-11-13T06:42:54Z",
+      "pushed_at": "2026-12-08T10:53:28Z",
       "archived": false
     },
     {
       "name": "Gravity",
       "description": "Cosmic Flow: paint with up to 15,000 curl-noise particles in real time, drop gravity wells and repulsors, and watch everyone else bend the same field with you over WebSockets. React Three Fiber, Web Audio drone, nothing stored.",
-      "homepage": "https://cosmic-flow-dun.vercel.app",
+      "homepage": "https://gravity.kutluhangil.dev",
       "html_url": "https://github.com/kutluhangil/Gravity",
       "default_branch": "main",
       "language": "TypeScript",
@@ -532,7 +564,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-07-03T21:12:59Z",
-      "pushed_at": "2026-11-12T21:23:54Z",
+      "pushed_at": "2026-12-08T10:53:21Z",
       "archived": false
     },
     {
@@ -612,6 +644,31 @@
       "archived": false
     },
     {
+      "name": "iadex",
+      "description": "iadex: returns management for Shopify stores in Türkiye, as an interactive prototype. A self-service return portal, a merchant queue, auto-approve rules, Yurtiçi / Aras / MNG labels, customer risk scores and analytics, on sample data. Next.js + shadcn/ui, TR / EN.",
+      "homepage": null,
+      "html_url": "https://github.com/kutluhangil/iadex",
+      "default_branch": "main",
+      "language": "TypeScript",
+      "topics": [
+        "ecommerce",
+        "nextjs",
+        "react",
+        "resend",
+        "returns-management",
+        "saas",
+        "shadcn-ui",
+        "shopify",
+        "turkey",
+        "typescript"
+      ],
+      "stargazers_count": 0,
+      "license": "MIT",
+      "created_at": "2026-04-26T21:22:19Z",
+      "pushed_at": "2026-11-13T06:22:02Z",
+      "archived": false
+    },
+    {
       "name": "InteractiveAnnualReport",
       "description": "An interactive annual impact report for a concept London rewilding project: 52 rooftop apiaries across 11 boroughs, a D3 pollinator map, filterable biodiversity curves, a stormwater and urban-heat simulator, community impact and PDF export.",
       "homepage": "",
@@ -661,31 +718,6 @@
       "license": null,
       "created_at": "2026-04-26T11:19:32Z",
       "pushed_at": "2026-11-12T21:31:16Z",
-      "archived": false
-    },
-    {
-      "name": "iadex",
-      "description": "iadex: returns management for Shopify stores in Türkiye, as an interactive prototype. A self-service return portal, a merchant queue, auto-approve rules, Yurtiçi / Aras / MNG labels, customer risk scores and analytics, on sample data. Next.js + shadcn/ui, TR / EN.",
-      "homepage": null,
-      "html_url": "https://github.com/kutluhangil/iadex",
-      "default_branch": "main",
-      "language": "TypeScript",
-      "topics": [
-        "ecommerce",
-        "nextjs",
-        "react",
-        "resend",
-        "returns-management",
-        "saas",
-        "shadcn-ui",
-        "shopify",
-        "turkey",
-        "typescript"
-      ],
-      "stargazers_count": 0,
-      "license": "MIT",
-      "created_at": "2026-04-26T21:22:19Z",
-      "pushed_at": "2026-11-13T06:22:02Z",
       "archived": false
     },
     {
@@ -764,7 +796,7 @@
     {
       "name": "KUT-OS",
       "description": "A living terminal portfolio: a tiny OS that boots in the browser with a real shell, a virtual file system, Snake, Tetris, a Vim editor, a music player, a guestbook, an assistant and 15+ easter eggs. Next.js, Three.js, Web Audio.",
-      "homepage": "https://kut-os.vercel.app",
+      "homepage": "https://kut-os.kutluhangil.dev",
       "html_url": "https://github.com/kutluhangil/KUT-OS",
       "default_branch": "main",
       "language": "TypeScript",
@@ -785,7 +817,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-05-18T17:59:42Z",
-      "pushed_at": "2026-11-12T21:40:13Z",
+      "pushed_at": "2026-12-08T10:53:32Z",
       "archived": false
     },
     {
@@ -827,7 +859,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-04-07T22:16:48Z",
-      "pushed_at": "2026-12-02T06:39:48Z",
+      "pushed_at": "2026-12-03T20:19:10Z",
       "archived": false
     },
     {
@@ -1177,7 +1209,7 @@
     {
       "name": "Operating-Systems-Museum",
       "description": "An interactive museum of operating-systems history: 23 systems across five decades, each with a full exhibit, specs, editions and a live boot simulator. Timeline, comparison bench, sound room, a 3D wing and three atmospheres. TR / EN.",
-      "homepage": "https://osmuseum.vercel.app",
+      "homepage": "https://osmuseum.kutluhangil.dev",
       "html_url": "https://github.com/kutluhangil/Operating-Systems-Museum",
       "default_branch": "main",
       "language": "JavaScript",
@@ -1198,7 +1230,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-06-30T11:22:18Z",
-      "pushed_at": "2026-11-12T21:38:24Z",
+      "pushed_at": "2026-12-08T10:53:23Z",
       "archived": false
     },
     {
@@ -1339,7 +1371,7 @@
     {
       "name": "PriceSpawn-Showcase",
       "description": "Showcase of PriceSpawn, a game price comparison site for Türkiye: real lira prices across Steam, Epic, GOG, Xbox, Ubisoft, Humble and PlayStation, with discounts, historic lows, free games and subscription value. Source kept private.",
-      "homepage": "https://pricespawn.vercel.app",
+      "homepage": "https://pricespawn.kutluhangil.dev/",
       "html_url": "https://github.com/kutluhangil/PriceSpawn-Showcase",
       "default_branch": "main",
       "language": null,
@@ -1574,7 +1606,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-11-28T21:16:38Z",
-      "pushed_at": "2026-12-02T07:38:20Z",
+      "pushed_at": "2026-12-06T11:03:37Z",
       "archived": false
     },
     {
@@ -1608,7 +1640,7 @@
     {
       "name": "SubSense",
       "description": "A free subscription tracker for web, Mac and Android: what you pay, when it renews and which price just went up. Calendar, insights, a yearly Wrapped, auto-updating price catalogue and SEO price pages. No ads, no paid tier, works without an account.",
-      "homepage": "https://sub-sense-ashy.vercel.app",
+      "homepage": "https://subsense.kutluhangil.dev/",
       "html_url": "https://github.com/kutluhangil/SubSense",
       "default_branch": "main",
       "language": "TypeScript",
@@ -1734,38 +1766,6 @@
       "archived": false
     },
     {
-      "name": "UsageAI-Bar",
-      "description": "Menu bar meter for Claude Code, Codex, Antigravity and Gemini CLI: tokens, API-equivalent cost and active time from local logs. macOS, Linux and Windows, Go core.",
-      "homepage": "https://usageai.kutluhangil.dev",
-      "html_url": "https://github.com/kutluhangil/UsageAI-Bar",
-      "default_branch": "main",
-      "language": "Go",
-      "topics": [
-        "ai-tools",
-        "antigravity",
-        "claude-code",
-        "codex",
-        "cost-tracking",
-        "developer-tools",
-        "gemini-cli",
-        "golang",
-        "gtk4",
-        "linux",
-        "macos",
-        "menu-bar",
-        "swiftui",
-        "system-tray",
-        "token-usage",
-        "wails",
-        "windows"
-      ],
-      "stargazers_count": 0,
-      "license": "MIT",
-      "created_at": "2026-12-02T21:13:36Z",
-      "pushed_at": "2026-12-03T19:59:17Z",
-      "archived": false
-    },
-    {
       "name": "VAKTI-Showcase",
       "description": "Showcase of Vakti, a free, ad-free and fully offline tip-card app: one calm card a day on wellness and communication that tells you what to do, when and why. Home widget, daily streak, TR / EN. On Google Play; source kept private.",
       "homepage": "https://play.google.com/store/apps/details?id=com.studiorosemary.vakti",
@@ -1848,7 +1848,7 @@
     {
       "name": "Whispering-Eaves",
       "description": "A full-screen web artwork where curtains of text hang from historic eaves and move like real cloth. Five Silk Road stops from Xi'an to Istanbul, each with its own architecture, script and pentatonic sound. Verlet physics, Canvas and Web Audio in a single file.",
-      "homepage": "https://whispering-eaves.vercel.app",
+      "homepage": "https://whispering-eaves.kutluhangil.dev",
       "html_url": "https://github.com/kutluhangil/Whispering-Eaves",
       "default_branch": "main",
       "language": "HTML",
@@ -1866,10 +1866,10 @@
         "verlet-physics",
         "web-audio"
       ],
-      "stargazers_count": 0,
+      "stargazers_count": 1,
       "license": null,
       "created_at": "2026-07-23T09:04:53Z",
-      "pushed_at": "2026-11-12T21:22:36Z",
+      "pushed_at": "2026-12-08T10:53:19Z",
       "archived": false
     }
   ],
