@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { ActivitySkyline } from "@/components/notebook/ActivitySkyline";
 import { Highlight } from "@/components/notebook/Highlight";
 import { SectionHead } from "@/components/notebook/SectionHead";
 import { itinerary, notebook, projects as teamProjects, story } from "@/data/content";
@@ -51,6 +52,8 @@ export function AboutSection() {
           </dl>
         </div>
       </div>
+
+      <ActivitySkyline />
 
       <SectionHead
         label={notebook.path.label}

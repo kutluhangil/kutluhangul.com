@@ -71,3 +71,13 @@ export function useRepoDetail(file: CaseFile | undefined) {
     retry: false,
   });
 }
+
+/** The public contribution calendar, one count per day ending today; undefined until it arrives or if GitHub fails. */
+export function useContributions() {
+  return useQuery({
+    queryKey: ["contributions"],
+    queryFn: async () => (await getJson<{ days: { date: string; count: number }[] }>("/api/contributions")).days,
+    staleTime: 6 * 60 * 60_000,
+    retry: false,
+  }).data;
+}
