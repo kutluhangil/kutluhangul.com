@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T11:19:45.805Z",
+  "generatedAt": "2026-12-10T22:51:33.644Z",
   "repos": [
     {
       "name": "aipointerfind",
@@ -83,7 +83,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-07-23T12:52:21Z",
-      "pushed_at": "2026-12-06T14:36:15Z",
+      "pushed_at": "2026-12-08T15:41:20Z",
       "archived": false
     },
     {
@@ -192,11 +192,11 @@
     },
     {
       "name": "Burnrate",
-      "description": "Menu bar meter for Claude Code, Codex, Antigravity and Gemini CLI: tokens, API-equivalent cost and active time from local logs. macOS, Linux and Windows, Go core.",
+      "description": "Menu bar meter for Claude Code, Codex, Antigravity and Gemini CLI: tokens, API-equivalent cost, active time and subscription limits from local logs, plus a Mac and Docker monitor. macOS, Linux and Windows, Go core.",
       "homepage": "https://burnrate.kutluhangil.dev",
       "html_url": "https://github.com/kutluhangil/Burnrate",
       "default_branch": "main",
-      "language": "Go",
+      "language": "Swift",
       "topics": [
         "ai-tools",
         "antigravity",
@@ -210,7 +210,9 @@
         "linux",
         "macos",
         "menu-bar",
+        "rate-limits",
         "swiftui",
+        "system-monitor",
         "system-tray",
         "token-usage",
         "wails",
@@ -219,7 +221,7 @@
       "stargazers_count": 0,
       "license": "MIT",
       "created_at": "2026-12-02T21:13:36Z",
-      "pushed_at": "2026-12-07T19:35:35Z",
+      "pushed_at": "2026-12-10T12:34:29Z",
       "archived": false
     },
     {
@@ -256,7 +258,7 @@
     {
       "name": "CityVerse",
       "description": "CityVerse: an isometric 3D city builder where a Gemini advisor reads your city's state and writes quests and news. Zoning, a dynamic economy, live traffic and procedural buildings in React Three Fiber.",
-      "homepage": "https://city-verse-gilt.vercel.app",
+      "homepage": "https://cityverse.kutluhangil.dev",
       "html_url": "https://github.com/kutluhangil/CityVerse",
       "default_branch": "main",
       "language": "TypeScript",
@@ -276,7 +278,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-04-26T11:17:49Z",
-      "pushed_at": "2026-11-20T07:15:42Z",
+      "pushed_at": "2026-12-08T17:11:29Z",
       "archived": false
     },
     {
@@ -370,7 +372,7 @@
       "stargazers_count": 0,
       "license": "MIT",
       "created_at": "2026-10-21T19:55:53Z",
-      "pushed_at": "2026-11-13T07:18:51Z",
+      "pushed_at": "2026-12-08T17:11:24Z",
       "archived": false
     },
     {
@@ -404,7 +406,7 @@
     {
       "name": "EditorialCommissionDesk",
       "description": "Editorial Commission Desk: an illustrator's portfolio with a commission portal. Clients send briefs (deliverables, deadline, budget, usage rights), save drafts, follow seven stages and message the studio. React 19, Hono + tRPC, Drizzle on MySQL.",
-      "homepage": "https://editorial-commission-desk.vercel.app",
+      "homepage": "https://commission-desk.kutluhangil.dev",
       "html_url": "https://github.com/kutluhangil/EditorialCommissionDesk",
       "default_branch": "main",
       "language": "JavaScript",
@@ -425,7 +427,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-04-29T19:35:13Z",
-      "pushed_at": "2026-11-14T18:57:13Z",
+      "pushed_at": "2026-12-08T17:11:40Z",
       "archived": false
     },
     {
@@ -644,31 +646,6 @@
       "archived": false
     },
     {
-      "name": "iadex",
-      "description": "iadex: returns management for Shopify stores in Türkiye, as an interactive prototype. A self-service return portal, a merchant queue, auto-approve rules, Yurtiçi / Aras / MNG labels, customer risk scores and analytics, on sample data. Next.js + shadcn/ui, TR / EN.",
-      "homepage": null,
-      "html_url": "https://github.com/kutluhangil/iadex",
-      "default_branch": "main",
-      "language": "TypeScript",
-      "topics": [
-        "ecommerce",
-        "nextjs",
-        "react",
-        "resend",
-        "returns-management",
-        "saas",
-        "shadcn-ui",
-        "shopify",
-        "turkey",
-        "typescript"
-      ],
-      "stargazers_count": 0,
-      "license": "MIT",
-      "created_at": "2026-04-26T21:22:19Z",
-      "pushed_at": "2026-11-13T06:22:02Z",
-      "archived": false
-    },
-    {
       "name": "InteractiveAnnualReport",
       "description": "An interactive annual impact report for a concept London rewilding project: 52 rooftop apiaries across 11 boroughs, a D3 pollinator map, filterable biodiversity curves, a stormwater and urban-heat simulator, community impact and PDF export.",
       "homepage": "",
@@ -721,6 +698,31 @@
       "archived": false
     },
     {
+      "name": "iadex",
+      "description": "iadex: returns management for Shopify stores in Türkiye, as an interactive prototype. A self-service return portal, a merchant queue, auto-approve rules, Yurtiçi / Aras / MNG labels, customer risk scores and analytics, on sample data. Next.js + shadcn/ui, TR / EN.",
+      "homepage": null,
+      "html_url": "https://github.com/kutluhangil/iadex",
+      "default_branch": "main",
+      "language": "TypeScript",
+      "topics": [
+        "ecommerce",
+        "nextjs",
+        "react",
+        "resend",
+        "returns-management",
+        "saas",
+        "shadcn-ui",
+        "shopify",
+        "turkey",
+        "typescript"
+      ],
+      "stargazers_count": 0,
+      "license": "MIT",
+      "created_at": "2026-04-26T21:22:19Z",
+      "pushed_at": "2026-11-13T06:22:02Z",
+      "archived": false
+    },
+    {
       "name": "JavaScript-Mini-Proje",
       "description": "A vanilla JavaScript playground for REST APIs on JSONPlaceholder: load users, page through posts with _limit and _page, create, update (PATCH) and delete with Axios, and handle errors with async / await. A GoIT Full Stack learning project.",
       "homepage": "https://kutluhangil.github.io/JavaScript-Mini-Proje/index.html",
@@ -766,7 +768,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-06-20T01:01:18Z",
-      "pushed_at": "2026-11-13T07:39:50Z",
+      "pushed_at": "2026-12-08T17:11:21Z",
       "archived": false
     },
     {
@@ -843,7 +845,7 @@
       "homepage": "https://www.kutluhangul.com",
       "html_url": "https://github.com/kutluhangil/kutluhangul.com",
       "default_branch": "main",
-      "language": "HTML",
+      "language": "JavaScript",
       "topics": [
         "animation",
         "dark-mode",
@@ -859,7 +861,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-04-07T22:16:48Z",
-      "pushed_at": "2026-12-08T10:54:19Z",
+      "pushed_at": "2026-12-08T17:11:17Z",
       "archived": false
     },
     {
@@ -944,7 +946,7 @@
     {
       "name": "Marble",
       "description": "A live portrait of Earth: a hyper-realistic rotating globe on an editorial page, with NASA imagery, custom PBR shading and a real-time terminator, plus earthquakes, the ISS, weather, volcanoes, wildfires and flights. Eight globe styles, TR / EN.",
-      "homepage": "https://marble-drab-delta.vercel.app",
+      "homepage": "https://marble.kutluhangil.dev",
       "html_url": "https://github.com/kutluhangil/Marble",
       "default_branch": "main",
       "language": "TypeScript",
@@ -967,7 +969,7 @@
       "stargazers_count": 0,
       "license": "MIT",
       "created_at": "2026-05-31T09:17:19Z",
-      "pushed_at": "2026-11-13T11:43:33Z",
+      "pushed_at": "2026-12-08T17:11:31Z",
       "archived": false
     },
     {
@@ -995,13 +997,13 @@
       "stargazers_count": 0,
       "license": "MIT",
       "created_at": "2026-04-27T19:39:50Z",
-      "pushed_at": "2026-11-13T06:13:43Z",
+      "pushed_at": "2026-12-08T17:11:42Z",
       "archived": false
     },
     {
       "name": "Mezun-Takip-Sistemi",
       "description": "An alumni tracking site for Fenerbahçe University's First and Emergency Aid programme: graduates sign in with an email code and answer the programme's survey word for word; faculty see live, anonymised summaries. Vercel + Supabase. In planning.",
-      "homepage": "https://mezun-takip-sistemi-bay.vercel.app",
+      "homepage": "https://mezun-takip.kutluhangil.dev",
       "html_url": "https://github.com/kutluhangil/Mezun-Takip-Sistemi",
       "default_branch": "main",
       "language": "TypeScript",
@@ -1019,7 +1021,7 @@
       "stargazers_count": 0,
       "license": "GPL-3.0",
       "created_at": "2026-11-12T09:18:18Z",
-      "pushed_at": "2026-11-17T21:18:01Z",
+      "pushed_at": "2026-12-08T17:11:33Z",
       "archived": false
     },
     {
@@ -1050,7 +1052,7 @@
     {
       "name": "MockoraStudio",
       "description": "Mockora Studio: studio-quality product mockups in the browser. Place your logo or artwork on a layer canvas and Gemini blends it into the product's seams, folds, light and shadow. Custom fonts, undo / redo, JSON projects, everything saved in IndexedDB.",
-      "homepage": "https://mockora-studio.vercel.app",
+      "homepage": "https://mockora-studio.kutluhangil.dev",
       "html_url": "https://github.com/kutluhangil/MockoraStudio",
       "default_branch": "main",
       "language": "TypeScript",
@@ -1070,7 +1072,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-04-26T11:18:58Z",
-      "pushed_at": "2026-11-13T06:45:09Z",
+      "pushed_at": "2026-12-08T17:11:35Z",
       "archived": false
     },
     {
@@ -1320,7 +1322,7 @@
     {
       "name": "PokeDEx_v2.0",
       "description": "Pixel-Dex: a retro-futuristic Pokédex with animated pixel sprites, cinematic parallax, real Pokémon cries, shiny mode, CRT themes, a Who's That Pokémon quiz and a global Firestore leaderboard. Fast and mobile-first.",
-      "homepage": "https://pixel-dex-psi.vercel.app",
+      "homepage": "https://pokedex-v2.kutluhangil.dev",
       "html_url": "https://github.com/kutluhangil/PokeDEx_v2.0",
       "default_branch": "main",
       "language": "TypeScript",
@@ -1341,7 +1343,7 @@
       "stargazers_count": 0,
       "license": "MIT",
       "created_at": "2026-05-02T09:59:47Z",
-      "pushed_at": "2026-12-02T13:39:32Z",
+      "pushed_at": "2026-12-08T17:11:26Z",
       "archived": false
     },
     {
@@ -1394,35 +1396,6 @@
       "license": "GPL-3.0",
       "created_at": "2026-11-27T09:22:14Z",
       "pushed_at": "2026-12-02T01:22:27Z",
-      "archived": false
-    },
-    {
-      "name": "QuotaDeck",
-      "description": "Your coding agents' quota windows in the menu bar: Claude Code, Codex, Antigravity, Copilot CLI and more, read from the session logs they already write. 5-hour and weekly windows, reset times and pace. No sign-in, no credentials, zero network requests. Plus a Mac and Docker monitor.",
-      "homepage": "",
-      "html_url": "https://github.com/kutluhangil/QuotaDeck",
-      "default_branch": "main",
-      "language": "Rust",
-      "topics": [
-        "ai-coding-agents",
-        "claude-code",
-        "cli",
-        "codex",
-        "docker",
-        "liquid-glass",
-        "macos",
-        "menu-bar-app",
-        "privacy",
-        "rate-limits",
-        "rust",
-        "system-monitor",
-        "tauri",
-        "usage-tracking"
-      ],
-      "stargazers_count": 0,
-      "license": "GPL-3.0",
-      "created_at": "2026-07-25T18:09:48Z",
-      "pushed_at": "2026-11-27T09:06:25Z",
       "archived": false
     },
     {
@@ -1558,7 +1531,7 @@
       "stargazers_count": 0,
       "license": "MIT",
       "created_at": "2026-04-24T16:23:44Z",
-      "pushed_at": "2026-11-13T06:19:20Z",
+      "pushed_at": "2026-12-08T17:11:19Z",
       "archived": false
     },
     {
@@ -1582,7 +1555,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-11-28T21:16:38Z",
-      "pushed_at": "2026-12-06T11:03:37Z",
+      "pushed_at": "2026-12-09T07:54:35Z",
       "archived": false
     },
     {
@@ -1693,7 +1666,7 @@
     {
       "name": "TimeShift",
       "description": "TimeShift: upload one portrait and AI reimagines you across ten eras, from a 1920s flapper to a 2010s phone snap, as photorealistic polaroids. Draggable prints, per-era regenerate, canvas albums, GIF and ZIP export and share links with OG images. React, Framer Motion, Gemini.",
-      "homepage": "https://time-shift-eight.vercel.app",
+      "homepage": "https://timeshift.kutluhangil.dev",
       "html_url": "https://github.com/kutluhangil/TimeShift",
       "default_branch": "main",
       "language": "TypeScript",
@@ -1712,7 +1685,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-04-26T11:16:39Z",
-      "pushed_at": "2026-12-02T08:15:09Z",
+      "pushed_at": "2026-12-08T17:11:37Z",
       "archived": false
     },
     {
