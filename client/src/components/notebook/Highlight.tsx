@@ -12,10 +12,10 @@ export function Highlight({ children }: { children: ReactNode }) {
   const seen = useInView(word, { once: true, amount: 0.8 });
 
   return (
-    <span ref={word} className="relative isolate inline-block">
+    <span ref={word} className="nb-highlighted relative isolate inline-block">
       <motion.span
         aria-hidden
-        className="absolute -z-10 text-nb-highlight opacity-[0.55]"
+        className="nb-ink-mark absolute -z-10 text-nb-highlight opacity-[0.55]"
         style={{ left: "-0.12em", right: "-0.1em", top: "0.21em", bottom: "0.25em" }}
         initial={{ clipPath: HIDDEN }}
         animate={{ clipPath: seen ? DRAWN : HIDDEN }}

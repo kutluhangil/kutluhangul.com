@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 /** The ruled heading every notebook section opens with. */
 export function SectionHead({ label, title, intro, aside }: { label: ReactNode; title: ReactNode; intro?: ReactNode; aside?: ReactNode }) {
   return (
-    <header className="nb-page-gutter pt-[clamp(72px,14svh,160px)] pb-[clamp(24px,6svh,64px)]">
+    <header className="nb-section-head nb-page-gutter pt-[clamp(72px,14svh,160px)] pb-[clamp(24px,6svh,64px)]">
       <div className="h-px bg-nb-rule" aria-hidden />
       <p className="nb-label mt-8">{label}</p>
       <h2 className="nb-h2 mt-5">{title}</h2>

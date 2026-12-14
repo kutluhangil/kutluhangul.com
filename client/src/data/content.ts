@@ -390,3 +390,10 @@ export const notebook = {
     note: 'A role, a project, or a question about something on this page — I answer every email.',
   },
 }
+
+export const orange = {
+  headline: ["Ideas into", "software."] as [string, string],
+  prompt: "I’m Kutluhan. I design and ship apps for the web, the desktop, and the phone.",
+  workIntro: "Explore the sites I’ve shipped. Open a case file for the build details, or visit the live project.",
+  filesIntro: "Browse my public repositories, including projects without a live site. Each case file includes the README, languages, and latest commits.",
+}

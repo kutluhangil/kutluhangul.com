@@ -1,9 +1,10 @@
+import { usePortfolioTheme } from "@/components/portfolio-theme";
 import { useDeferredValue, useMemo, useState } from "react";
 import { Link } from "wouter";
 import { ArrowRight, Search } from "lucide-react";
 import { Highlight } from "@/components/notebook/Highlight";
 import { Figures, SectionHead } from "@/components/notebook/SectionHead";
-import { notebook } from "@/data/content";
+import { notebook, orange } from "@/data/content";
 import { useCaseFiles } from "@/hooks/use-projects";
 import { monthYear } from "@/lib/format";
 import type { CaseFile } from "@/lib/projects";
@@ -24,6 +25,7 @@ const matches = (f: CaseFile, q: string) =>
   !q || [f.name, f.repo, f.summary, f.language ?? "", ...f.topics].some((s) => s.toLowerCase().includes(q));
 
 export function CaseFilesSection() {
+  const theme = usePortfolioTheme();
   const files = useCaseFiles();
   const [query, setQuery] = useState("");
   const [scope, setScope] = useState<Scope>("all");
@@ -60,7 +62,7 @@ export function CaseFilesSection() {
             Every repo, <Highlight>opened up</Highlight>.
           </>
         }
-        intro={notebook.files.intro}
+        intro={theme === "orange" ? orange.filesIntro : notebook.files.intro}
         aside={<Figures items={[{ label: "Live", value: live }, { label: "Code only", value: files.length - live }]} />}
       />
 

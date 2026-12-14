@@ -17,7 +17,7 @@ export function NotebookPage({ children }: { children: ReactNode }) {
   const [location] = useLocation();
 
   return (
-    <div className="notebook flex min-h-svh flex-col">
+    <div className="notebook portfolio-page flex min-h-svh flex-col">
       <header className="nb-sheet nb-page-gutter">
         <nav aria-label="Main" className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3 border-b border-nb-rule py-6">
           <Link href="/" className="nb-focus text-lg font-bold tracking-[-0.01em]">

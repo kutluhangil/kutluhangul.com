@@ -12,15 +12,15 @@ export default {
       colors: {
         // The notebook palette. Henry's hero keeps its own copy inside the component.
         nb: {
-          paper: "#f1ebe1",
-          card: "#faf6ee",
-          ink: "#1f1b16",
-          muted: "#4b433a",
-          label: "#a27b54",
-          rule: "#cbc1b2",
-          highlight: "#ffae21",
-          live: "#5a9a4e",
-          stamp: "#b4332a",
+          paper: "rgb(var(--nb-paper, 241 235 225) / <alpha-value>)",
+          card: "rgb(var(--nb-card, 250 246 238) / <alpha-value>)",
+          ink: "rgb(var(--nb-ink, 31 27 22) / <alpha-value>)",
+          muted: "rgb(var(--nb-muted, 75 67 58) / <alpha-value>)",
+          label: "rgb(var(--nb-label, 162 123 84) / <alpha-value>)",
+          rule: "rgb(var(--nb-rule, 203 193 178) / <alpha-value>)",
+          highlight: "rgb(var(--nb-highlight, 255 174 33) / <alpha-value>)",
+          live: "rgb(var(--nb-live, 90 154 78) / <alpha-value>)",
+          stamp: "rgb(var(--nb-stamp, 180 51 42) / <alpha-value>)",
         },
         // Flat / base colors (regular buttons)
         background: "hsl(var(--background) / <alpha-value>)",

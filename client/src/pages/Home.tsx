@@ -1,3 +1,5 @@
+import { lazy, Suspense } from "react";
+import { usePortfolioTheme } from "@/components/portfolio-theme";
 import { NotebookHero } from "@/components/notebook/NotebookHero";
 import { AppsSection } from "@/components/notebook/AppsSection";
 import { WorkSection } from "@/components/notebook/WorkSection";
@@ -9,12 +11,22 @@ import { NotesSection } from "@/components/notebook/NotesSection";
 import { ContactSection } from "@/components/notebook/ContactSection";
 import { NotebookFooter } from "@/components/notebook/NotebookFooter";
 
-/** The notebook home page. Plan: docs/redesign-plan.md */
+const OrangeHero = lazy(() => import("@/components/orange/OrangeHero"));
+
+/** The two editions share the same portfolio sections and anchors. */
 export default function Home() {
+  const theme = usePortfolioTheme();
+
   return (
-    <div className="notebook">
+    <div className="notebook portfolio-home">
       <main id="main">
-        <NotebookHero />
+        {theme === "light" ? (
+          <NotebookHero />
+        ) : (
+          <Suspense fallback={<div className="mainframe-hero" aria-hidden />}>
+            <OrangeHero />
+          </Suspense>
+        )}
         <AppsSection />
         <WorkSection />
         <CaseFilesSection />
