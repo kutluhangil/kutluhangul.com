@@ -1,5 +1,5 @@
 import Henry, { ExperienceBadge, MarkerHighlight, NoWrap, SoftBreak, type HenryNavItem } from "@/components/ui/henry";
-import { HeroAppIndex } from "@/components/notebook/HeroAppIndex";
+import { HeroComic } from "@/components/notebook/HeroComic";
 import { notebook, profile } from "@/data/content";
 
 // three links: with the greeting beside them, a fourth no longer fits a phone's width
@@ -50,7 +50,7 @@ export function NotebookHero() {
       primaryAction={{ label: "See the apps", href: "#apps" }}
       secondaryAction={{ label: "Download CV", href: profile.cv }}
       avatars={AVATARS}
-      aside={<HeroAppIndex />}
+      aside={<HeroComic />}
     />
   );
 }
