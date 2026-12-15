@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T22:51:33.644Z",
+  "generatedAt": "2026-12-15T18:30:22.239Z",
   "repos": [
     {
       "name": "aipointerfind",
@@ -221,7 +221,7 @@
       "stargazers_count": 0,
       "license": "MIT",
       "created_at": "2026-12-02T21:13:36Z",
-      "pushed_at": "2026-12-10T12:34:29Z",
+      "pushed_at": "2026-12-15T17:51:19Z",
       "archived": false
     },
     {
@@ -428,6 +428,32 @@
       "license": null,
       "created_at": "2026-04-29T19:35:13Z",
       "pushed_at": "2026-12-08T17:11:40Z",
+      "archived": false
+    },
+    {
+      "name": "efemiletisim.com",
+      "description": "Fork of an e-commerce store for smartwatches, earbuds and tablet accessories: vanilla JS and Firebase on static hosting, with live search, filters, a PayTR checkout verified server-side, accounts, an admin panel and a dynamic sitemap. Contributions by kutluhangil.",
+      "homepage": "https://efemiletisim.com",
+      "html_url": "https://github.com/kutluhangil/efemiletisim.com",
+      "default_branch": "main",
+      "language": "HTML",
+      "topics": [
+        "css",
+        "ecommerce",
+        "firebase",
+        "firestore",
+        "html",
+        "javascript",
+        "online-store",
+        "paytr",
+        "seo",
+        "turkey",
+        "vanilla-js"
+      ],
+      "stargazers_count": 0,
+      "license": null,
+      "created_at": "2026-08-13T21:21:16Z",
+      "pushed_at": "2026-11-13T07:28:23Z",
       "archived": false
     },
     {
@@ -861,7 +887,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-04-07T22:16:48Z",
-      "pushed_at": "2026-12-08T17:11:17Z",
+      "pushed_at": "2026-12-14T20:12:50Z",
       "archived": false
     },
     {
@@ -969,7 +995,7 @@
       "stargazers_count": 0,
       "license": "MIT",
       "created_at": "2026-05-31T09:17:19Z",
-      "pushed_at": "2026-12-08T17:11:31Z",
+      "pushed_at": "2026-12-11T16:48:34Z",
       "archived": false
     },
     {
@@ -1584,6 +1610,32 @@
       "license": null,
       "created_at": "2026-08-14T09:04:24Z",
       "pushed_at": "2026-11-13T11:43:31Z",
+      "archived": false
+    },
+    {
+      "name": "stoktakipedelim",
+      "description": "Fork of cemalcingirlar/stoktakipedelim: a self-hosted, browser-based stock tracking app for a multi-branch mobile operator store, built on barcodes and IMEI serial numbers. Next.js 16, TypeScript, Tailwind 4, SQLite with Prisma. All credit to the original author.",
+      "homepage": null,
+      "html_url": "https://github.com/kutluhangil/stoktakipedelim",
+      "default_branch": "main",
+      "language": null,
+      "topics": [
+        "barcode",
+        "fork",
+        "imei",
+        "inventory-management",
+        "nextjs",
+        "prisma",
+        "self-hosted",
+        "sqlite",
+        "stock-tracking",
+        "tailwindcss",
+        "typescript"
+      ],
+      "stargazers_count": 0,
+      "license": null,
+      "created_at": "2026-10-24T01:09:50Z",
+      "pushed_at": "2026-10-23T23:36:28Z",
       "archived": false
     },
     {
