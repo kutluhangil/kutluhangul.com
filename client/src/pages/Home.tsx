@@ -11,7 +11,7 @@ import { NotesSection } from "@/components/notebook/NotesSection";
 import { ContactSection } from "@/components/notebook/ContactSection";
 import { NotebookFooter } from "@/components/notebook/NotebookFooter";
 
-const OrangeHero = lazy(() => import("@/components/orange/OrangeHero"));
+const OrangeHero = lazy(() => import("@/components/ui/mainframe-hero"));
 
 /** The two editions share the same portfolio sections and anchors. */
 export default function Home() {

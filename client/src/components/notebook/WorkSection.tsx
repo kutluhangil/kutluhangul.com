@@ -1,16 +1,13 @@
-import { usePortfolioTheme } from "@/components/portfolio-theme";
-import { OrangeProjectGrid } from "@/components/orange/OrangeProjectGrid";
 import { ProjectDeck } from "@/components/ui/scroll-stacking-cards";
 import { Highlight } from "@/components/notebook/Highlight";
 import { Figures, SectionHead } from "@/components/notebook/SectionHead";
-import { notebook, orange } from "@/data/content";
+import { notebook } from "@/data/content";
 import { useProjects } from "@/hooks/use-projects";
 
-const PAPER = "#f1ebe1";
+const PAPER = "rgb(var(--nb-paper, 241 235 225))";
 const CARD_STEP_SVH = 70;
 
 export function WorkSection() {
-  const theme = usePortfolioTheme();
   const projects = useProjects();
   const languages = new Set(projects.map((p) => p.language).filter(Boolean)).size;
 
@@ -23,18 +20,14 @@ export function WorkSection() {
             Everything I’ve shipped, still <Highlight>running</Highlight>.
           </>
         }
-        intro={theme === "orange" ? orange.workIntro : notebook.work.intro}
+        intro={notebook.work.intro}
         aside={<Figures items={[{ label: "Sites", value: projects.length }, { label: "Languages", value: languages }]} />}
       />
 
-      {theme === "orange" ? (
-        <OrangeProjectGrid projects={projects} />
-      ) : (
-        <ProjectDeck projects={projects} ground={PAPER} step={CARD_STEP_SVH} />
-      )}
+      <ProjectDeck projects={projects} ground={PAPER} step={CARD_STEP_SVH} />
 
       <p className="nb-page-gutter nb-body pt-10 pb-4">
-        {theme === "orange" ? "Browse the repositories and code-only projects in the " : "That’s the deck. Every repository behind it, and the ones without a homepage, is in the "}
+        That’s the deck. Every repository behind it, and the ones without a homepage, is in the{" "}
         <a href="#files" className="nb-link nb-focus">
           case files
         </a>{" "}

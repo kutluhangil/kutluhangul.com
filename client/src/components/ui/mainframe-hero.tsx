@@ -1,21 +1,17 @@
 // Adapted from Jainil's Mainframe Hero (MIT): https://docs.21st.dev/@Jainil/components/mainframe-hero
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { ArrowDown, ArrowDownRight, Check, Copy, Menu } from "lucide-react";
-import { motion, useReducedMotion, useSpring, useTransform } from "motion/react";
+import { Check, Copy, Menu } from "lucide-react";
+import { useReducedMotion } from "motion/react";
+import { HeroAppIndex } from "@/components/notebook/HeroAppIndex";
+import { profile } from "@/data/content";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
-type HeroLink = { label: string; href: string };
-
-export interface MainframeHeroProps {
-  brandName: string;
-  email: string;
-  role: string;
-  headline: [string, string];
-  promptText: string;
-  navigation: HeroLink[];
-  primary: HeroLink;
-  secondary: HeroLink;
-}
+const navigation = [
+  { label: "Apps", href: "#apps" },
+  { label: "Work", href: "#work" },
+  { label: "Case files", href: "#files" },
+  { label: "About", href: "#about" },
+];
 
 function Typewriter({ text }: { text: string }) {
   const reducedMotion = useReducedMotion();
@@ -28,7 +24,7 @@ function Typewriter({ text }: { text: string }) {
       index += 1;
       setCount(index);
       if (index >= text.length) window.clearInterval(timer);
-    }, 27);
+    }, 38);
     return () => window.clearInterval(timer);
   }, [reducedMotion, text]);
 
@@ -41,44 +37,46 @@ function Typewriter({ text }: { text: string }) {
   );
 }
 
-const EYES = [
-  [36.8, 37.45],
-  [64.7, 37.65],
-] as const;
-const SPRING = { stiffness: 340, damping: 28, mass: 0.7 };
-
-export function MainframeHero({
-  brandName, email, role, headline, promptText, navigation, primary, secondary,
-}: MainframeHeroProps) {
-  const portrait = useRef<HTMLDivElement>(null);
+// The clip turns left to right at 24 fps. Seek to the latest pointer position
+// after each decoded frame so rapid reversals never queue stale seeks.
+export function MainframeHero() {
+  const video = useRef<HTMLVideoElement>(null);
+  const target = useRef(0.42);
+  const [appsOpen, setAppsOpen] = useState(false);
   const menuDestination = useRef<HTMLElement | null>(null);
-  const [portraitReady, setPortraitReady] = useState(false);
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
   const reducedMotion = useReducedMotion();
-  const gazeX = useSpring(0, SPRING);
-  const gazeY = useSpring(0, SPRING);
-  const x = useTransform(gazeX, (value) => `${value * 44}%`);
-  const y = useTransform(gazeY, (value) => `${value * 38}%`);
 
-  function follow(event: PointerEvent<HTMLElement>) {
-    if (!portrait.current || reducedMotion || event.pointerType !== "mouse") return;
-    const rect = portrait.current.getBoundingClientRect();
-    const eyeLine = (EYES[0][1] + EYES[1][1]) / 200;
-    const horizontal = (event.clientX - rect.left - rect.width / 2) / (rect.width * 0.38);
-    const vertical = (event.clientY - rect.top - rect.height * eyeLine) / (rect.height * 0.24);
-    const distance = Math.max(1, Math.hypot(horizontal, vertical));
-    gazeX.set(horizontal / distance);
-    gazeY.set(vertical / distance);
+  function seek() {
+    const clip = video.current;
+    if (!clip || clip.seeking || !Number.isFinite(clip.duration)) return;
+    const time = target.current * (clip.duration - 1 / 24);
+    if (Math.abs(time - clip.currentTime) > 1 / 48) clip.currentTime = time;
   }
 
-  function centerGaze() {
-    gazeX.set(0);
-    gazeY.set(0);
+  function follow(event: PointerEvent<HTMLElement>) {
+    if (reducedMotion || !video.current) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    target.current = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+    seek();
+  }
+
+  function focusDestination(event: Event) {
+    const destination = menuDestination.current;
+    menuDestination.current = null;
+    if (!destination) return;
+    event.preventDefault();
+    // The sheet releases its scroll lock as it unmounts.
+    requestAnimationFrame(() => {
+      destination.tabIndex = -1;
+      destination.focus({ preventScroll: true });
+      destination.scrollIntoView();
+    });
   }
 
   async function copyEmail() {
     try {
-      await navigator.clipboard.writeText(email);
+      await navigator.clipboard.writeText(profile.email);
       setCopyStatus("copied");
     } catch {
       setCopyStatus("failed");
@@ -97,54 +95,52 @@ export function MainframeHero({
       aria-labelledby="mainframe-title"
       className="mainframe-hero"
       onPointerMove={follow}
-      onPointerLeave={centerGaze}
+      onPointerDown={follow}
     >
-      <div ref={portrait} className="mainframe-portrait" aria-hidden="true">
-        <img
-          src="/hero/orange-portrait.webp"
-          alt=""
-          width={1024}
-          height={1536}
-          fetchPriority="high"
-          onLoad={() => setPortraitReady(true)}
-        />
-        {portraitReady && EYES.map(([left, top]) => (
-          <span className="mainframe-eye" key={left} style={{ left: `${left}%`, top: `${top}%` }}>
-            <motion.span className="mainframe-iris" style={reducedMotion ? undefined : { x, y }} />
-          </span>
-        ))}
-      </div>
-
+      <video
+        ref={video}
+        className="mainframe-video"
+        aria-hidden
+        muted
+        playsInline
+        preload="auto"
+        poster="/hero/mainframe.jpg"
+        key={reducedMotion ? "still" : "scrub"}
+        onLoadedMetadata={seek}
+        onSeeked={seek}
+      >
+        {!reducedMotion && (
+          <>
+            <source src="/hero/mainframe.webm" type="video/webm" />
+            <source src="/hero/mainframe.mp4" type="video/mp4" />
+          </>
+        )}
+      </video>
       <header className="mainframe-nav">
-        <a className="mainframe-brand" href="#top">{brandName}</a>
-        <nav className="mainframe-desktop-nav" aria-label="Main">
-          {navigation.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}
+        <a href="#top" className="mainframe-brand">{profile.name} <span aria-hidden>✳︎</span></a>
+        <nav className="hidden md:block" aria-label="Main">
+          {navigation.map((link, index) => (
+            <span key={link.href}>
+              {index > 0 && ", "}
+              <a href={link.href}>{link.label}</a>
+            </span>
+          ))}
         </nav>
+        <a className="hidden underline underline-offset-2 md:block" href="#contact">Get in touch</a>
         <Sheet>
           <SheetTrigger asChild>
-            <button className="mainframe-menu" type="button" aria-label="Open navigation">
-              <Menu size={20} aria-hidden />
+            <button className="grid size-11 place-items-center md:hidden" type="button" aria-label="Open navigation">
+              <Menu size={26} aria-hidden />
             </button>
           </SheetTrigger>
           <SheetContent
             aria-describedby={undefined}
-            className="mainframe-sheet"
-            onCloseAutoFocus={(event) => {
-              const destination = menuDestination.current;
-              menuDestination.current = null;
-              if (!destination) return;
-              event.preventDefault();
-              // The sheet releases its scroll lock as it unmounts.
-              requestAnimationFrame(() => {
-                destination.tabIndex = -1;
-                destination.focus({ preventScroll: true });
-                destination.scrollIntoView();
-              });
-            }}
+            className="text-foreground"
+            onCloseAutoFocus={focusDestination}
           >
             <SheetTitle>Explore</SheetTitle>
             <nav aria-label="Mobile navigation" className="mt-6 grid">
-              {navigation.map((link) => (
+              {[...navigation, { label: "Contact", href: "#contact" }].map((link) => (
                 <SheetClose key={link.href} asChild>
                   <a
                     className="nb-focus border-b border-nb-rule py-4 text-lg font-semibold"
@@ -165,35 +161,41 @@ export function MainframeHero({
       </header>
 
       <div className="mainframe-copy">
-        <p className="mainframe-role"><span aria-hidden />{role}</p>
-        <h1 id="mainframe-title" className="mainframe-heading">
-          {headline[0]} <em>{headline[1]}</em>
+        <h1 id="mainframe-title">
+          Hey there, I’m {profile.name}.<br />
+          {profile.role} in Istanbul.
         </h1>
-        <Typewriter key={promptText} text={promptText} />
-
+        <Typewriter text="I turn ideas into shipped software. What are we building together?" />
         <div className="mainframe-actions">
-          <a className="mainframe-pill mainframe-primary" href={primary.href}>
-            {primary.label} <ArrowDownRight size={18} aria-hidden />
-          </a>
-          <a className="mainframe-pill" href={secondary.href}>{secondary.label}</a>
-          <button className="mainframe-pill mainframe-copy-email" type="button" onClick={copyEmail}>
-            {copyStatus === "copied" ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />}
-            Copy email
+          <Sheet open={appsOpen} onOpenChange={setAppsOpen}>
+            <SheetTrigger className="mainframe-pill">Explore my apps</SheetTrigger>
+            <SheetContent
+              aria-describedby={undefined}
+              className="overflow-y-auto text-foreground"
+              onCloseAutoFocus={focusDestination}
+            >
+              <SheetTitle className="sr-only">Choose an app</SheetTitle>
+              <HeroAppIndex onPick={() => {
+                menuDestination.current = document.getElementById("apps");
+                setAppsOpen(false);
+              }} />
+            </SheetContent>
+          </Sheet>
+          <a className="mainframe-pill" href="#work">See my work</a>
+          <a className="mainframe-pill" href="#contact">Send a brief hello</a>
+          <a className="mainframe-pill" href={profile.cv} download>Download my CV</a>
+          <button className="mainframe-pill mainframe-email" type="button" onClick={copyEmail} aria-label="Copy email">
+            <span>{copyStatus === "copied" ? "Copied" : "Reach me"}: <u>{profile.email}</u></span>
+            {copyStatus === "copied" ? <Check size={13} /> : <Copy size={13} />}
           </button>
         </div>
-        <span className="sr-only" role="status">
-          {copyStatus === "copied" ? "Email copied." : copyStatus === "failed" ? "Couldn’t copy. Use the Contact link to email me." : ""}
+        <span className="absolute text-sm" role="status">
+          {copyStatus === "copied" && <span className="sr-only">Email copied.</span>}
+          {copyStatus === "failed" && "Couldn’t copy. Select the address above."}
         </span>
-        {copyStatus !== "idle" && (
-          <p aria-hidden className="mainframe-copy-status">
-            {copyStatus === "copied" ? "Email copied." : "Couldn’t copy. The email is in Contact."}
-          </p>
-        )}
       </div>
-
-      <a className="mainframe-scroll" href={primary.href} aria-label={primary.label}>
-        <ArrowDown size={19} aria-hidden />
-      </a>
     </section>
   );
 }
+
+export default MainframeHero;

@@ -4,7 +4,7 @@ import { pickApp } from "@/lib/app-pick";
 const SHORT: Record<string, string> = { macOS: "Mac", Windows: "Win", Linux: "Linux", iOS: "iOS", Android: "Android" };
 
 /** The hero's right half: an index of the apps, like the contents page of a notebook. Each line opens its app below. */
-export function HeroAppIndex() {
+export function HeroAppIndex({ onPick }: { onPick?: () => void }) {
   return (
     <nav aria-label="Apps" className="ml-auto w-full max-w-[25rem]">
       <p className="nb-label">Apps · pick one, it opens below</p>
@@ -14,7 +14,10 @@ export function HeroAppIndex() {
             <a
               href="#apps"
               data-cursor="cta"
-              onClick={() => pickApp(a.slug)}
+              onClick={() => {
+                pickApp(a.slug);
+                onPick?.();
+              }}
               className="nb-focus group relative isolate flex items-baseline gap-3 border-b border-nb-rule py-[clamp(6px,1.1svh,11px)] text-[15px]"
             >
               <span aria-hidden className="absolute inset-y-1 -inset-x-2 -z-10 origin-left scale-x-0 -skew-x-6 bg-nb-highlight/45 transition-transform duration-300 ease-out group-hover:scale-x-100" />

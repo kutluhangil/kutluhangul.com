@@ -4,6 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f1ebe1" />
+    <script>
+      // Apply the saved edition before first paint, so Orange never flashes Light.
+      try {
+        if (localStorage.getItem("portfolio-theme") === "orange") {
+          document.documentElement.dataset.portfolioTheme = "orange";
+          document.querySelector('meta[name="theme-color"]').content = "#850017";
+        }
+      } catch {}
+    </script>
 
     <!-- Google Search Console -->
     <meta name="google-site-verification" content="OOj2fED0GDlpwZli56SlNy9IsPCXoYfKkP7Cvu-Jh-c" />

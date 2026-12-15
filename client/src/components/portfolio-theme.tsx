@@ -24,7 +24,7 @@ export function PortfolioTheme({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     document.documentElement.dataset.portfolioTheme = theme;
     const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-    if (themeColor) themeColor.content = theme === "orange" ? "#25172b" : "#f1ebe1";
+    if (themeColor) themeColor.content = theme === "orange" ? "#850017" : "#f1ebe1";
   }, [theme]);
 
   function choose(next: Theme) {
