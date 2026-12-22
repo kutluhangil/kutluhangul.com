@@ -3,6 +3,7 @@
 name: kutluhangul-shots
 services:
   shooter:
+    init: true
     build:
       context: ../..
       dockerfile: deploy/shots/Dockerfile
