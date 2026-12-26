@@ -10,19 +10,19 @@ const DRAWN = new Set(["screendrop", "sesver"]);
 const RANK = { appstore: 0, play: 0, download: 1, website: 2 };
 const rank = (a: AppEntry) => (a.action ? RANK[a.action.kind] : 3);
 
-/** The last line of the page: a sentence, and every app's logo under it, faded until it is pointed at. */
-export function AppLogos() {
+/** The end of the page: a sentence, and every app's name under it. As in the menu, a name steps aside for its logo. */
+export function AppNames() {
   const text = useContent().footer;
   const apps = [...APPS[useLang()]].sort((a, b) => rank(a) - rank(b));
   return (
-    <nav aria-label={text.apps} className="app-logos site-gutter">
+    <nav aria-label={text.apps} className="app-names site-gutter">
       <p className="site-h3">
         <Rich text={text.tryLine} />
       </p>
       <ul>
         {apps.map((a) => (
           <li key={a.slug}>
-            <Logo app={a} />
+            <Name app={a} />
           </li>
         ))}
       </ul>
@@ -31,14 +31,14 @@ export function AppLogos() {
 }
 
 /** Opens the app's store page, or the closest thing it has. */
-function Logo({ app }: { app: AppEntry }) {
+function Name({ app }: { app: AppEntry }) {
   const text = useContent();
   const href = app.action?.href ?? (app.repo && `https://github.com/${GITHUB_USER}/${app.repo}`);
   const place = app.action ? text.apps.actions[app.action.kind] : app.repo ? "GitHub" : text.footer.tryHere;
   const label = `${app.name}, ${place}`;
   const inside = (
     <>
-      <img src={`/images/apps/${app.slug}.${DRAWN.has(app.slug) ? "svg" : "webp"}`} alt="" width={26} height={26} loading="lazy" draggable={false} />
+      <img src={`/images/apps/${app.slug}.${DRAWN.has(app.slug) ? "svg" : "webp"}`} alt="" width={20} height={20} loading="lazy" draggable={false} />
       <span aria-hidden>{app.name}</span>
     </>
   );

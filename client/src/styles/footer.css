@@ -1,4 +1,4 @@
-/* The footer: four tiles out of the site, one line of pages, and the apps' logos under a sentence. */
+/* The footer: four tiles out of the site, one line of pages, and the apps by name under a sentence. */
 
 .site-footer { padding-top: clamp(48px, 7vw, 88px); overflow: hidden; }
 
@@ -58,49 +58,46 @@
   font-size: 14px;
 }
 
-/* a sentence and the apps' logos, as quiet as the menu's icons until one is pointed at */
-.app-logos { padding-block: clamp(56px, 7vw, 88px) 64px; text-align: center; }
-.app-logos ul {
+/* a sentence and the apps by name; like the menu's words, each steps aside for its logo */
+.app-names { padding-block: clamp(56px, 7vw, 88px) 72px; text-align: center; }
+.app-names ul {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  max-width: 756px;
+  gap: 2px;
+  max-width: 860px;
   margin: 26px auto 0;
 }
-.app-logos li { width: calc(100% / 18); }
-.app-logos a { position: relative; display: grid; place-items: center; height: 44px; border-radius: 12px; }
-.app-logos img {
-  width: 26px;
-  height: 26px;
-  border-radius: 7px;
-  box-shadow: 0 0 0 1px rgb(var(--site-ink) / 0.3); /* white logos on paper, black ones in space */
-  filter: grayscale(1);
-  opacity: 0.45;
-  transition: filter 0.3s, opacity 0.3s, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.app-logos a:is(:hover, :focus-visible, :active) img { filter: none; opacity: 1; transform: scale(1.18); }
-.app-logos span {
-  position: absolute;
-  top: 100%;
-  left: 50%;
+.app-names a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding-inline: 23px;
+  border-radius: 999px;
   color: rgb(var(--site-muted));
-  font-size: 13px;
-  font-weight: 500;
-  white-space: nowrap;
-  pointer-events: none;
+  font-weight: 600;
+  transition: color 0.25s, background 0.25s;
+}
+.app-names img {
+  position: absolute;
+  left: 10px;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
   opacity: 0;
-  transform: translateX(-50%);
-  transition: opacity 0.2s;
+  transform: translateX(6px) scale(0.6);
+  transition: opacity 0.2s, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.app-logos a:is(:hover, :focus-visible) span { opacity: 1; }
-@media (max-width: 767px) {
-  .app-logos ul { max-width: 378px; }
-  .app-logos li { width: calc(100% / 9); }
-}
-/* no pointer to wake them with */
+.app-names span { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.app-names a:is(:hover, :focus-visible) { background: rgb(var(--site-mark) / 0.3); color: rgb(var(--site-ink)); }
+.app-names a:is(:hover, :focus-visible) img { opacity: 1; transform: none; }
+.app-names a:is(:hover, :focus-visible) span { transform: translateX(12px); }
+/* no pointer to hover with: the logos are simply there */
 @media (hover: none) {
-  .app-logos img { opacity: 0.6; }
-  .app-logos span { display: none; }
+  .app-names a { min-height: 44px; padding-inline: 38px 12px; }
+  .app-names img { opacity: 1; transform: none; }
+  .app-names a:is(:hover, :focus-visible) span { transform: none; }
 }
 
 :root[data-theme="dark"] .footer-tile {
@@ -109,4 +106,6 @@
 }
 :root[data-theme="dark"] .footer-tile:hover { border-color: rgb(186 156 255 / 0.5); box-shadow: inset 0 0 22px rgb(140 80 255 / 0.18); }
 :root[data-theme="dark"] .footer-tile:hover .footer-tile-icon { background: rgb(113 47 255 / 0.4); }
-:root[data-theme="dark"] .app-logos em { font-style: normal; color: #b79bff; }
+:root[data-theme="dark"] .app-names a { font-weight: 400; }
+:root[data-theme="dark"] .app-names a:is(:hover, :focus-visible) { background: rgb(113 47 255 / 0.2); box-shadow: inset 0 0 12px rgb(191 151 255 / 0.26); }
+:root[data-theme="dark"] .app-names em { font-style: normal; color: #b79bff; }
