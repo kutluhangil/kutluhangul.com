@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { useTheme, type Theme } from "@/components/theme";
 import ContributionSkyline from "@/components/ui/contribution-skyline";
 import { useContributions } from "@/hooks/use-projects";
+import { useContent, useLang } from "@/lib/i18n";
 
 const PALETTES: Record<Theme, [string, string, string, string, string]> = {
   light: ["#ece8dd", "#fbd9a8", "#f5ab63", "#dd6f2f", "#93400f"],
@@ -11,6 +12,8 @@ const PALETTES: Record<Theme, [string, string, string, string, string]> = {
 /** A year of GitHub commits, flat or as a skyline. Hidden while the calendar loads or if GitHub is unreachable. */
 export function ActivitySkyline() {
   const theme = useTheme();
+  const lang = useLang();
+  const text = useContent().skyline;
   const days = useContributions();
   const { data, endDate } = useMemo(() => {
     if (!days?.length) return { data: undefined, endDate: undefined };
@@ -22,7 +25,7 @@ export function ActivitySkyline() {
   return (
     <div className="site-gutter pt-[clamp(56px,10svh,112px)]">
       <div className="flex justify-center">
-        <ContributionSkyline title="A year on GitHub" data={data} endDate={endDate} palette={PALETTES[theme]} sound={false} className="max-w-none" />
+        <ContributionSkyline text={text} lang={lang} data={data} endDate={endDate} palette={PALETTES[theme]} sound={false} className="max-w-none" />
       </div>
     </div>
   );

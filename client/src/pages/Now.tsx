@@ -1,20 +1,17 @@
-import { useEffect } from "react";
-import { SitePage, PageHead } from "@/components/site/SitePage";
-import { now } from "@/data/content";
+import { PageHead, SitePage } from "@/components/site/SitePage";
+import { useContent, usePageMeta } from "@/lib/i18n";
 
 export default function Now() {
-  useEffect(() => {
-    document.title = "Now · Kutluhan Gül";
-  }, []);
+  const { now } = useContent();
+  usePageMeta(now.page);
 
   return (
     <SitePage>
-      <PageHead label={`Now · updated ${now.updated}`} title="What I’m up to.">
-        A{" "}
+      <PageHead label={now.label} title={now.title}>
+        {now.intro}{" "}
         <a href="https://nownownow.com/about" target="_blank" rel="noopener noreferrer" className="site-link">
-          now page
+          {now.link}
         </a>
-        , after Derek Sivers: what has my attention at this point, kept honest by being public.
       </PageHead>
       <dl className="site-gutter pb-[clamp(48px,10svh,120px)]">
         {now.items.map((item) => (

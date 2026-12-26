@@ -7,6 +7,8 @@ import { chromium } from "playwright";
 const origin = "https://portfolio.test";
 const root = resolve("dist/public");
 const mime = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
+// what index.html is on the host: /tr has a page of its own
+const shell = (pathname) => resolve(root, /^\/tr(\/|$)/.test(pathname) ? "tr/index.html" : "index.html");
 const days = Array.from({ length: 52 * 7 }, (_, i) => ({ date: new Date(Date.UTC(2026, 0, i + 1)).toISOString().slice(0, 10), count: i % 9 }));
 const browser = await chromium.launch({ headless: true, args: ["--enable-unsafe-swiftshader"] });
 const errors = [];
@@ -20,7 +22,7 @@ async function visit(options) {
     if (pathname === "/api/contributions") return route.fulfill({ json: { days } });
     if (pathname.startsWith("/api/")) return route.fulfill({ status: 503 });
     let file = resolve(root, `.${pathname}`);
-    if (!extname(file)) file = existsSync(`${file}/index.html`) ? `${file}/index.html` : resolve(root, "index.html");
+    if (!extname(file)) file = existsSync(`${file}/index.html`) ? `${file}/index.html` : shell(pathname);
     return existsSync(file) ? route.fulfill({ path: file, contentType: mime[extname(file)] }) : route.fulfill({ status: 404 });
   });
   const page = await context.newPage();
@@ -97,6 +99,57 @@ const checks = {
     await page.locator("main canvas").first().waitFor();
   },
 
+  async "Turkish and English, each at its own address"() {
+    const page = await visit();
+    await page.goto(`${origin}/work?show=live`);
+    await page.getByRole("link", { name: "Türkçe" }).click();
+    await page.waitForURL("**/tr/work?show=live");
+    assert.equal(await page.evaluate(() => document.documentElement.lang), "tr");
+    assert.match(await page.title(), /^Repolar/);
+    await page.locator('main a[href^="/tr/work/"]').first().click();
+    await page.waitForURL("**/tr/work/*");
+    // the choice is remembered for the plain address, and undone the same way
+    await page.goto(origin);
+    await page.waitForURL("**/tr");
+    await page.locator('.device-desktop iframe[src*="lang=tr"]').waitFor();
+    await page.getByRole("link", { name: "English" }).click();
+    await page.waitForURL(`${origin}/`);
+    await page.reload();
+    assert.equal(new URL(page.url()).pathname, "/");
+    // a browser that speaks Turkish starts in Turkish, wherever it lands
+    const turkish = await visit({ locale: "tr-TR" });
+    await turkish.goto(`${origin}/about`);
+    await turkish.waitForURL("**/tr/about");
+    const html = await (await turkish.goto(`${origin}/tr`)).text();
+    assert.match(html, /<html lang="tr">/);
+    assert.match(html, /rel="canonical" href="https:\/\/www\.kutluhangul\.com\/tr"/);
+  },
+
+  async "changing the theme plays once and leaves nothing behind"() {
+    const page = await visit({ colorScheme: "light" });
+    await page.goto(origin);
+    for (const [name, next] of [["Switch to the dark theme", "dark"], ["Switch to the light theme", "light"]]) {
+      await page.getByRole("button", { name }).click();
+      await page.waitForFunction((to) => document.documentElement.dataset.shift === to, next);
+      await page.waitForFunction(() => !document.documentElement.dataset.shift);
+      assert.equal(await theme(page), next);
+      assert.equal(await page.locator(".theme-edge").count(), 0);
+    }
+  },
+
+  async "menu icons, and LinkedIn without its widget"() {
+    const page = await visit();
+    await page.goto(origin);
+    const repos = page.locator("#site-nav").getByRole("link", { name: "Repos" });
+    const width = (await repos.boundingBox()).width;
+    await repos.hover();
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('#site-nav a[href="/work"] svg')).opacity === "1");
+    assert.equal((await repos.boundingBox()).width, width);
+    await page.locator("#linkedin").scrollIntoViewIfNeeded();
+    await page.locator("#linkedin .site-card").waitFor();
+    for (const place of ["header", "footer", "#linkedin"]) assert.ok(await page.locator(`${place} a[href*="linkedin.com/in/"]`).count());
+  },
+
   async "phone: one device, menu, no sideways scroll"() {
     for (const colorScheme of ["light", "dark"]) {
       const page = await visit({ colorScheme, viewport: { width: 390, height: 844 } });
@@ -110,9 +163,12 @@ const checks = {
       await menu.click();
       await page.locator("#site-nav").getByRole("link", { name: "Contact" }).click();
       await near(page, "contact");
+      // LinkedIn is blocked here and gives up right after the jump; the form must not move
+      await page.locator("#linkedin .site-card").waitFor();
+      await near(page, "contact");
       await page.setViewportSize({ width: 320, height: 650 });
       await fits(page);
-      for (const path of ["/work", "/about", "/blog", "/now", "/uses"]) {
+      for (const path of ["/work", "/about", "/blog", "/now", "/uses", "/tr", "/tr/work", "/tr/about"]) {
         await page.goto(origin + path);
         await page.locator("h1").waitFor();
         await fits(page);

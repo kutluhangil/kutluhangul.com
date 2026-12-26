@@ -18,16 +18,18 @@ import {
   useRef,
   useState,
 } from "react";
+import type { Content } from "@/data/content.en";
 
 export type ContributionSkylineProps = {
-  title?: string;
+  /** every word on the card */
+  text: Content["skyline"];
+  /** for month and weekday names and for numbers */
+  lang: string;
   /** contributions per day, oldest first, the last one being today (or endDate) */
   data?: number[];
   endDate?: Date;
   /** the colours for none, then four levels, light to deep */
   palette?: [string, string, string, string, string];
-  /** what one of them is called, and many */
-  noun?: [string, string];
   /** start as the skyline instead of the flat grid */
   defaultSkyline?: boolean;
   sound?: boolean;
@@ -230,21 +232,21 @@ const PALETTE: [string, string, string, string, string] = [
   "#2fb35a",
   "#16803c",
 ];
-const MON = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-];
-const WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+/** Month and weekday names in the reader's language. */
+const dayNames = (lang: string) => {
+  const name = (options: Intl.DateTimeFormatOptions) => {
+    const format = new Intl.DateTimeFormat(lang, options);
+    return (d: Date) => format.format(d);
+  };
+  const month = name({ month: "short" });
+  const weekday = name({ weekday: "short" });
+  return {
+    months: Array.from({ length: 12 }, (_, m) => month(new Date(2026, m, 1))),
+    weekdays: Array.from({ length: 7 }, (_, d) => weekday(new Date(2026, 1, 1 + d))), // 1 February 2026 is a Sunday
+    monthDay: name({ month: "short", day: "numeric" }),
+    fullDay: name({ weekday: "short", month: "short", day: "numeric" }),
+  };
+};
 const DAY = 86400000;
 
 function rng(seed: number) {
@@ -315,8 +317,6 @@ const inPoly = (x: number, y: number, p: Pt[]) => {
   return c;
 };
 const ease = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
-const longDate = (d: Date) =>
-  `${WD[d.getDay()]}, ${MON[d.getMonth()]} ${d.getDate()}`;
 
 /**
  * A year of contributions, as a heatmap that stands up into a city.
@@ -328,17 +328,18 @@ const longDate = (d: Date) =>
  *   <ContributionSkyline data={dailyCounts} />
  */
 export default function ContributionSkyline({
-  title = "Contributions",
+  text,
+  lang,
   data,
   endDate,
   palette = PALETTE,
-  noun = ["contribution", "contributions"],
   defaultSkyline = false,
   sound = true,
   volume = 0.8,
   autoplay = false,
   className = "",
 }: ContributionSkylineProps) {
+  const names = useMemo(() => dayNames(lang), [lang]);
   const reduce = !!useReducedMotion();
   const sfx = useSound(sound, volume);
   const uid = useId().replace(/:/g, "");
@@ -732,13 +733,13 @@ export default function ContributionSkyline({
         const [x, y] = scr(c.w + 0.1, 7.75 + 0.25 * e, 0);
         ctx.textAlign = "left";
         ctx.globalAlpha = 1 - 0.25 * e;
-        ctx.fillText(MON[m], x, y);
+        ctx.fillText(names.months[m], x, y);
       }
       ctx.textAlign = "right";
       for (const d of [1, 3, 5]) {
         const [x, y] = scr(-0.35, d + 0.5, 0);
         ctx.globalAlpha = 1 - 0.6 * e;
-        ctx.fillText(WD[d], x - 2, y);
+        ctx.fillText(names.weekdays[d], x - 2, y);
       }
       ctx.globalAlpha = 1;
 
@@ -758,7 +759,7 @@ export default function ContributionSkyline({
     };
     raf = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(raf);
-  }, [inView, P, yaw, reduce]);
+  }, [inView, P, yaw, reduce, names]);
 
   // ------------------------------------------------------------ pointing and dragging
   const pickAt = (x: number, y: number) => {
@@ -890,13 +891,13 @@ export default function ContributionSkyline({
     label: string;
     value: string;
   }[] = [
-    { id: "now", icon: I.flame, label: "Current streak", value: `${days(current)} days` },
-    { id: "long", icon: I.trophy, label: "Longest streak", value: `${days(longest)} days` },
+    { id: "now", icon: I.flame, label: text.current, value: text.days(days(current)) },
+    { id: "long", icon: I.trophy, label: text.longest, value: text.days(days(longest)) },
     {
       id: "best",
       icon: I.star,
-      label: "Busiest day",
-      value: `${cells[best]?.v ?? 0} on ${MON[cells[best]?.date.getMonth() ?? 0]} ${cells[best]?.date.getDate() ?? 0}`,
+      label: text.busiest,
+      value: cells[best] ? text.on(cells[best].v, names.monthDay(cells[best].date)) : "",
     },
   ];
 
@@ -909,20 +910,20 @@ export default function ContributionSkyline({
     >
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className={`truncate font-bold tracking-[-0.022em] ${narrow ? "text-[19px]" : "text-[22px]"}`}>{title}</h3>
+          <h3 className={`truncate font-bold tracking-[-0.022em] ${narrow ? "text-[19px]" : "text-[22px]"}`}>{text.title}</h3>
           <p className="truncate text-[13px] text-site-muted">
-            <b className="font-bold tabular-nums text-site-ink">{total.toLocaleString("en-US")}</b>{" "}
-            {narrow ? "in the last six months" : `${noun[1]} in the last year`}
+            <b className="font-bold tabular-nums text-site-ink">{total.toLocaleString(lang)}</b>{" "}
+            {narrow ? text.lastMonths : text.lastYear}
           </p>
         </div>
         <div
           role="radiogroup"
-          aria-label="View"
+          aria-label={text.view}
           className="relative flex shrink-0 rounded-full bg-site-page p-[3px] shadow-[inset_0_1px_2px_rgba(31,27,22,.08)]"
         >
           {[
-            { on: false, label: "Grid", icon: I.grid },
-            { on: true, label: "Skyline", icon: I.city },
+            { on: false, label: text.grid, icon: I.grid },
+            { on: true, label: text.skyline, icon: I.city },
           ].map((o) => {
             const active = o.on === sky;
             return (
@@ -963,7 +964,7 @@ export default function ContributionSkyline({
         ref={boxRef}
         tabIndex={0}
         role="img"
-        aria-label={`${title}: ${total} ${noun[1]}. Use the arrow keys to read each day.`}
+        aria-label={text.describe(text.title, total)}
         className={`relative mt-4 select-none rounded-[18px] outline-none focus-visible:ring-2 focus-visible:ring-site-ink/40 ${sky ? "cursor-grab active:cursor-grabbing" : "cursor-default"} touch-pan-y`}
         style={{ height: H }}
         initial={reduce ? false : { opacity: 0, y: 10 }}
@@ -994,9 +995,9 @@ export default function ContributionSkyline({
                 transition={{ duration: 0.14 }}
               >
                 <span className="block text-[13px] font-bold tabular-nums">
-                  {hc.v === 0 ? "Nothing" : `${hc.v} ${hc.v === 1 ? noun[0] : noun[1]}`}
+                  {text.count(hc.v)}
                 </span>
-                <span className="block text-[11px] text-site-page/60">{longDate(hc.date)}</span>
+                <span className="block text-[11px] text-site-page/60">{names.fullDay(hc.date)}</span>
               </motion.div>
             )}
           </AnimatePresence>
@@ -1024,17 +1025,17 @@ export default function ContributionSkyline({
                 <Ico d={c.icon} size={11} />
               </span>
               {!tiny && <span className={streak === c.id ? "text-site-page/70" : "text-site-muted"}>{c.label}</span>}
-              <span className="font-bold tabular-nums">{tiny ? `${c.label.split(" ")[0]} ${c.value}` : c.value}</span>
+              <span className="font-bold tabular-nums">{tiny ? `${text.short[c.id]} ${c.value}` : c.value}</span>
             </button>
           ))}
         </div>
         {!narrow && (
           <div className="flex items-center gap-1.5 text-[11.5px] text-site-faint" aria-hidden="true">
-            Less
+            {text.less}
             {palette.map((c) => (
               <span key={c} className="h-[11px] w-[11px] rounded-[3px]" style={{ background: c }} />
             ))}
-            More
+            {text.more}
           </div>
         )}
       </div>

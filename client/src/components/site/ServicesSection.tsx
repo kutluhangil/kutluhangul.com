@@ -1,11 +1,17 @@
+import { AppWindow, Bot, Box, ConciergeBell, PenTool, Rocket, Server, Smartphone } from "lucide-react";
 import { useTheme } from "@/components/theme";
-import { services } from "@/data/content";
+import { useContent } from "@/lib/i18n";
+
+/** In the order of the texts in the content files. */
+const ICONS = [AppWindow, Smartphone, Server, Box, PenTool, Rocket, Bot, ConciergeBell];
 
 export function ServicesSection() {
   const dark = useTheme() === "dark";
+  const content = useContent();
+  const services = content.services.map((s, i) => ({ ...s, icon: ICONS[i] }));
 
   return (
-    <section className="site-gutter pt-[clamp(40px,7vw,80px)]" aria-label="What I do">
+    <section className="site-gutter pt-[clamp(40px,7vw,80px)]" aria-label={content.servicesLabel}>
       {dark ? (
         <ul className="service-grid">
           {services.map(({ icon: Icon, title, text }) => (

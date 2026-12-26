@@ -1,69 +1,77 @@
+import { ArrowUp, ArrowUpRight, FileText, Github, Linkedin, Mail, type LucideIcon } from "lucide-react";
 import { Link } from "wouter";
 import { Presence } from "@/components/site/Presence";
-import { profile } from "@/data/content";
+import { profile } from "@/data/profile";
+import { useCaseFiles } from "@/hooks/use-projects";
+import { useContent } from "@/lib/i18n";
 
-const COLUMNS = [
-  {
-    title: "Work",
-    links: [
-      { label: "Apps", href: "/#apps" },
-      { label: "Sites", href: "/#work" },
-      { label: "Repositories", href: "/work" },
-    ],
-  },
-  {
-    title: "Me",
-    links: [
-      { label: "About", href: "/about" },
-      { label: "Notes", href: "/blog" },
-      { label: "Now", href: "/now" },
-      { label: "Uses", href: "/uses" },
-    ],
-  },
-  {
-    title: "Elsewhere",
-    links: [
-      { label: "GitHub", href: profile.github },
-      { label: "LinkedIn", href: profile.linkedin },
-      { label: "Résumé (PDF)", href: profile.cv },
-      { label: "Email", href: `mailto:${profile.email}` },
-    ],
-  },
-];
-
+/** The ways out of the site as four tiles, the pages in it as one line, and the name on the horizon. */
 export function SiteFooter() {
+  const { footer: text, nav, location } = useContent();
+  const repos = useCaseFiles().length;
+
+  const pages = [
+    { label: nav.apps, href: "/#apps" },
+    { label: nav.sites, href: "/#work" },
+    { label: nav.repos, href: "/work" },
+    { label: nav.about, href: "/about" },
+    { label: nav.notes, href: "/blog" },
+    { label: text.now, href: "/now" },
+    { label: text.uses, href: "/uses" },
+  ];
+
   return (
-    <footer className="site-gutter pt-10 pb-12">
-      <div className="grid gap-10 border-t border-site-line pt-10 md:grid-cols-[1fr_auto]">
-        <div className="flex flex-col items-start gap-2 text-sm text-site-muted">
-          <p className="font-display text-xl font-semibold text-site-ink">{profile.name}</p>
-          <p>{profile.location.split(" · ")[0]}</p>
-          <Presence />
-          <p className="md:mt-auto">© {new Date().getFullYear()}</p>
+    <footer className="site-footer">
+      <div className="site-gutter">
+        <h2 className="site-h3">{text.elsewhere}</h2>
+        <ul className="footer-tiles">
+          <Tile icon={Github} title="GitHub" note={text.github(repos)} href={profile.github} />
+          <Tile icon={Linkedin} title="LinkedIn" note={text.linkedin} href={profile.linkedin} />
+          <Tile icon={Mail} title={text.email} note={profile.email} href={`mailto:${profile.email}`} />
+          <Tile icon={FileText} title={text.resume} note={text.resumeNote} href={profile.cv} />
+        </ul>
+
+        <div className="footer-row">
+          <nav aria-label={text.pages}>
+            {pages.map((p) => (
+              <Link key={p.href} href={p.href}>
+                {p.label}
+              </Link>
+            ))}
+          </nav>
+          <button type="button" onClick={() => window.scrollTo({ top: 0 })} className="site-icon-button shrink-0 border border-site-line" aria-label={text.top}>
+            <ArrowUp className="size-[18px]" aria-hidden />
+          </button>
         </div>
-        <div className="grid grid-cols-2 gap-x-14 gap-y-8 sm:grid-cols-3">
-          {COLUMNS.map((c) => (
-            <nav key={c.title} aria-label={c.title}>
-              <p className="font-semibold">{c.title}</p>
-              <ul className="mt-2 text-[15px] text-site-muted">
-                {c.links.map((l) => (
-                  <li key={l.label}>
-                    {l.href.startsWith("/") && !l.href.endsWith(".pdf") ? (
-                      <Link href={l.href} className="inline-block py-1.5 transition-colors hover:text-site-ink">
-                        {l.label}
-                      </Link>
-                    ) : (
-                      <a href={l.href} target={l.href.startsWith("mailto") ? undefined : "_blank"} rel="noopener noreferrer" className="inline-block py-1.5 transition-colors hover:text-site-ink">
-                        {l.label}
-                      </a>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
+
+        <div className="footer-base">
+          <p>
+            © {new Date().getFullYear()} {profile.name}, {location}
+          </p>
+          <Presence />
         </div>
       </div>
+      <div className="footer-horizon" aria-hidden>
+        <p>{profile.name}</p>
+      </div>
     </footer>
+  );
+}
+
+function Tile({ icon: Icon, title, note, href }: { icon: LucideIcon; title: string; note: string; href: string }) {
+  const mail = href.startsWith("mailto");
+  return (
+    <li>
+      <a href={href} target={mail ? undefined : "_blank"} rel={mail ? undefined : "noopener noreferrer"} className="footer-tile">
+        <span className="footer-tile-icon">
+          <Icon className="size-5" aria-hidden />
+        </span>
+        <span className="min-w-0">
+          <b className="block font-semibold">{title}</b>
+          <span className="block truncate text-sm text-site-muted">{note}</span>
+        </span>
+        <ArrowUpRight className="footer-tile-arrow size-4" aria-hidden />
+      </a>
+    </li>
   );
 }

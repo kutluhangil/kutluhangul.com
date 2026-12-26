@@ -36,7 +36,7 @@
   line-height: 1.25;
   letter-spacing: -0.02em;
 }
-.announcement-title b { font-weight: inherit; color: #ff9a3d; }
+.announcement-title em { font-style: normal; color: #ff9a3d; }
 .announcement-link { text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
 .announcement-link:hover { color: #ff9a3d; }
 .announcement :focus-visible { outline-color: #ff9a3d; }
@@ -391,3 +391,13 @@
 :root[data-theme="dark"] .contact-form { background: rgb(8 4 28 / 0.82); backdrop-filter: blur(16px); }
 .contact-art { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; }
 .contact-art .black-hole { top: 100%; translate: 0 -50%; opacity: 0.8; }
+
+/* ---------- LinkedIn ---------- */
+.linkedin-feed {
+  position: relative;
+  height: 560px;
+  margin-top: 32px;
+  overflow: hidden;
+}
+.linkedin-feed[data-state="ready"]:not([data-open]) { mask-image: linear-gradient(#000 72%, transparent); }
+.linkedin-feed[data-open] { height: auto; }

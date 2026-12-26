@@ -1,4 +1,4 @@
-/* The header and footer. Light: a plain row on the page. Dark: a glass pill of links over space. */
+/* The header. Light: a plain row on the page. Dark: a glass pill of links over space. */
 
 .site-header {
   position: sticky;
@@ -18,45 +18,46 @@
   background: rgb(var(--site-page) / 0.72);
   backdrop-filter: blur(18px);
 }
-.site-logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.site-logo > span:first-child {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: #161616;
-  color: #fff;
-  font: 600 20px/1 var(--site-display);
-}
 .site-nav {
   display: flex;
-  gap: 6px;
+  gap: 2px;
+  margin-left: -18px;
 }
+/* the word steps aside and its icon draws itself in the room that was already there */
 .site-nav a {
-  display: grid;
-  place-items: center;
+  position: relative;
+  display: flex;
+  align-items: center;
   min-height: 40px;
-  padding-inline: 12px;
+  padding-inline: 18px;
+  border-radius: 999px;
   font-weight: 600;
-  transition: color 0.2s;
+  transition: color 0.25s, background 0.25s;
 }
-.site-nav a:hover { color: rgb(var(--site-accent)); }
-.site-nav a[aria-current="page"] {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 8px;
+.site-nav a > span { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.site-nav svg {
+  position: absolute;
+  left: 9px;
+  width: 15px;
+  height: 15px;
+  opacity: 0;
+  color: rgb(var(--site-accent));
+  transform: translateX(6px) scale(0.7);
+  transition: opacity 0.2s, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.site-nav svg > * {
+  stroke-dasharray: 80;
+  stroke-dashoffset: 80;
+  transition: stroke-dashoffset 0.6s ease-out;
+}
+.site-nav a:is(:hover, :focus-visible, [aria-current="page"]) > span { transform: translateX(11px); }
+.site-nav a:is(:hover, :focus-visible, [aria-current="page"]) svg { opacity: 1; transform: none; }
+.site-nav a:is(:hover, :focus-visible, [aria-current="page"]) svg > * { stroke-dashoffset: 0; }
+.site-nav a:is(:hover, [aria-current="page"]) { background: rgb(var(--site-mark) / 0.3); }
 .site-header-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
   margin-left: auto;
 }
 .site-icon-button {
@@ -70,6 +71,38 @@
 .site-icon-button:hover { background: rgb(var(--site-ink) / 0.08); }
 .site-menu-button { display: none; }
 
+.lang-switch {
+  position: relative;
+  display: flex;
+  margin-inline: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgb(var(--site-ink) / 0.07);
+  font-size: 13px;
+  font-weight: 600;
+}
+.lang-switch::before {
+  content: "";
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: 36px;
+  border-radius: 999px;
+  background: rgb(var(--site-card));
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.16);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lang-switch[data-lang="en"]::before { transform: translateX(36px); }
+.lang-switch > * {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 32px;
+  border-radius: 999px;
+}
+.lang-switch > a { color: rgb(var(--site-muted)); transition: color 0.2s; }
+.lang-switch > a:hover { color: rgb(var(--site-ink)); }
+
 :root[data-theme="dark"] .site-header::before { background: rgb(3 0 20 / 0.6); }
 :root[data-theme="dark"] .site-header::after {
   content: "";
@@ -78,29 +111,29 @@
   height: 1px;
   background: radial-gradient(50% 100% at 50% 100%, rgb(255 255 255 / 0.14), transparent);
 }
-:root[data-theme="dark"] .site-logo { font-weight: 500; }
-:root[data-theme="dark"] .site-logo > span:first-child {
-  border: 1px solid rgb(207 184 255 / 0.35);
-  background: radial-gradient(circle at 50% 110%, #8a4dff, #1c0a4a 75%);
-  font-size: 18px;
-}
+:root[data-theme="dark"] .lang-switch { background: rgb(255 255 255 / 0.06); }
+:root[data-theme="dark"] .lang-switch::before { background: rgb(113 47 255 / 0.32); box-shadow: inset 0 0 10px rgb(191 151 255 / 0.3); }
 
-@media (min-width: 861px) {
+@media (min-width: 1100px) {
   :root[data-theme="dark"] .site-nav {
-    position: absolute;
-    left: 50%;
-    padding-inline: 12px;
+    margin-left: 0;
+    padding: 3px;
     border: 1px solid rgb(255 255 255 / 0.08);
     border-radius: 999px;
     background: rgb(255 255 255 / 0.02);
-    transform: translateX(-50%);
   }
-  :root[data-theme="dark"] .site-nav a { font-size: 14px; font-weight: 400; color: rgb(255 255 255 / 0.9); }
-  :root[data-theme="dark"] .site-nav a:hover { color: rgb(255 255 255 / 0.6); }
+  :root[data-theme="dark"] .site-nav a { min-height: 36px; font-size: 14px; font-weight: 400; color: rgb(255 255 255 / 0.9); }
+  :root[data-theme="dark"] .site-nav a:is(:hover, [aria-current="page"]) {
+    background: rgb(113 47 255 / 0.2);
+    box-shadow: inset 0 0 12px rgb(191 151 255 / 0.26);
+  }
+}
+@media (max-width: 1239px) {
+  .site-header .btn { display: none; }
 }
 
-@media (max-width: 860px) {
-  .site-header { height: 64px; gap: 12px; }
+@media (max-width: 1099px) {
+  .site-header { height: 64px; padding-inline: 12px; }
   .site-menu-button { display: grid; }
   .site-nav {
     position: absolute;
@@ -110,6 +143,7 @@
     display: none;
     flex-direction: column;
     gap: 0;
+    margin: 0;
     padding: 8px;
     border: 1px solid rgb(var(--site-line));
     border-radius: 20px;
@@ -117,8 +151,13 @@
     box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.35);
   }
   .site-nav[data-open] { display: flex; }
-  .site-nav a { min-height: 48px; place-items: center start; }
+  /* no pointer to hover with: the icons are simply there, drawn one after another as the menu opens */
+  .site-nav a { min-height: 48px; padding-left: 48px; border-radius: 14px; }
+  .site-nav svg { left: 18px; opacity: 1; transform: none; }
+  .site-nav svg > * { stroke-dashoffset: 0; animation: draw 0.7s ease-out; }
+  .site-nav a > span, .site-nav a:is(:hover, :focus-visible, [aria-current="page"]) > span { transform: none; }
 }
-@media (max-width: 480px) {
-  .site-header .btn { display: none; }
+@keyframes draw { from { stroke-dashoffset: 80; } }
+@media (max-width: 380px) {
+  .site-header-actions { gap: 0; }
 }

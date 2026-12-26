@@ -1,0 +1,96 @@
+/* The footer: four tiles out of the site, one line of pages, and the name going down behind the horizon. */
+
+.site-footer { padding-top: clamp(48px, 7vw, 88px); overflow: hidden; }
+
+.footer-tiles {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+@media (min-width: 560px) { .footer-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .footer-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.footer-tile {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px 14px 14px;
+  border: 1px solid rgb(var(--site-line));
+  border-radius: 20px;
+  background: rgb(var(--site-card));
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+.footer-tile:hover { transform: translateY(-3px); border-color: rgb(var(--site-accent) / 0.55); box-shadow: 0 18px 36px -24px rgb(110 50 10 / 0.5); }
+.footer-tile-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: rgb(var(--site-ink) / 0.06);
+  transition: background 0.25s, color 0.25s;
+}
+.footer-tile:hover .footer-tile-icon { background: #161616; color: #fff; }
+.footer-tile:hover .footer-tile-icon svg > * { stroke-dasharray: 80; animation: draw 0.7s ease-out; }
+.footer-tile-arrow { color: rgb(var(--site-faint)); transition: transform 0.25s, color 0.25s; }
+.footer-tile:hover .footer-tile-arrow { color: rgb(var(--site-accent)); transform: translate(2px, -2px); }
+
+.footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+}
+.footer-row nav { display: flex; flex-wrap: wrap; gap: 2px 24px; }
+.footer-row a { padding-block: 8px; font-weight: 500; transition: color 0.2s; }
+.footer-row a:hover { color: rgb(var(--site-accent)); }
+.footer-base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 24px;
+  margin-top: 16px;
+  padding-top: 18px;
+  border-top: 1px solid rgb(var(--site-line));
+  color: rgb(var(--site-muted));
+  font-size: 14px;
+}
+
+.footer-horizon {
+  position: relative;
+  height: clamp(76px, 15.5vw, 236px);
+  margin-top: clamp(20px, 3vw, 40px);
+  overflow: hidden;
+  background: radial-gradient(46% 90% at 50% 100%, rgb(255 169 92 / 0.55), rgb(251 234 164 / 0.4) 48%, transparent);
+}
+.footer-horizon p {
+  font: 600 clamp(4rem, 17.4vw, 17rem) / 1 var(--site-display);
+  letter-spacing: -0.045em;
+  text-align: center;
+  white-space: nowrap;
+  background: linear-gradient(#e2591b 18%, #f7a35c 62%, rgb(251 220 192 / 0.2) 92%);
+  background-clip: text;
+  color: transparent;
+}
+
+:root[data-theme="dark"] .footer-tile {
+  background: linear-gradient(rgb(186 156 255 / 0.06), rgb(186 156 255 / 0.015));
+  border-color: rgb(255 255 255 / 0.09);
+}
+:root[data-theme="dark"] .footer-tile:hover { border-color: rgb(186 156 255 / 0.5); box-shadow: inset 0 0 22px rgb(140 80 255 / 0.18); }
+:root[data-theme="dark"] .footer-tile:hover .footer-tile-icon { background: rgb(113 47 255 / 0.4); }
+:root[data-theme="dark"] .footer-horizon { background: radial-gradient(46% 90% at 50% 100%, rgb(122 60 255 / 0.5), rgb(122 60 255 / 0.12) 55%, transparent); }
+:root[data-theme="dark"] .footer-horizon p {
+  font-weight: 500;
+  background-image: linear-gradient(#fff 12%, #ba9cff 52%, rgb(122 60 255 / 0.12) 92%);
+}
+/* the lit edge of a planet */
+:root[data-theme="dark"] .footer-horizon::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: radial-gradient(50% 100% at 50% 100%, #e6d6ff, transparent);
+}

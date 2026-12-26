@@ -79,7 +79,7 @@ async function snap(files: CaseFile[]) {
   if (failed.length) console.warn(`failed: ${failed.join(", ")} (they fall back to the remote screenshot service)`);
 }
 
-/** The pages plus one case file per repo, so search engines find every file. */
+/** The pages plus one case file per repo, in both languages, so search engines find every file. */
 async function writeSitemap(files: CaseFile[]) {
   const today = new Date().toISOString().slice(0, 10);
   const pages = [
@@ -91,8 +91,12 @@ async function writeSitemap(files: CaseFile[]) {
     { loc: "/uses", lastmod: today, priority: "0.5" },
     ...files.map((f) => ({ loc: `/work/${f.slug}`, lastmod: f.pushedAt.slice(0, 10), priority: f.url ? "0.7" : "0.5" })),
   ];
-  const urls = pages.map((p) => `  <url><loc>${ORIGIN}${p.loc}</loc><lastmod>${p.lastmod}</lastmod><priority>${p.priority}</priority></url>`);
-  await writeFile(SITEMAP, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
+  const urls = pages.flatMap(({ loc, lastmod, priority }) => {
+    const address = { en: `${ORIGIN}${loc}`, tr: `${ORIGIN}/tr${loc === "/" ? "" : loc}` };
+    const alternates = Object.entries(address).map(([lang, href]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`).join("");
+    return Object.values(address).map((href) => `  <url><loc>${href}</loc>${alternates}<lastmod>${lastmod}</lastmod><priority>${priority}</priority></url>`);
+  });
+  await writeFile(SITEMAP, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`);
 }
 
 async function main() {

@@ -1,19 +1,17 @@
-import { useEffect } from "react";
 import { SitePage, PageHead } from "@/components/site/SitePage";
-import { uses } from "@/data/content";
+import { useContent, usePageMeta } from "@/lib/i18n";
 
 export default function Uses() {
-  useEffect(() => {
-    document.title = "Uses · Kutluhan Gül";
-  }, []);
+  const { uses } = useContent();
+  usePageMeta(uses.page);
 
   return (
     <SitePage>
-      <PageHead label="Uses" title="The desk, the tools.">
-        The hardware, software and services behind everything on this site.
+      <PageHead label={uses.page} title={uses.title}>
+        {uses.intro}
       </PageHead>
       <div className="site-gutter grid gap-12 pb-[clamp(48px,10svh,120px)] md:grid-cols-2">
-        {uses.map((group) => (
+        {uses.groups.map((group) => (
           <section key={group.heading} className="border-t border-site-ink pt-5" aria-label={group.heading}>
             <h2 className="text-xl font-semibold">{group.heading}</h2>
             <p className="text-sm text-site-faint">{group.sub}</p>

@@ -1,26 +1,24 @@
-import { useEffect } from "react";
 import { Link } from "wouter";
-import { SitePage, PageHead } from "@/components/site/SitePage";
+import { PageHead, SitePage } from "@/components/site/SitePage";
+import { useContent, usePageMeta } from "@/lib/i18n";
 
 export default function NotFound() {
-  useEffect(() => {
-    document.title = "Page not found · Kutluhan Gül";
-  }, []);
+  const { notFound: text } = useContent();
+  usePageMeta(text.page);
 
   return (
     <SitePage>
-      <PageHead label="404" title="This page doesn’t exist">
-        The address doesn’t lead anywhere.{" "}
-        <Link href="/" className="site-link">
-          Back to the start
-        </Link>
-        , or open the{" "}
-        <Link href="/work" className="site-link">
-          repositories
-        </Link>
-        .
+      <PageHead label="404" title={text.title}>
+        {text.text}
       </PageHead>
-      <div className="pb-[clamp(48px,10svh,120px)]" />
+      <div className="site-gutter flex flex-wrap gap-2.5 pb-[clamp(48px,10svh,120px)]">
+        <Link href="/" className="btn btn-solid">
+          {text.home}
+        </Link>
+        <Link href="/work" className="btn btn-ghost">
+          {text.work}
+        </Link>
+      </div>
     </SitePage>
   );
 }

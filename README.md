@@ -52,7 +52,8 @@ A portfolio goes stale the week after it ships. This one reads my GitHub instead
 
 | | |
 |---|---|
-| **Two designs** | Light is cream paper, Source Serif 4 headlines and a yellow marker; dark is deep space, Geist and violet glass. The first visit follows the system setting, the header button switches, and the choice is remembered. |
+| **Two designs** | Light is cream paper, Source Serif 4 headlines and a yellow marker; dark is deep space, Geist and violet glass. The first visit follows the system setting, the header button switches, and the choice is remembered. Going dark, a black hole opens at the button and swallows the day; going light, the sun comes up from the bottom edge (View Transitions, skipped for reduced motion). |
+| **Turkish and English** | English at `/`, Turkish at `/tr`, each with its own title, description and `hreflang`. A Turkish browser starts in Turkish, the TR/EN switch in the header is remembered. Repository texts stay in the language they have on GitHub. |
 | **Black hole and sunset** | The dark hero is a small WebGL shader drawn at 960 × 540 and 30 frames a second, only while it is on screen. The light one is CSS gradients with app notes drifting along a curved `offset-path`. |
 | **Apps** | Eighteen desktop and phone apps, each running as a working copy you can click through. Desktop apps open in the window, phone apps in the phone beside it, and on small screens only the picked one is shown. Burnrate, Perde and Pulse are their own sites' tours, SubSense is the real app built on demo data, the rest are copies drawn from each app's source (ScreenDrop's ripple is its Metal shader ported to WebGL). Chapters play by themselves, a dock of icons jumps to any of them, and a switch flips macOS / Windows / Linux or iOS / Android. |
 | **The deck** | Six live sites, the featured ones first, as full-width cards that stack as you scroll; `/work` has all of them. |
@@ -61,6 +62,7 @@ A portfolio goes stale the week after it ships. This one reads my GitHub instead
 | **Repository page** | Facts (repo, status, started, last push, license, stars, topics), a language bar, the rendered README and the latest commits. |
 | **README rendering** | Raw HTML is allowed through a sanitizer. Relative images go through jsDelivr, so SVG heroes draw. |
 | **About** | A dotted globe turning past Istanbul and Park City on the home page. `/about` has the story, the path from 2009 to today, a year of GitHub activity, the toolkit and the GoIT team projects. |
+| **LinkedIn** | The latest posts, from an Elfsight widget restyled to match the page. It loads only when the visitor gets close, and a plain link takes its place when it is blocked. |
 | **Notes, Now, Uses** | Writing, current focus and the desk. |
 | **Contact** | A form that posts to Web3Forms and falls back to the email address if sending fails. |
 | **Live presence** | The footer shows how many people are reading right now and the total visits. |
@@ -123,7 +125,7 @@ npm install
 PORT=5180 npm run dev          # Express + Vite, serves /api/projects and /api/repo too
 npm run check                  # tsc
 npm run build                  # sync from GitHub, then build client and server
-node script/check-portfolio-themes.mjs   # after a build: both themes, apps, links, phone, reduced motion
+node script/check-portfolio-themes.mjs   # after a build: both themes and languages, apps, links, phone, reduced motion
 
 npm run projects:sync          # refresh snapshot, repository details, sitemap
 npm run projects:snap          # + screenshot new or updated sites into client/public/projects
@@ -138,12 +140,13 @@ Environment variable names: `VITE_WEB3FORMS_KEY` (contact form, a public form ke
 ```
 api/                    Vercel functions: projects, repo, presence
 client/src/
-  components/site/      header, footer and every section; Hero, BlackHole (WebGL), AppsShowcase, Globe
+  components/site/      header, footer and every section; Hero, LinkedInSection, BlackHole (WebGL), AppsShowcase, Globe
   components/apps/      Device.tsx (the window and the phone, each running a copy in an iframe)
   components/ui/        scroll-stacking-cards.tsx (deck), contribution-skyline.tsx
   components/theme.tsx  light or dark, saved on the device
   index.css, styles/    the colours and type of both designs, then the scenes only one of them has
-  data/                 content.ts (all copy), apps.ts (the app tour), posts.tsx, projects.overrides.ts, projects.snapshot.json
+  data/                 content.en.ts and content.tr.ts (all copy), apps.ts and posts.tsx with a .tr twin, profile.ts (links), projects.overrides.ts, projects.snapshot.json
+  lib/i18n.tsx          English at /, Turkish at /tr: which one is on, and how the copy is read
   lib/projects.ts       GitHub repo → its page → deck card
   pages/                Home, Work, CaseFile, About, Blog, Now, Uses
 client/public/          apps/ (a working copy per app, _kit/tour.js the chapter bridge), site screenshots, repository fallbacks, sitemap

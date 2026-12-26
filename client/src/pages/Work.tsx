@@ -1,9 +1,10 @@
-import { useDeferredValue, useEffect, useMemo, useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import { Link } from "wouter";
 import { ArrowRight, Search } from "lucide-react";
 import { PageHead, SitePage } from "@/components/site/SitePage";
 import { useCaseFiles } from "@/hooks/use-projects";
 import { monthYear } from "@/lib/format";
+import { useContent, useLang, usePageMeta } from "@/lib/i18n";
 import type { CaseFile } from "@/lib/projects";
 
 type Scope = "all" | "live" | "code";
@@ -24,14 +25,13 @@ const matches = (f: CaseFile, q: string) =>
 /** Every public repository, searchable. `?show=live` opens on the ones with a site. */
 export default function Work() {
   const files = useCaseFiles();
+  const { work: text } = useContent();
+  usePageMeta(text.page);
   const [query, setQuery] = useState("");
   const [scope, setScope] = useState<Scope>(() => (new URLSearchParams(location.search).get("show") === "live" ? "live" : "all"));
   const [language, setLanguage] = useState<string | null>(null);
   const [sort, setSort] = useState<Sort>("recent");
   const [expanded, setExpanded] = useState(false);
-  useEffect(() => {
-    document.title = "Repositories · Kutluhan Gül";
-  }, []);
 
   const q = useDeferredValue(query.trim().toLowerCase());
 
@@ -56,31 +56,31 @@ export default function Work() {
 
   return (
     <SitePage>
-      <PageHead label={`${files.length} repositories, ${live} live sites`} title="Everything I’ve built">
-        Straight from GitHub. Open one for its README, its languages and the latest commits.
+      <PageHead label={text.label(files.length, live)} title={text.title}>
+        {text.intro}
       </PageHead>
       <div className="site-gutter">
         {/* filters */}
         <div className="flex flex-col gap-4 border-b border-site-line pb-6">
           <label className="flex min-h-12 items-center gap-3 rounded-2xl border border-site-line bg-site-card px-4 focus-within:border-site-accent">
             <Search className="size-4 shrink-0 text-site-faint" aria-hidden />
-            <span className="sr-only">Search the repositories</span>
+            <span className="sr-only">{text.search}</span>
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search by name, topic or language…"
+              placeholder={text.placeholder}
               className="w-full bg-transparent py-2 text-base text-site-ink outline-none placeholder:text-site-muted/70"
             />
           </label>
 
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Show">
+            <div className="flex flex-wrap gap-2" role="group" aria-label={text.show}>
               {(
                 [
-                  ["all", `All ${files.length}`],
-                  ["live", `Live sites ${live}`],
-                  ["code", `Code only ${files.length - live}`],
+                  ["all", text.all(files.length)],
+                  ["live", text.live(live)],
+                  ["code", text.code(files.length - live)],
                 ] as const
               ).map(([value, label]) => (
                 <button key={value} type="button" className="site-chip" aria-pressed={scope === value} onClick={() => setScope(value)}>
@@ -88,19 +88,19 @@ export default function Work() {
                 </button>
               ))}
             </div>
-            <div className="flex items-center gap-2 text-sm text-site-muted" role="group" aria-label="Sort">
-              <span>Sort</span>
+            <div className="flex items-center gap-2 text-sm text-site-muted" role="group" aria-label={text.sort}>
+              <span>{text.sort}</span>
               {(["recent", "name", "stars"] as const).map((value) => (
-                <button key={value} type="button" className="site-chip capitalize" aria-pressed={sort === value} onClick={() => setSort(value)}>
-                  {value}
+                <button key={value} type="button" className="site-chip" aria-pressed={sort === value} onClick={() => setSort(value)}>
+                  {text.sorts[value]}
                 </button>
               ))}
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Language">
+          <div className="flex flex-wrap gap-2" role="group" aria-label={text.language}>
             <button type="button" className="site-chip" aria-pressed={language === null} onClick={() => setLanguage(null)}>
-              Every language
+              {text.everyLanguage}
             </button>
             {languages.map(([name, n]) => (
               <button
@@ -117,10 +117,10 @@ export default function Work() {
         </div>
 
         <p className="sr-only" aria-live="polite">
-          {shown.length} repositories shown
+          {text.shown(shown.length)}
         </p>
         {rows.length === 0 ? (
-          <p className="site-body py-16 text-center">Nothing matches that. Try another word.</p>
+          <p className="site-body py-16 text-center">{text.nothing}</p>
         ) : (
           <ol className="divide-y divide-site-line">
             {rows.map((f, i) => (
@@ -134,7 +134,7 @@ export default function Work() {
         {!filtering && !expanded && shown.length > FIRST_PAGE && (
           <div className="border-t border-site-line pt-8 text-center">
             <button type="button" className="btn btn-ghost" onClick={() => setExpanded(true)}>
-              Show all {shown.length}
+              {text.showAll(shown.length)}
             </button>
           </div>
         )}
@@ -144,6 +144,8 @@ export default function Work() {
 }
 
 function FileRow({ file: f, n }: { file: CaseFile; n: number }) {
+  const lang = useLang();
+  const { isLive } = useContent().work;
   return (
     <Link
       href={`/work/${f.slug}`}
@@ -156,7 +158,7 @@ function FileRow({ file: f, n }: { file: CaseFile; n: number }) {
           {f.url && (
             <span className="inline-flex shrink-0 items-center gap-1.5 text-xs text-site-muted">
               <span className="size-1.5 rounded-full bg-site-live" aria-hidden />
-              live
+              {isLive}
             </span>
           )}
         </span>
@@ -165,9 +167,9 @@ function FileRow({ file: f, n }: { file: CaseFile; n: number }) {
       <span className="col-start-2 flex items-center gap-2 text-sm text-site-muted sm:col-start-auto">
         {f.language && <span className="size-2.5 rounded-full" style={{ background: f.accent }} aria-hidden />}
         {f.language ?? "—"}
-        <span className="text-site-muted/70 sm:hidden">· {monthYear(f.pushedAt)}</span>
+        <span className="text-site-muted/70 sm:hidden">· {monthYear(f.pushedAt, lang)}</span>
       </span>
-      <span className="hidden text-sm text-site-muted tabular-nums sm:block">{monthYear(f.pushedAt)}</span>
+      <span className="hidden text-sm text-site-muted tabular-nums sm:block">{monthYear(f.pushedAt, lang)}</span>
       <ArrowRight
         className="col-start-3 row-start-1 size-4 self-center text-site-faint transition-transform group-hover:translate-x-1 group-hover:text-site-ink sm:col-start-auto sm:row-start-auto"
         aria-hidden

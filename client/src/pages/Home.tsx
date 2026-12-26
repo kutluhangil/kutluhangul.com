@@ -1,16 +1,15 @@
-import { useEffect } from "react";
 import { AboutSection } from "@/components/site/AboutSection";
 import { ContactSection } from "@/components/site/ContactSection";
 import { Hero } from "@/components/site/Hero";
+import { LinkedInSection } from "@/components/site/LinkedInSection";
 import { NotesSection } from "@/components/site/NotesSection";
 import { ServicesSection } from "@/components/site/ServicesSection";
 import { SitePage } from "@/components/site/SitePage";
 import { SitesSection } from "@/components/site/SitesSection";
+import { usePageMeta } from "@/lib/i18n";
 
 export default function Home() {
-  useEffect(() => {
-    document.title = "Kutluhan Gül — Full Stack Developer";
-  }, []);
+  usePageMeta();
 
   return (
     <SitePage>
@@ -19,6 +18,7 @@ export default function Home() {
       <SitesSection />
       <AboutSection />
       <NotesSection />
+      <LinkedInSection />
       <ContactSection />
     </SitePage>
   );

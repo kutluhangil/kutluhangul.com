@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { AppEntry, AppView, Chapter } from "@/data/apps";
+import { useContent } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 // Copies are drawn for these sizes and scaled to fit.
@@ -39,6 +40,7 @@ export type FrameSize = { width: number; height: number; scale: number; fluid: b
 /** One running copy: the iframe at the size it was drawn for, scaled into the frame. */
 function Copy({ app, view, size, onFrame }: { app: AppEntry; view: AppView; size: FrameSize; onFrame: (frame: HTMLIFrameElement | null) => void }) {
   const reduce = useReducedMotion();
+  const { copyOf } = useContent().apps;
   const [loaded, setLoaded] = useState(false);
   const ref = useRef<HTMLIFrameElement>(null);
   const phone = app.form === "phone";
@@ -49,7 +51,7 @@ function Copy({ app, view, size, onFrame }: { app: AppEntry; view: AppView; size
     <iframe
       ref={ref}
       src={view.src ?? app.src}
-      title={`${app.name}, a working copy`}
+      title={copyOf(app.name)}
       onLoad={() => {
         setLoaded(true);
         onFrame(ref.current);
@@ -113,6 +115,7 @@ type DeviceProps = {
  */
 export function Device({ app, view, chapter, size, auto, live, onInteract, className }: DeviceProps) {
   const reduce = useReducedMotion();
+  const { opening } = useContent().apps;
   const [frame, setFrame] = useState<{ el: HTMLIFrameElement | null; loaded: boolean }>({ el: null, loaded: false });
   const phone = app.form === "phone";
   const interact = useRef(onInteract);
@@ -150,7 +153,7 @@ export function Device({ app, view, chapter, size, auto, live, onInteract, class
   return (
     <div className={cn("device", phone ? "device-phone" : "device-desktop", className)} aria-label={`${app.name}, ${chapter.title}`} role="group">
       <div className="device-screen" style={{ width: size.width, height: size.height, borderRadius: phone ? 46 * size.scale : undefined }}>
-        {!frame.loaded && <p className="absolute inset-0 grid place-items-center text-sm text-white/50">Opening {app.name}…</p>}
+        {!frame.loaded && <p className="absolute inset-0 grid place-items-center text-sm text-white/50">{opening(app.name)}</p>}
         <AnimatePresence initial={false}>{live && <Copy key={copyKey} app={app} view={view} size={size} onFrame={onFrame} />}</AnimatePresence>
         {!reduce && frame.loaded && (
           <motion.div

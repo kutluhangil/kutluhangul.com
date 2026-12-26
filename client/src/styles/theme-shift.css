@@ -1,0 +1,64 @@
+/* Changing the theme. components/theme.tsx sets where it starts, how far it reaches and which way it goes.
+   To dark, the old page is drawn into a black hole at the button; to light, the new page rises like the sun. */
+
+.theme-edge {
+  /* a ring 200px from the middle; it is scaled along with the edge of the page it covers */
+  position: fixed;
+  top: calc(var(--shift-y) - 300px);
+  left: calc(var(--shift-x) - 300px);
+  width: 600px;
+  height: 600px;
+  pointer-events: none;
+  view-transition-name: theme-edge;
+}
+:root[data-shift="dark"] .theme-edge {
+  background: radial-gradient(circle, transparent 186px, rgb(122 60 255 / 0.55) 194px, #f1e6ff 200px, #a374ff 205px, rgb(122 60 255 / 0.35) 222px, transparent 262px);
+}
+:root[data-shift="light"] .theme-edge {
+  background: radial-gradient(circle, transparent 150px, rgb(255 214 120 / 0.55) 186px, #fff3c4 199px, #ffa64d 206px, rgb(226 89 27 / 0.45) 226px, transparent 270px);
+}
+
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-new(theme-edge) { animation: none; }
+::view-transition-old(root),
+::view-transition-new(root) { mix-blend-mode: normal; }
+::view-transition-image-pair(root) { isolation: auto; }
+::view-transition-group(theme-edge) { z-index: 3; }
+
+:root[data-shift] {
+  --shift-time: 1s;
+  --shift-ease: cubic-bezier(0.6, 0, 0.3, 1);
+}
+:root[data-shift="dark"]::view-transition-old(root) {
+  z-index: 2;
+  transform-origin: var(--shift-x) var(--shift-y);
+  animation: swallow var(--shift-time) var(--shift-ease) both;
+}
+:root[data-shift="light"]::view-transition-new(root) {
+  z-index: 2;
+  animation: sunrise var(--shift-time) var(--shift-ease) both;
+}
+:root[data-shift="dark"]::view-transition-new(theme-edge) { animation: edge-in var(--shift-time) var(--shift-ease) both; }
+:root[data-shift="light"]::view-transition-new(theme-edge) { animation: edge-out var(--shift-time) var(--shift-ease) both; }
+
+@keyframes swallow {
+  from { clip-path: circle(calc(var(--shift-reach) * 1px) at var(--shift-x) var(--shift-y)); }
+  to { clip-path: circle(0 at var(--shift-x) var(--shift-y)); }
+}
+@keyframes sunrise {
+  from { clip-path: circle(0 at var(--shift-x) var(--shift-y)); }
+  to { clip-path: circle(calc(var(--shift-reach) * 1px) at var(--shift-x) var(--shift-y)); }
+}
+@keyframes edge-in {
+  from { transform: scale(calc(var(--shift-reach) / 200)); }
+  to { transform: scale(0); }
+}
+@keyframes edge-out {
+  from { transform: scale(0); }
+  to { transform: scale(calc(var(--shift-reach) / 200)); }
+}
+
+.theme-icon { animation: theme-icon 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes theme-icon { from { opacity: 0; transform: rotate(-90deg) scale(0.4); } }

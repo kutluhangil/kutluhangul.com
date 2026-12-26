@@ -4,6 +4,10 @@
   "framework": "vite",
   "rewrites": [
     {
+      "source": "/tr/:path*",
+      "destination": "/tr/index.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/"
     }

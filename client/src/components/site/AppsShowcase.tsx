@@ -4,6 +4,7 @@ import { ArrowUpRight, ChevronLeft, ChevronRight, Github, Monitor, Pause, Play, 
 import { Device, deviceSize } from "@/components/apps/Device";
 import { APPS, type AppEntry } from "@/data/apps";
 import { pickApp, usePickedApp } from "@/lib/app-pick";
+import { useContent, useLang } from "@/lib/i18n";
 import { GITHUB_USER } from "@/lib/projects";
 
 const CHAPTER_MS = 6500;
@@ -15,12 +16,10 @@ const OVERLAP = 0.05;
 
 type Form = AppEntry["form"];
 type Slot = { slug: string; view: number; chapter: number };
-const firstOf = (form: Form): Slot => ({ slug: APPS.find((a) => a.form === form)!.slug, view: 0, chapter: 0 });
-const bySlug = (slug: string) => APPS.find((a) => a.slug === slug) ?? APPS[0];
-
+const firstOf = (form: Form): Slot => ({ slug: APPS.en.find((a) => a.form === form)!.slug, view: 0, chapter: 0 });
 /** What a device shows: its app, the platform view and the chapter in it. */
-function read(slot: Slot) {
-  const app = bySlug(slot.slug);
+function read(apps: AppEntry[], slot: Slot) {
+  const app = apps.find((a) => a.slug === slot.slug) ?? apps[0];
   const view = app.views[Math.min(slot.view, app.views.length - 1)];
   const at = Math.min(slot.chapter, view.chapters.length - 1);
   return { app, view, at, chapter: view.chapters[at] };
@@ -43,7 +42,10 @@ function useBox() {
 
 /** The apps, each running as a working copy: desktop ones in the window, phone ones in the phone beside it. */
 export function AppsShowcase() {
-  const picked = bySlug(usePickedApp());
+  const text = useContent().apps;
+  const apps = APPS[useLang()];
+  const slug = usePickedApp();
+  const picked = apps.find((a) => a.slug === slug) ?? apps[0];
   const [slots, setSlots] = useState<Record<Form, Slot>>(() => ({ desktop: firstOf("desktop"), phone: firstOf("phone") }));
   const [auto, setAuto] = useState(true);
   const [playing, setPlaying] = useState(true);
@@ -65,7 +67,7 @@ export function AppsShowcase() {
   // a newly picked app opens at its beginning, in the device it belongs to
   if (slots[picked.form].slug !== picked.slug) setSlots({ ...slots, [picked.form]: { slug: picked.slug, view: 0, chapter: 0 } });
 
-  const active = read(slots[picked.form]);
+  const active = read(apps, slots[picked.form]);
   const { app, view, at, chapter } = active;
   const chapters = view.chapters;
   const running = playing && inView && !reduce;
@@ -77,7 +79,7 @@ export function AppsShowcase() {
     setAuto(byTour);
     const next = at + dir;
     if (next >= 0 && next < chapters.length) return patch({ chapter: next });
-    if (dir === 1) pickApp(APPS[(APPS.indexOf(app) + 1) % APPS.length].slug);
+    if (dir === 1) pickApp(apps[(apps.indexOf(app) + 1) % apps.length].slug);
     else patch({ chapter: chapters.length - 1 });
   };
   const byHand = (act: () => void) => {
@@ -96,7 +98,7 @@ export function AppsShowcase() {
   const phoneWidth = pair ? windowWidth * PHONE_TO_WINDOW : Math.min(300, (Math.min(box.viewport * 0.72, 660) * 390) / 844);
 
   const device = (form: Form) => {
-    const shown = read(slots[form]);
+    const shown = read(apps, slots[form]);
     const mine = picked.form === form;
     const width = form === "phone" ? phoneWidth : windowWidth;
     return (
@@ -115,13 +117,13 @@ export function AppsShowcase() {
   };
 
   return (
-    <section id="apps" ref={section} aria-label="Apps" className="apps">
+    <section id="apps" ref={section} aria-label={text.label} className="apps">
       <div ref={boxRef} id="app-stage" role="tabpanel" aria-labelledby={`app-tab-${app.slug}`} className="relative">
         {box.width > 0 && (pair ? [device("desktop"), device("phone")] : device(picked.form))}
       </div>
 
       <div className="apps-console">
-        <AppTabs picked={app} onPick={(slug) => byHand(() => (setAuto(false), pickApp(slug)))} />
+        <AppTabs apps={apps} picked={app} onPick={(slug) => byHand(() => (setAuto(false), pickApp(slug)))} />
 
         <div className="grid gap-x-12 gap-y-6 p-5 sm:p-7 lg:grid-cols-2">
           <AnimatePresence mode="wait" initial={false}>
@@ -129,13 +131,13 @@ export function AppsShowcase() {
               <h2 className="site-h3">{app.name}</h2>
               <p className="mt-1 text-sm text-site-faint">
                 {app.platforms.join(", ")}
-                {app.soon && " · Coming soon"}
+                {app.soon && ` · ${text.soon}`}
               </p>
               <p className="site-body mt-3 max-w-[34rem] lg:min-h-[5.1em]">{app.summary}</p>
               <div className="mt-5 flex flex-wrap gap-2.5">
                 {app.action && (
                   <a href={app.action.href} target="_blank" rel="noopener noreferrer" className="btn btn-solid">
-                    {app.action.label} <ArrowUpRight className="size-4" aria-hidden />
+                    {text.actions[app.action.kind]} <ArrowUpRight className="size-4" aria-hidden />
                   </a>
                 )}
                 {app.repo && (
@@ -158,7 +160,7 @@ export function AppsShowcase() {
                     </span>
                   </p>
                 </div>
-                <button type="button" onClick={() => byHand(() => step(-1))} aria-label="Previous screen" className="site-icon-button">
+                <button type="button" onClick={() => byHand(() => step(-1))} aria-label={text.previousScreen} className="site-icon-button">
                   <ChevronLeft className="size-[18px]" aria-hidden />
                 </button>
                 <button
@@ -167,12 +169,12 @@ export function AppsShowcase() {
                     if (!playing) step(1, true);
                     setPlaying(!playing);
                   }}
-                  aria-label={playing ? "Pause the tour" : "Play the tour"}
+                  aria-label={playing ? text.pause : text.play}
                   className="site-icon-button"
                 >
                   {playing ? <Pause className="size-[18px]" aria-hidden /> : <Play className="size-[18px]" aria-hidden />}
                 </button>
-                <button type="button" onClick={() => byHand(() => step(1))} aria-label="Next screen" className="site-icon-button">
+                <button type="button" onClick={() => byHand(() => step(1))} aria-label={text.nextScreen} className="site-icon-button">
                   <ChevronRight className="size-[18px]" aria-hidden />
                 </button>
               </div>
@@ -189,7 +191,7 @@ export function AppsShowcase() {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <ol className="-ml-1.5 flex flex-wrap gap-0.5" aria-label={`${app.name} screens`}>
+              <ol className="-ml-1.5 flex flex-wrap gap-0.5" aria-label={text.screens(app.name)}>
                 {chapters.map((c, i) => (
                   <li key={c.id}>
                     <button
@@ -206,7 +208,7 @@ export function AppsShowcase() {
                 ))}
               </ol>
               {app.views.length > 1 && (
-                <div className="flex gap-0.5 rounded-full bg-site-ink/[0.07] p-1" role="group" aria-label="Platform">
+                <div className="flex gap-0.5 rounded-full bg-site-ink/[0.07] p-1" role="group" aria-label={text.platform}>
                   {app.views.map((v, i) => (
                     <button key={v.platform} type="button" aria-pressed={v === view} onClick={() => patch({ view: i, chapter: 0 })} className="apps-platform">
                       {v.platform}
@@ -223,7 +225,8 @@ export function AppsShowcase() {
 }
 
 /** Every app as a tab; the row scrolls sideways and shows its arrows only when it does not fit. */
-function AppTabs({ picked, onPick }: { picked: AppEntry; onPick: (slug: string) => void }) {
+function AppTabs({ apps, picked, onPick }: { apps: AppEntry[]; picked: AppEntry; onPick: (slug: string) => void }) {
+  const text = useContent().apps;
   const row = useRef<HTMLDivElement>(null);
   const [edge, setEdge] = useState({ left: false, right: false });
   const reduce = useReducedMotion();
@@ -258,7 +261,7 @@ function AppTabs({ picked, onPick }: { picked: AppEntry; onPick: (slug: string) 
     const move = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (!move) return;
     e.preventDefault();
-    const next = APPS[(APPS.indexOf(picked) + move + APPS.length) % APPS.length];
+    const next = apps[(apps.indexOf(picked) + move + apps.length) % apps.length];
     onPick(next.slug);
     document.getElementById(`app-tab-${next.slug}`)?.focus();
   };
@@ -268,7 +271,7 @@ function AppTabs({ picked, onPick }: { picked: AppEntry; onPick: (slug: string) 
       type="button"
       onClick={() => row.current?.scrollBy({ left: dir * row.current.clientWidth * 0.6, behavior })}
       disabled={dir === 1 ? !edge.right : !edge.left}
-      aria-label={dir === 1 ? "More apps" : "Previous apps"}
+      aria-label={dir === 1 ? text.moreApps : text.previousApps}
       className="site-icon-button shrink-0 disabled:opacity-30"
     >
       {dir === 1 ? <ChevronRight className="size-[18px]" aria-hidden /> : <ChevronLeft className="size-[18px]" aria-hidden />}
@@ -282,12 +285,12 @@ function AppTabs({ picked, onPick }: { picked: AppEntry; onPick: (slug: string) 
       <div
         ref={row}
         role="tablist"
-        aria-label="Apps"
+        aria-label={text.label}
         onKeyDown={onKey}
         className="relative flex min-w-0 flex-1 gap-0.5 overflow-x-auto p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         style={{ maskImage: `linear-gradient(to right, ${edge.left ? "transparent, #000 32px" : "#000"}, ${edge.right ? "#000 calc(100% - 32px), transparent" : "#000"})` }}
       >
-        {APPS.map((a) => {
+        {apps.map((a) => {
           const active = a === picked;
           const Icon = a.form === "phone" ? Smartphone : Monitor;
           return (

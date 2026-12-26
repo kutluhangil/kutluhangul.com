@@ -60,6 +60,8 @@ import {
   Wind,
   type LucideIcon,
 } from "lucide-react";
+import { APPS_TR } from "@/data/apps.tr";
+import type { Lang } from "@/lib/i18n";
 
 export type Platform = "macOS" | "Windows" | "Linux" | "iOS" | "Android";
 
@@ -94,7 +96,7 @@ export type AppEntry = {
   summary: string;
   /** Public repo the GitHub button opens (a showcase repo when the source is private); none while the app is unreleased. */
   repo?: string;
-  action?: { label: string; href: string };
+  action?: { kind: "download" | "website" | "play"; href: string };
   soon?: boolean;
   src: string;
   /** Lays itself out for a narrow window, so phones get it at full size instead of scaled down. */
@@ -138,7 +140,7 @@ const PHONES = ["iOS", "Android"] as const;
 /** The same chapters on both phone systems. */
 const onBoth = (chapters: Chapter[]): AppView[] => PHONES.map((platform) => ({ platform, os: platform.toLowerCase(), chapters }));
 
-export const APPS: AppEntry[] = [
+const apps: AppEntry[] = [
   {
     slug: "burnrate",
     name: "Burnrate",
@@ -146,7 +148,7 @@ export const APPS: AppEntry[] = [
     platforms: ["macOS", "Windows", "Linux"],
     summary: "What your AI coding tools really use, in the menu bar: tokens, cost and limits for Claude Code, Codex and Antigravity, read from local logs.",
     repo: "Burnrate",
-    action: { label: "Download", href: "https://burnrate.kutluhangil.dev/en/" },
+    action: { kind: "download", href: "https://burnrate.kutluhangil.dev/en/" },
     src: "/apps/burnrate/?lang=en",
     views: [
       { platform: "macOS", os: "macos", chapters: burnrateChapters },
@@ -161,7 +163,7 @@ export const APPS: AppEntry[] = [
     platforms: ["macOS", "Windows", "Linux"],
     summary: "Turns the folder of films on your disk into an Apple TV style cinema: posters, scores, Turkish subtitles and 4K HDR playback.",
     repo: "Perde-Releases",
-    action: { label: "Download", href: "https://perde.kutluhangil.dev/en/" },
+    action: { kind: "download", href: "https://perde.kutluhangil.dev/en/" },
     src: "/apps/perde/?lang=en",
     fluid: true,
     views: [
@@ -177,7 +179,7 @@ export const APPS: AppEntry[] = [
     platforms: ["macOS", "Linux"],
     summary: "My home server, live in the menu bar: a health score, CPU, temperature, fan, network and every Docker container.",
     repo: "Pulse",
-    action: { label: "Download", href: "https://pulse.kutluhangil.dev" },
+    action: { kind: "download", href: "https://pulse.kutluhangil.dev" },
     src: "/apps/pulse/?os=mac",
     views: [
       {
@@ -300,7 +302,7 @@ export const APPS: AppEntry[] = [
     platforms: ["iOS", "Android"],
     summary: "Vocabulary for Turkish language exams, scheduled by FSRS: it brings a word back just before you would forget it.",
     repo: "dil-sinavi-hazirlik",
-    action: { label: "Website", href: "https://dil-sinavi.kutluhangil.dev" },
+    action: { kind: "website", href: "https://dil-sinavi.kutluhangil.dev" },
     soon: true,
     src: "/apps/hafizamda/",
     bar: { bg: "#f3f6f9", ink: "dark" },
@@ -359,7 +361,7 @@ export const APPS: AppEntry[] = [
     form: "phone",
     platforms: ["iOS"],
     summary: "Your own inflation rate: scan a receipt and see how the things you actually buy have changed in price.",
-    action: { label: "Website", href: "https://sepetim.kutluhangil.dev" },
+    action: { kind: "website", href: "https://sepetim.kutluhangil.dev" },
     soon: true,
     src: "/apps/sepetim/",
     bar: { bg: "#eaefef", ink: "dark" },
@@ -458,7 +460,7 @@ export const APPS: AppEntry[] = [
     platforms: ["Android"],
     summary: "One calm card a day on wellness and parenting: what to do, when and why. Free, no ads, fully offline.",
     repo: "VAKTI-Showcase",
-    action: { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.studiorosemary.vakti" },
+    action: { kind: "play", href: "https://play.google.com/store/apps/details?id=com.studiorosemary.vakti" },
     src: "/apps/vakti/",
     bar: { bg: "#f7f3ec", ink: "dark" },
     views: [
@@ -520,3 +522,21 @@ export const APPS: AppEntry[] = [
     ],
   },
 ];
+
+/** Burnrate and Perde speak both languages; their copies take it from the address. */
+const inTurkish = (app: AppEntry): AppEntry => {
+  const words = APPS_TR[app.slug];
+  return {
+    ...app,
+    summary: words.summary,
+    src: app.src.replace("lang=en", "lang=tr"),
+    action: app.action && { ...app.action, href: words.href ?? app.action.href },
+    views: app.views.map((v) => ({
+      ...v,
+      chapters: v.chapters.map((c) => ({ ...c, title: words.chapters[c.id][0], note: words.chapters[c.id][1] })),
+    })),
+  };
+};
+
+/** The same apps in the same order, in each language. */
+export const APPS: Record<Lang, AppEntry[]> = { en: apps, tr: apps.map(inTurkish) };

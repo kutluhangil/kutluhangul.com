@@ -40,6 +40,10 @@ const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
 export type ProjectDeckProps = {
   projects: Project[];
+  /** What the deck, each screenshot and each visit button are called. */
+  label: string;
+  shotLabel: (p: Project) => string;
+  visitLabel: (p: Project) => string;
   /** The page ground; the cut-out corner that holds the visit button is filled with it. */
   ground?: string;
   /** Scroll length per card, in svh. */
@@ -48,7 +52,7 @@ export type ProjectDeckProps = {
   children?: ReactNode;
 };
 
-export function ProjectDeck({ projects, ground = "#E7E8EA", step = 100, className, children }: ProjectDeckProps) {
+export function ProjectDeck({ projects, label, shotLabel, visitLabel, ground = "#E7E8EA", step = 100, className, children }: ProjectDeckProps) {
   const deck = useRef(null as HTMLElement | null);
   const reduce = useReducedMotion() ?? false;
   const count = projects.length;
@@ -63,11 +67,11 @@ export function ProjectDeck({ projects, ground = "#E7E8EA", step = 100, classNam
         ref={deck}
         className={cn("relative w-full", className)}
         style={{ height: `calc(${Math.max(1, count - 1) * step}svh + 100svh)` }}
-        aria-label="Projects"
+        aria-label={label}
       >
         <div className="sticky top-0 grid h-[100svh] place-items-center overflow-hidden px-5 [perspective:1800px] sm:px-10 lg:px-14">
           {projects.map((p, i) => (
-            <Card key={p.url} p={p} i={i} count={count} progress={progress} still={reduce} ground={ground} />
+            <Card key={p.url} p={p} i={i} count={count} progress={progress} still={reduce} ground={ground} shotLabel={shotLabel(p)} visitLabel={visitLabel(p)} />
           ))}
         </div>
       </section>
@@ -91,8 +95,8 @@ function arrived(j: number, v: number, count: number) {
 /** Index of the card currently on top at deck progress `v`. */
 const topCard = (v: number, count: number) => Math.round(v * Math.max(1, count - 1));
 
-function Card({ p, i, count, progress, still, ground }: {
-  p: Project; i: number; count: number; progress: MotionValue<number>; still: boolean; ground: string;
+function Card({ p, i, count, progress, still, ground, shotLabel, visitLabel }: {
+  p: Project; i: number; count: number; progress: MotionValue<number>; still: boolean; ground: string; shotLabel: string; visitLabel: string;
 }) {
   // cards now lying on top of this one, counted smoothly; they arrive one after another, so the next three decide it
   const above = (v: number) => {
@@ -124,13 +128,13 @@ function Card({ p, i, count, progress, still, ground }: {
           {p.imageMobile && <source media="(max-width: 639px)" srcSet={p.imageMobile} />}
           <img
             src={p.image}
-            alt={`The ${host(p.url)} homepage`}
+            alt={shotLabel}
             loading={i < 2 ? "eager" : "lazy"}
             decoding="async"
             className="block aspect-[16/9] w-full object-cover object-top max-sm:aspect-[4/5]"
           />
         </picture>
-        <Visit p={p} ground={ground} />
+        <Visit p={p} ground={ground} label={visitLabel} />
         <motion.div aria-hidden className="pointer-events-none absolute inset-0 bg-[#0A0C14]" style={{ opacity: still ? 0 : dim }} />
       </div>
     </motion.article>
@@ -138,7 +142,7 @@ function Card({ p, i, count, progress, still, ground }: {
 }
 
 /** The visit button, set into a corner cut out of the card. */
-function Visit({ p, ground }: { p: Project; ground: string }) {
+function Visit({ p, ground, label }: { p: Project; ground: string; label: string }) {
   const R = 18;
   const corner = (
     <svg aria-hidden width={R} height={R} viewBox={`0 0 ${R} ${R}`} className="block">
@@ -153,7 +157,7 @@ function Visit({ p, ground }: { p: Project; ground: string }) {
         href={p.url}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Visit ${p.name} at ${host(p.url)} (opens in a new tab)`}
+        aria-label={label}
         className="group flex items-center gap-4 rounded-tl-[20px] py-3 pr-1 pl-5 text-site-ink outline-none sm:gap-5 sm:py-4 sm:pl-7"
         style={{ background: ground }}
       >

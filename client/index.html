@@ -13,6 +13,16 @@
         document.documentElement.dataset.theme = theme;
         document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#030014" : "#fbf9f3";
       })();
+      // Turkish pages live under /tr. The language picked before, or the browser's on a first visit, goes there.
+      (() => {
+        const { pathname, search, hash } = location;
+        if (/^\/tr(\/|$)/.test(pathname)) return void (document.documentElement.lang = "tr");
+        let lang = null;
+        try { lang = localStorage.getItem("portfolio-lang"); } catch {}
+        if ((lang ?? navigator.language).slice(0, 2) !== "tr") return;
+        history.replaceState(null, "", "/tr" + (pathname === "/" ? "" : pathname) + search + hash);
+        document.documentElement.lang = "tr";
+      })();
     </script>
 
     <!-- Google Search Console -->
@@ -22,6 +32,8 @@
     <meta name="description" content="Kutluhan Gül, full stack developer in Istanbul. Eighteen desktop and phone apps you can click through, the sites I have shipped, and every repository opened up." />
     <meta name="author" content="Kutluhan Gül" />
     <link rel="canonical" href="https://www.kutluhangul.com/" />
+    <link rel="alternate" hreflang="en" href="https://www.kutluhangul.com/" />
+    <link rel="alternate" hreflang="tr" href="https://www.kutluhangul.com/tr" />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.kutluhangul.com/" />

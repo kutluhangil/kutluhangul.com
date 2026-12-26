@@ -8,5 +8,7 @@ import App from "./App";
 import "./index.css";
 import "./styles/header.css";
 import "./styles/home.css";
+import "./styles/footer.css";
+import "./styles/theme-shift.css";
 
 createRoot(document.getElementById("root")!).render(<App />);

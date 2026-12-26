@@ -24,7 +24,7 @@ const DOTS: Vec[] = Array.from({ length: land.length / 2 }, (_, i) => onSphere(l
 const PINS = PLACES.map((p) => ({ name: p.name, at: onSphere(p.lon, p.lat) }));
 
 /** The land as dots on a slowly turning globe, with the two cities I have worked in marked. */
-export function Globe() {
+export function Globe({ label }: { label: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const reduce = useReducedMotion();
   const theme = useTheme();
@@ -104,5 +104,5 @@ export function Globe() {
     };
   }, [reduce, theme]);
 
-  return <canvas ref={ref} className="globe" role="img" aria-label="A globe of dots with Istanbul and Park City marked" />;
+  return <canvas ref={ref} className="globe" role="img" aria-label={label} />;
 }

@@ -13,13 +13,15 @@ kara delik ve gün batımı zemini bu repoda çizilir. Dışarıdan görsel bağ
 
 | Sıra | İçerik | Koyu | Açık |
 |---|---|---|---|
-| 1 | Menü + tema düğmesi | ortada cam hap | düz satır |
+| 1 | Menü (üzerine gelince ikon çizilir), GitHub, LinkedIn, TR/EN, tema düğmesi | solda cam hap | düz satır |
 | 2 | Hero + uygulamalar (`#apps`) | kara deliğin önünde cam pencere + telefon | gün batımı üstünde pencere + telefon |
 | 3 | Ne yapıyorum | 4×2 ızgara | üç ikon |
 | 4 | Siteler (`#work`) | kart destesi, 6 site | aynı |
 | 5 | Hakkımda (`#about`) | noktalı küre + yol | aynı |
-| 6 | İletişim (`#contact`) | kara delik | gün batımı paneli |
-| 7 | Alt bilgi | sütunlu | sütunlu |
+| 6 | Notlar | liste | liste |
+| 7 | LinkedIn (`#linkedin`) | Elfsight akışı, koyu kartlar | aynı, açık kartlar |
+| 8 | İletişim (`#contact`) | kara delik | gün batımı paneli |
+| 9 | Alt bilgi | dört bağlantı kutusu, mor ufukta isim | aynı, gün batımında isim |
 
 Bütün repolar ana sayfadan `/work` sayfasına taşınır; eski `/#files` bağlantısı oraya gider.
 Sertifika, ekip projeleri ve GitHub etkinliği `/about` sayfasına taşınır.
@@ -31,5 +33,7 @@ Sertifika, ekip projeleri ve GitHub etkinliği `/about` sayfasına taşınır.
 3. **Hero + uygulama sahnesi:** iki temada pencere ve telefon.
 4. **Ana sayfanın kalanı:** bölümler, `/work`, `/about`.
 5. **Temizlik ve kontrol:** eski dosyalar, README, tema testi, telefon ve hız kontrolü, yayın.
+6. **İki dil:** İngilizce `/`, Türkçe `/tr`; metinler `content.en.ts` ve `content.tr.ts` içinde, tip ikisini eşit tutar.
+7. **Menü, geçiş, alt bilgi, LinkedIn:** logo kalktı; koyuya geçişte kara delik, açığa geçişte gün doğumu.
 
 `main`'e giden her commit yayına çıkabildiği için her faz tek başına çalışan bir site bırakır.

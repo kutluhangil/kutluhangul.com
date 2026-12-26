@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { wholeNumber } from "@/lib/format";
+import { useContent, useLang } from "@/lib/i18n";
 
 type Counts = { online: number; views: number };
 
@@ -16,6 +18,8 @@ function tabId() {
 
 /** Live readers and total visits from `/api/presence`; renders nothing until it answers. */
 export function Presence() {
+  const lang = useLang();
+  const { presence } = useContent().footer;
   const [counts, setCounts] = useState<Counts | null>(null);
 
   useEffect(() => {
@@ -44,7 +48,7 @@ export function Presence() {
         <span className="absolute inline-flex size-full animate-ping rounded-full bg-site-live opacity-60" />
         <span className="relative inline-flex size-2 rounded-full bg-site-live" />
       </span>
-      {counts.online} reading now · {counts.views.toLocaleString("en-GB")} visits
+      {presence(counts.online, wholeNumber(counts.views, lang))}
     </p>
   );
 }

@@ -1,22 +1,25 @@
 import { useState, type FormEvent } from "react";
 import { BlackHole } from "@/components/site/BlackHole";
 import { useTheme } from "@/components/theme";
-import { profile } from "@/data/content";
+import type { Content } from "@/data/content.en";
+import { profile } from "@/data/profile";
+import { Rich, useContent } from "@/lib/i18n";
 
 type Status = "idle" | "sending" | "sent" | "error";
 type Field = "name" | "email" | "message";
 
-function check(values: Record<Field, string>): Partial<Record<Field, string>> {
+function check(values: Record<Field, string>, text: Content["contact"]): Partial<Record<Field, string>> {
   const errors: Partial<Record<Field, string>> = {};
-  if (!values.name) errors.name = "Your name, please.";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) errors.email = "That email doesn’t look right.";
-  if (values.message.length < 10) errors.message = "A few more words, please.";
+  if (!values.name) errors.name = text.needName;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) errors.email = text.needEmail;
+  if (values.message.length < 10) errors.message = text.needMessage;
   return errors;
 }
 
 /** The contact form posts straight to Web3Forms; if that fails it points to the email address instead. */
 export function ContactSection() {
   const dark = useTheme() === "dark";
+  const text = useContent().contact;
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const accessKey = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined;
@@ -27,7 +30,7 @@ export function ContactSection() {
     const data = Object.fromEntries(
       (["name", "email", "message"] as const).map((k) => [k, String(new FormData(form).get(k) ?? "").trim()]),
     ) as Record<Field, string>;
-    const found = check(data);
+    const found = check(data, text);
     setErrors(found);
     if (Object.keys(found).length) return;
     if (!accessKey) return setStatus("error");
@@ -85,26 +88,26 @@ export function ContactSection() {
       )}
       <div className="contact-copy">
         <h2 id="contact-title" className="site-h2">
-          Have something to build? <em>Write to me.</em>
+          <Rich text={text.title} />
         </h2>
-        <p className="site-lead mt-4 max-w-[28rem] text-site-ink/80">A role, a project or a question. I answer every email.</p>
+        <p className="site-lead mt-4 max-w-[28rem] text-site-ink/80">{text.intro}</p>
         <a href={`mailto:${profile.email}`} className="mt-6 inline-block text-lg font-semibold break-all underline decoration-2 underline-offset-[6px] hover:decoration-site-accent">
           {profile.email}
         </a>
       </div>
-      <form onSubmit={send} noValidate className="site-card contact-form" aria-label="Send a message">
+      <form onSubmit={send} noValidate className="site-card contact-form" aria-label={text.form}>
         <div className="grid gap-5 sm:grid-cols-2">
-          {input("name", "Your name", { autoComplete: "name" })}
-          {input("email", "Email", { type: "email", autoComplete: "email" })}
+          {input("name", text.name, { autoComplete: "name" })}
+          {input("email", text.email, { type: "email", autoComplete: "email" })}
         </div>
-        {input("message", "Message", {})}
+        {input("message", text.message, {})}
         <div className="flex flex-wrap items-center gap-4">
           <button type="submit" disabled={status === "sending"} className="btn btn-solid">
-            {status === "sending" ? "Sending…" : "Send message"}
+            {status === "sending" ? text.sending : text.send}
           </button>
           <p aria-live="polite" className="text-[15px]">
-            {status === "sent" && <span className="text-site-live">Sent. I’ll write back soon.</span>}
-            {status === "error" && <span className="text-site-alert">That didn’t go through. Please email me instead.</span>}
+            {status === "sent" && <span className="text-site-live">{text.sent}</span>}
+            {status === "error" && <span className="text-site-alert">{text.failed}</span>}
           </p>
         </div>
       </form>

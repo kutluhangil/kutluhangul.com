@@ -1,38 +1,38 @@
-import { useEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { ActivitySkyline } from "@/components/site/ActivitySkyline";
 import { PageHead, SitePage } from "@/components/site/SitePage";
-import { certificate, itinerary, profile, projects as teamProjects, story, toolkit } from "@/data/content";
+import { profile } from "@/data/profile";
+import { useContent, usePageMeta } from "@/lib/i18n";
 
 /** The long version: the story, the path, the toolkit, the course projects and the certificate. */
 export default function About() {
-  useEffect(() => {
-    document.title = "About · Kutluhan Gül";
-  }, []);
+  const { about, locationLong } = useContent();
+  usePageMeta(about.page);
 
   return (
     <SitePage>
-      <PageHead label={profile.location} title="From the front desk to full stack" />
+      <PageHead label={locationLong} title={about.title} />
       <div className="site-gutter grid items-start gap-12 lg:grid-cols-[17rem_1fr] lg:gap-20">
         <img src="/images/profile-avatar.jpg" alt={profile.name} width={512} height={512} className="w-full max-w-[17rem] rounded-3xl" />
         <div className="space-y-5 text-lg leading-[1.7] text-site-ink/85 [&>p]:max-w-[42rem]">
-          {story.map((p) => (
+          {about.story.map((p) => (
             <p key={p.slice(0, 24)}>{p}</p>
           ))}
           <div className="flex flex-wrap gap-2.5 pt-2">
             <a href={profile.cv} target="_blank" rel="noopener noreferrer" className="btn btn-solid">
-              Résumé <ArrowUpRight className="size-4" aria-hidden />
+              {about.resume} <ArrowUpRight className="size-4" aria-hidden />
             </a>
             <a href={profile.certificate} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-              Certificate
+              {about.certificate}
             </a>
           </div>
         </div>
       </div>
 
-      <Block title="The path">
+      <Block title={about.path}>
         <ol className="divide-y divide-site-line border-y border-site-line">
-          {itinerary.map((stop) => (
+          {about.itinerary.map((stop) => (
             <li key={`${stop.years}-${stop.title}`} className="grid gap-x-10 gap-y-1 py-5 sm:grid-cols-[9rem_minmax(0,1fr)]">
               <span className="text-[15px] text-site-faint tabular-nums">{stop.years}</span>
               <div>
@@ -43,14 +43,14 @@ export default function About() {
             </li>
           ))}
         </ol>
-        <p className="site-body mt-6 max-w-[44rem]">The GoIT program: {certificate}</p>
+        <p className="site-body mt-6 max-w-[44rem]">{about.program} {about.certificateNote}</p>
       </Block>
 
       <ActivitySkyline />
 
-      <Block title="Toolkit">
+      <Block title={about.toolkit}>
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          {toolkit.map((group) => (
+          {about.tools.map((group) => (
             <div key={group.heading}>
               <h3 className="text-lg font-semibold">{group.heading}</h3>
               <ul className="mt-3 space-y-2 text-site-muted">
@@ -63,21 +63,21 @@ export default function About() {
         </div>
       </Block>
 
-      <Block title="Team projects at GoIT">
+      <Block title={about.team}>
         <ul className="grid gap-4 md:grid-cols-2">
-          {teamProjects.map((p) => (
-            <li key={p.id} className="site-card flex flex-col p-6">
+          {about.projects.map((p) => (
+            <li key={p.title} className="site-card flex flex-col p-6">
               <h3 className="text-lg font-semibold">{p.title}</h3>
               <p className="text-[15px] text-site-faint">{p.subtitle}</p>
-              <p className="site-body mt-3 mb-5">{p.role ?? p.blurb}</p>
+              <p className="site-body mt-3 mb-5">{p.role}</p>
               <p className="mt-auto flex gap-5">
-                {p.links.live && (
-                  <a href={p.links.live} target="_blank" rel="noopener noreferrer" className="site-link" aria-label={`${p.title}, live`}>
-                    Live
+                {p.live && (
+                  <a href={p.live} target="_blank" rel="noopener noreferrer" className="site-link" aria-label={about.liveOf(p.title)}>
+                    {about.live}
                   </a>
                 )}
-                {p.links.github && (
-                  <a href={p.links.github} target="_blank" rel="noopener noreferrer" className="site-link" aria-label={`${p.title} on GitHub`}>
+                {p.github && (
+                  <a href={p.github} target="_blank" rel="noopener noreferrer" className="site-link" aria-label={about.githubOf(p.title)}>
                     GitHub
                   </a>
                 )}
