@@ -68,6 +68,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mini button{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.08);font-size:12px;text-align:left}
 .mini button.on{background:rgba(255,77,77,.22);box-shadow:inset 0 0 0 .5px rgba(255,90,90,.6)}
 .mini i{font-style:normal;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:rgba(255,255,255,.12)}
+/* an agent asks for permission, and the two-factor codes */
+.ask,.codes{display:none;grid-column:1/-1}
+.island.asking .tools>*:not(.ask),.island.coding .tools>*:not(.codes){display:none}
+.island.asking .ask{display:grid;gap:10px;padding:14px 16px;border-radius:18px;background:#17150f;box-shadow:inset 0 0 0 1px rgba(255,176,32,.45)}
+.ask b,.codes b{font-size:13px}.ask .who{display:flex;align-items:center;gap:9px}.ask .who small{margin-left:auto;color:rgba(255,255,255,.55);font-size:11px}
+.ask svg,.codes svg{flex:none;color:#ffb020}
+.ask code{font:12px ui-monospace,Menlo,monospace;color:rgba(255,255,255,.85);background:rgba(255,255,255,.07);border-radius:8px;padding:8px 10px}
+.ask .do{display:flex;justify-content:flex-end;gap:8px}.ask .do button,.codes .lock button{padding:6px 14px;border-radius:999px;font-size:12px;font-weight:600;background:#ff453a}.ask .do button+button{background:#30d158;color:#03210c}
+.island.coding .codes{display:grid;gap:7px}
+.codes .hd{display:flex;align-items:center;gap:8px}.codes .hd button{margin-left:auto;font-size:11px;color:rgba(255,255,255,.6)}
+.codes .lock{display:flex;align-items:center;gap:12px;padding:20px 16px;border-radius:16px;background:rgba(255,255,255,.07);font-size:12px}.codes .lock button{margin-left:auto;background:#ffb020;color:#241700}
+.codes .rows{display:grid;gap:5px}.codes .rows button{display:flex;align-items:center;gap:12px;padding:6px 12px;border-radius:12px;background:rgba(255,255,255,.07);font-size:12px;text-align:left}
+.codes .rows span{margin-left:auto;font:600 15px ui-monospace,Menlo,monospace;letter-spacing:.04em}
+.codes .ring{width:16px;height:16px;border-radius:50%;background:conic-gradient(var(--k,#30d158) var(--p),rgba(255,255,255,.14) 0);-webkit-mask:radial-gradient(circle,transparent 5px,#000 5.5px);mask:radial-gradient(circle,transparent 5px,#000 5.5px)}
 /* desktop */
 .icons{position:absolute;right:26px;top:70px;display:grid;gap:22px}
 .dicon{display:grid;justify-items:center;gap:5px;width:82px;font-size:11.5px;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.6);cursor:grab;touch-action:none}
@@ -123,7 +137,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <div class="pane" data-pane="tools">
       <div class="tools">
         <div class="timer"><span style="font-size:11.5px;color:rgba(255,255,255,.6)">Focus timer</span><span class="big" data-tbig>25:00</span><div class="row"><button class="go" data-tgo>Start</button><button data-treset>Reset</button><button data-t5>+5 min</button></div></div>
-        <div class="mini"><button data-rec><i>●</i>Screen recording<span style="margin-left:auto;color:rgba(255,255,255,.5)">2×</span></button><button data-ai><i>✦</i>Mini AI · ask the notch</button><button data-cb><i>⧉</i>Clipboard · 8 items</button></div>
+        <div class="mini"><button data-rec><i>●</i>Screen recording<span style="margin-left:auto;color:rgba(255,255,255,.5)">2×</span></button><button data-ai><i>✦</i>Mini AI · ask the notch</button><button data-codes><i>⚿</i>2FA codes · Touch ID</button></div>
+        <div class="ask"><div class="who"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V5z"/></svg><b>Claude Code wants to run a command</b><small>Perde</small></div><code data-cmd>git push origin main</code><div class="do"><button data-answer="Denied">Deny ⌘⌫</button><button data-answer="Allowed">Allow ⌘↩</button></div></div>
+        <div class="codes"><div class="hd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="8" cy="15" r="5"/><path d="M12 11l9-9m-4 4l3 3"/></svg><b>2FA codes</b><button data-tools>Done</button></div><div class="lock" data-lock><span>Locked. Codes stay in the Keychain<br>until your fingerprint opens them.</span><button data-unlock>Unlock with Touch ID</button></div><div class="rows" data-rows hidden></div></div>
       </div>
     </div>
   </div>
@@ -168,6 +184,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <script src="/apps/_kit/tour.js"></script>
 <script>
 var island = $('[data-island]'), pinned = false, timer = { left: 1500, run: null }, playing = true, pos = 102;
+function mode(name) { island.classList.toggle('asking', name === 'asking'); island.classList.toggle('coding', name === 'coding'); }
 function setOpen(on) { island.classList.toggle('open', on); $('[data-coach]').style.opacity = on ? 0 : 1; }
 function tab(name) {
   $$('[data-tab]').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === name); });
@@ -175,7 +192,7 @@ function tab(name) {
 }
 island.addEventListener('pointerenter', function () { setOpen(true); });
 island.addEventListener('pointerleave', function () { if (!pinned) setOpen(false); });
-$$('[data-tab]').forEach(function (b) { b.addEventListener('click', function () { tab(b.dataset.tab); }); });
+$$('[data-tab]').forEach(function (b) { b.addEventListener('click', function () { mode(); tab(b.dataset.tab); }); });
 
 // now playing: the song keeps time, the equaliser follows play and pause
 $('[data-pp]').addEventListener('click', function () { playing = !playing; this.textContent = playing ? '❚❚' : '▶'; $('[data-eq]').classList.toggle('paused', !playing); });
@@ -240,8 +257,34 @@ $$('[data-seg]').forEach(function (seg) {
 });
 $$('[data-sw]').forEach(function (s) { s.addEventListener('click', function () { s.classList.toggle('on'); }); });
 
+// an agent's request: answering it puts the island away again
+$$('[data-answer]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    $('[data-cmd]').textContent = b.dataset.answer + ' · the agent has your answer';
+    setTimeout(function () { mode(); pinned = false; setOpen(false); $('[data-cmd]').textContent = 'git push origin main'; }, 1100);
+  });
+});
+
+// two-factor codes: made-up numbers that change every 30 seconds, as the real ones do
+var ISSUERS = ['GitHub', 'Cloudflare', 'Supabase'], codesTick = null;
+function drawCodes() {
+  var now = Date.now() / 1000, left = 30 - now % 30, step = Math.floor(now / 30);
+  $('[data-rows]').innerHTML = ISSUERS.map(function (name, i) {
+    var n = String((step * 7919 + (i + 3) * 104729 * (step % 97 + 1)) % 1000000).padStart(6, '0');
+    return '<button data-copy><b>' + name + '</b><span>' + n.slice(0, 3) + ' ' + n.slice(3) + '</span><i class="ring" style="--p:' + (left / 30 * 100).toFixed(1) + '%' + (left <= 5 ? ';--k:#ff9f0a' : '') + '"></i></button>';
+  }).join('');
+}
+function lock(on) {
+  $('[data-lock]').style.display = on ? '' : 'none'; $('[data-rows]').hidden = on; $('[data-rows]').style.display = on ? 'none' : '';
+  clearInterval(codesTick); if (!on) { drawCodes(); codesTick = setInterval(drawCodes, 1000); }
+}
+$('[data-codes]').addEventListener('click', function () { lock(true); mode('coding'); });
+$('[data-unlock]').addEventListener('click', function () { lock(false); });
+$('[data-tools]').addEventListener('click', function () { lock(true); mode(); });
+$('[data-rows]').addEventListener('click', function (e) { var b = e.target.closest('[data-copy]'); if (b) { b.querySelector('b').textContent = 'Copied'; } });
+
 drawTimer();
-function chapter(open, name) { win.classList.add('off'); pinned = open; setOpen(open); if (name) tab(name); }
+function chapter(open, name) { mode(); lock(true); win.classList.add('off'); pinned = open; setOpen(open); if (name) tab(name); }
 tour({
   chapters: {
     notch: function (auto) { chapter(false); if (auto) setTimeout(function () { pinned = true; setOpen(true); tab('home'); }, 2200); },
@@ -254,6 +297,8 @@ tour({
       chapter(true, 'shelf');
       if (auto) $$('[data-file]').slice(0, 2).forEach(function (icon, i) { setTimeout(function () { addToShelf(icon); }, 900 + i * 700); });
     },
+    approve: function () { chapter(true, 'tools'); mode('asking'); },
+    codes: function (auto) { chapter(true, 'tools'); mode('coding'); if (auto) setTimeout(function () { lock(false); }, 1700); },
     settings: function () { chapter(false); win.classList.remove('off'); }
   }
 });
