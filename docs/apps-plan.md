@@ -4,11 +4,11 @@ Hero'daki karakalem çizim kaldırıldı (2026-12-01). Yerine GitHub'daki uygula
 
 ## Yapı
 
-- **Hero'nun sağ yarısı:** `HeroAppIndex`. İçindekiler sayfası gibi bir uygulama listesi; bir satıra tıklanınca o uygulama aşağıda açılır. Seçimi `lib/app-pick.ts` paylaşır.
-- **`AppsSection`:** Üstte uygulama sekmeleri, ortada tek pencere (`components/apps/AppStage.tsx`), altında bölüm kapsülü (`‹ ▶ başlık n/N ›`), platform seçici ve Perde'deki gibi bölüm ikonlarından oluşan bir dock.
-  - Bölümler kendiliğinden ilerler; kopyanın içine tıklanınca tur durur. Son bölümden sonra sıradaki uygulamaya geçilir.
-- **Pencere:** Her kopya bir iframe'dir (`client/public/apps/<slug>/`). Masaüstü kopyalar 1200×750, telefon kopyaları 390×844 için çizilir ve kutuya ölçeklenir. Telefonun durum çubuğunu, çentiğini ya da kamera deliğini pencere çizer.
-  - Uygulama değişince çerçeve yaylı bir animasyonla biçim değiştirir (Mac penceresi ↔ telefon). Yeni kopya yüklenince blueprint ızgarasından yukarıdan aşağı açılır, önünden kehribar bir tarama çizgisi geçer.
+- **`AppsShowcase`:** Hero'nun hemen altında iki cihaz yan yana durur: masaüstü uygulamaları pencerede, telefon uygulamaları telefonda çalışır (`components/apps/Device.tsx`). Altlarındaki tek kartta uygulama sekmeleri, açıklama, bölüm oynatıcısı, bölüm ikonları ve platform seçici bulunur. Seçimi `lib/app-pick.ts` paylaşır.
+  - Bölümler kendiliğinden ilerler; kopyanın içine tıklanınca tur durur. Son bölümden sonra sıradaki uygulamaya geçilir. Tur, seçili uygulamanın cihazında oynar; ötekisi son uygulamasını göstermeyi sürdürür.
+- **Cihaz:** Her kopya bir iframe'dir (`client/public/apps/<slug>/`). Masaüstü kopyalar 1200×750, telefon kopyaları 390×844 için çizilir ve kutuya ölçeklenir. Telefonun durum çubuğunu, çentiğini ya da kamera deliğini cihaz çizer.
+  - Uygulama değişince yeni kopya yukarıdan aşağı açılır, önünden temanın renginde bir tarama çizgisi geçer.
+  - 820 pikselden dar alanda yalnız seçili uygulamanın cihazı görünür.
   - Dar ekranda `fluid` kopya (Perde) kendi dar düzenleriyle tam boy açılır; diğer masaüstü kopyalar küçültülür.
 
 ## Bölümler kopyaya nasıl ulaşır

@@ -16,15 +16,15 @@ kara delik ve gün batımı zemini bu repoda çizilir. Dışarıdan görsel bağ
 | 1 | Menü + tema düğmesi | ortada cam hap | düz satır |
 | 2 | Hero + uygulamalar (`#apps`) | kara deliğin önünde cam pencere + telefon | gün batımı üstünde pencere + telefon |
 | 3 | Ne yapıyorum | 4×2 ızgara | üç ikon |
-| 4 | Siteler (`#work`) | kart destesi, en fazla 8 site | aynı |
-| 5 | Hakkımda (`#about`) | noktalı küre + yol | dönüşümlü satırlar |
+| 4 | Siteler (`#work`) | kart destesi, 6 site | aynı |
+| 5 | Hakkımda (`#about`) | noktalı küre + yol | aynı |
 | 6 | İletişim (`#contact`) | kara delik | gün batımı paneli |
 | 7 | Alt bilgi | sütunlu | sütunlu |
 
 Bütün repolar ana sayfadan `/work` sayfasına taşınır; eski `/#files` bağlantısı oraya gider.
 Sertifika, ekip projeleri ve GitHub etkinliği `/about` sayfasına taşınır.
 
-## Fazlar
+## Fazlar (hepsi bitti, 2026-12-27)
 
 1. **Uygulamalar:** yeni kopyalar, Burnrate, liste verisi.
 2. **Tema temeli:** renk ve yazı değişkenleri, tema düğmesi, Orange'ın kaldırılması, iç sayfalar.

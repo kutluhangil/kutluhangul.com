@@ -110,7 +110,7 @@ export default function Work() {
                 aria-pressed={language === name}
                 onClick={() => setLanguage(language === name ? null : name)}
               >
-                {name} <span className="opacity-60">{n}</span>
+                {name} <span>{n}</span>
               </button>
             ))}
           </div>

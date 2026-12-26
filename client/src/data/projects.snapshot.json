@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T21:09:50.652Z",
+  "generatedAt": "2026-12-26T21:12:35.035Z",
   "repos": [
     {
       "name": "aipointerfind",
@@ -948,7 +948,7 @@
     },
     {
       "name": "kutluhangul.com",
-      "description": "My personal portfolio, themed as a grand hotel: a night lobby and a morning terrace with a real sunrise / sunset switch, case-study modals, a live GitHub workshop, credentials, notes and a guest book. React, TypeScript, Framer Motion.",
+      "description": "My portfolio in two designs: warm paper by day, a WebGL black hole by night. 18 apps run in it as working copies, and GitHub keeps the rest current.",
       "homepage": "https://www.kutluhangul.com",
       "html_url": "https://github.com/kutluhangil/kutluhangul.com",
       "default_branch": "main",
@@ -968,7 +968,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-04-07T22:16:48Z",
-      "pushed_at": "2026-12-26T20:58:25Z",
+      "pushed_at": "2026-12-26T21:10:11Z",
       "archived": false
     },
     {
