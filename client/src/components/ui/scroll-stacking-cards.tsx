@@ -154,15 +154,15 @@ function Visit({ p, ground }: { p: Project; ground: string }) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Visit ${p.name} at ${host(p.url)} (opens in a new tab)`}
-        className="group flex items-center gap-4 rounded-tl-[20px] py-3 pr-1 pl-5 text-[#111318] outline-none sm:gap-5 sm:py-4 sm:pl-7"
+        className="group flex items-center gap-4 rounded-tl-[20px] py-3 pr-1 pl-5 text-site-ink outline-none sm:gap-5 sm:py-4 sm:pl-7"
         style={{ background: ground }}
       >
         <span className="flex flex-col leading-tight">
           <span className="text-[16px] font-semibold tracking-[-0.015em] sm:text-[19px]">{p.name}</span>
-          <span className="text-[13px] text-[#3B3F48] underline-offset-4 group-hover:underline group-focus-visible:underline sm:text-[15px]">{p.display ?? host(p.url)}</span>
+          <span className="text-[13px] text-site-muted underline-offset-4 group-hover:underline group-focus-visible:underline sm:text-[15px]">{p.display ?? host(p.url)}</span>
         </span>
         <span
-          className="grid size-11 place-items-center rounded-full text-white transition-transform duration-200 ease-out group-hover:rotate-45 group-active:scale-90 group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-2 sm:size-[52px]"
+          className="grid size-11 place-items-center rounded-full text-white ring-1 ring-white/20 transition-transform duration-200 ease-out group-hover:rotate-45 group-active:scale-90 group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-2 sm:size-[52px]"
           style={{ background: p.accent, outlineColor: p.accent }}
         >
           <ArrowUpRight className="size-5 sm:size-6" strokeWidth={2.2} />

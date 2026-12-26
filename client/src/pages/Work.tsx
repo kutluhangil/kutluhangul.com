@@ -1,9 +1,7 @@
-import { useDeferredValue, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { Link } from "wouter";
 import { ArrowRight, Search } from "lucide-react";
-import { Highlight } from "@/components/notebook/Highlight";
-import { Figures, SectionHead } from "@/components/notebook/SectionHead";
-import { notebook } from "@/data/content";
+import { PageHead, SitePage } from "@/components/site/SitePage";
 import { useCaseFiles } from "@/hooks/use-projects";
 import { monthYear } from "@/lib/format";
 import type { CaseFile } from "@/lib/projects";
@@ -23,13 +21,18 @@ const SORTS: Record<Sort, (a: CaseFile, b: CaseFile) => number> = {
 const matches = (f: CaseFile, q: string) =>
   !q || [f.name, f.repo, f.summary, f.language ?? "", ...f.topics].some((s) => s.toLowerCase().includes(q));
 
-export function CaseFilesSection() {
+/** Every public repository, searchable. `?show=live` opens on the ones with a site. */
+export default function Work() {
   const files = useCaseFiles();
   const [query, setQuery] = useState("");
-  const [scope, setScope] = useState<Scope>("all");
+  const [scope, setScope] = useState<Scope>(() => (new URLSearchParams(location.search).get("show") === "live" ? "live" : "all"));
   const [language, setLanguage] = useState<string | null>(null);
   const [sort, setSort] = useState<Sort>("recent");
   const [expanded, setExpanded] = useState(false);
+  useEffect(() => {
+    document.title = "Repositories · Kutluhan Gül";
+  }, []);
+
   const q = useDeferredValue(query.trim().toLowerCase());
 
   const live = files.filter((f) => f.url).length;
@@ -52,30 +55,22 @@ export function CaseFilesSection() {
   const rows = expanded || filtering ? shown : shown.slice(0, FIRST_PAGE);
 
   return (
-    <section id="files" className="nb-sheet scroll-mt-4" aria-label="Case files">
-      <SectionHead
-        label={`Case files · ${files.length} repositories`}
-        title={
-          <>
-            Every repo, <Highlight>opened up</Highlight>.
-          </>
-        }
-        intro={notebook.files.intro}
-        aside={<Figures items={[{ label: "Live", value: live }, { label: "Code only", value: files.length - live }]} />}
-      />
-
-      <div className="nb-page-gutter">
+    <SitePage>
+      <PageHead label={`${files.length} repositories, ${live} live sites`} title="Everything I’ve built">
+        Straight from GitHub. Open one for its README, its languages and the latest commits.
+      </PageHead>
+      <div className="site-gutter">
         {/* filters */}
-        <div className="flex flex-col gap-5 border-y border-nb-rule py-6">
-          <label className="flex items-center gap-3 border-b border-nb-ink/70 pb-2 focus-within:border-nb-ink">
-            <Search className="size-4 shrink-0 text-nb-label" aria-hidden />
-            <span className="sr-only">Search the case files</span>
+        <div className="flex flex-col gap-4 border-b border-site-line pb-6">
+          <label className="flex min-h-12 items-center gap-3 rounded-2xl border border-site-line bg-site-card px-4 focus-within:border-site-accent">
+            <Search className="size-4 shrink-0 text-site-faint" aria-hidden />
+            <span className="sr-only">Search the repositories</span>
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search by name, topic or language…"
-              className="w-full bg-transparent py-1 text-base text-nb-ink outline-none placeholder:text-nb-muted/70"
+              className="w-full bg-transparent py-2 text-base text-site-ink outline-none placeholder:text-site-muted/70"
             />
           </label>
 
@@ -88,15 +83,15 @@ export function CaseFilesSection() {
                   ["code", `Code only ${files.length - live}`],
                 ] as const
               ).map(([value, label]) => (
-                <button key={value} type="button" className="nb-chip nb-focus" aria-pressed={scope === value} onClick={() => setScope(value)}>
+                <button key={value} type="button" className="site-chip" aria-pressed={scope === value} onClick={() => setScope(value)}>
                   {label}
                 </button>
               ))}
             </div>
-            <div className="flex items-center gap-2 text-sm text-nb-muted" role="group" aria-label="Sort">
-              <span className="tracking-[0.08em] text-nb-label uppercase">Sort</span>
+            <div className="flex items-center gap-2 text-sm text-site-muted" role="group" aria-label="Sort">
+              <span>Sort</span>
               {(["recent", "name", "stars"] as const).map((value) => (
-                <button key={value} type="button" className="nb-chip nb-focus capitalize" aria-pressed={sort === value} onClick={() => setSort(value)}>
+                <button key={value} type="button" className="site-chip capitalize" aria-pressed={sort === value} onClick={() => setSort(value)}>
                   {value}
                 </button>
               ))}
@@ -104,14 +99,14 @@ export function CaseFilesSection() {
           </div>
 
           <div className="flex flex-wrap gap-2" role="group" aria-label="Language">
-            <button type="button" className="nb-chip nb-focus" aria-pressed={language === null} onClick={() => setLanguage(null)}>
+            <button type="button" className="site-chip" aria-pressed={language === null} onClick={() => setLanguage(null)}>
               Every language
             </button>
             {languages.map(([name, n]) => (
               <button
                 key={name}
                 type="button"
-                className="nb-chip nb-focus"
+                className="site-chip"
                 aria-pressed={language === name}
                 onClick={() => setLanguage(language === name ? null : name)}
               >
@@ -121,14 +116,13 @@ export function CaseFilesSection() {
           </div>
         </div>
 
-        {/* the drawer */}
         <p className="sr-only" aria-live="polite">
-          {shown.length} case files shown
+          {shown.length} repositories shown
         </p>
         {rows.length === 0 ? (
-          <p className="nb-body py-16 text-center">Nothing in the drawer matches that. Try another word.</p>
+          <p className="site-body py-16 text-center">Nothing matches that. Try another word.</p>
         ) : (
-          <ol className="divide-y divide-nb-rule">
+          <ol className="divide-y divide-site-line">
             {rows.map((f, i) => (
               <li key={f.slug}>
                 <FileRow file={f} n={i + 1} />
@@ -138,14 +132,14 @@ export function CaseFilesSection() {
         )}
 
         {!filtering && !expanded && shown.length > FIRST_PAGE && (
-          <div className="border-t border-nb-rule pt-8 text-center">
-            <button type="button" className="nb-button-ghost nb-focus" onClick={() => setExpanded(true)}>
-              Open all {shown.length} files
+          <div className="border-t border-site-line pt-8 text-center">
+            <button type="button" className="btn btn-ghost" onClick={() => setExpanded(true)}>
+              Show all {shown.length}
             </button>
           </div>
         )}
       </div>
-    </section>
+    </SitePage>
   );
 }
 
@@ -153,29 +147,29 @@ function FileRow({ file: f, n }: { file: CaseFile; n: number }) {
   return (
     <Link
       href={`/work/${f.slug}`}
-      className="group nb-focus grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-x-4 gap-y-1 py-5 sm:grid-cols-[3rem_minmax(0,1fr)_11rem_7rem_1.5rem] sm:gap-x-6"
+      className="group grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-x-4 gap-y-1 py-5 sm:grid-cols-[3rem_minmax(0,1fr)_11rem_7rem_1.5rem] sm:gap-x-6"
     >
-      <span className="text-sm text-nb-label tabular-nums">{String(n).padStart(2, "0")}</span>
+      <span className="text-sm text-site-faint tabular-nums">{String(n).padStart(2, "0")}</span>
       <span className="min-w-0">
         <span className="flex items-center gap-3">
-          <span className="truncate text-lg font-bold group-hover:underline group-hover:decoration-nb-rule group-hover:underline-offset-4">{f.name}</span>
+          <span className="truncate text-lg font-bold group-hover:underline group-hover:decoration-site-line group-hover:underline-offset-4">{f.name}</span>
           {f.url && (
-            <span className="inline-flex shrink-0 items-center gap-1.5 text-xs text-nb-muted">
-              <span className="size-1.5 rounded-full bg-nb-live" aria-hidden />
+            <span className="inline-flex shrink-0 items-center gap-1.5 text-xs text-site-muted">
+              <span className="size-1.5 rounded-full bg-site-live" aria-hidden />
               live
             </span>
           )}
         </span>
-        <span className="mt-1 line-clamp-2 block text-sm leading-relaxed text-nb-muted sm:line-clamp-1">{f.summary}</span>
+        <span className="mt-1 line-clamp-2 block text-sm leading-relaxed text-site-muted sm:line-clamp-1">{f.summary}</span>
       </span>
-      <span className="col-start-2 flex items-center gap-2 text-sm text-nb-muted sm:col-start-auto">
+      <span className="col-start-2 flex items-center gap-2 text-sm text-site-muted sm:col-start-auto">
         {f.language && <span className="size-2.5 rounded-full" style={{ background: f.accent }} aria-hidden />}
         {f.language ?? "—"}
-        <span className="text-nb-muted/70 sm:hidden">· {monthYear(f.pushedAt)}</span>
+        <span className="text-site-muted/70 sm:hidden">· {monthYear(f.pushedAt)}</span>
       </span>
-      <span className="hidden text-sm text-nb-muted tabular-nums sm:block">{monthYear(f.pushedAt)}</span>
+      <span className="hidden text-sm text-site-muted tabular-nums sm:block">{monthYear(f.pushedAt)}</span>
       <ArrowRight
-        className="col-start-3 row-start-1 size-4 self-center text-nb-label transition-transform group-hover:translate-x-1 group-hover:text-nb-ink sm:col-start-auto sm:row-start-auto"
+        className="col-start-3 row-start-1 size-4 self-center text-site-faint transition-transform group-hover:translate-x-1 group-hover:text-site-ink sm:col-start-auto sm:row-start-auto"
         aria-hidden
       />
     </Link>

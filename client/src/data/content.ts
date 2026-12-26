@@ -1,14 +1,17 @@
+import { AppWindow, Bot, Box, ConciergeBell, PenTool, Rocket, Server, Smartphone, type LucideIcon } from 'lucide-react'
+
 /**
  * Every word on the site lives here.
  * Edit this file — never the components — to change content.
  */
 
-// Flip to false when you land a job: the status line and the contact label change.
+// Flip to false when you land a job: the status line in the hero and on /now changes.
 export const AVAILABLE_FOR_WORK = true
 
 export const profile = {
   name: 'Kutluhan Gül',
   role: 'Full Stack Developer',
+  status: AVAILABLE_FOR_WORK ? 'Open to full-time roles and freelance work' : 'Heads down on current work',
   email: 'kutluhangil@gmail.com',
   location: 'Istanbul, Türkiye · remote-friendly (CET±2)',
   cv: '/documents/Kutluhan_Gul_Full_Stack_Developer.pdf',
@@ -236,9 +239,6 @@ export const toolkit: { heading: string; sub: string; items: string[] }[] = [
   },
 ]
 
-
-
-
 // ——— /now and /uses ———
 
 export const now = {
@@ -246,7 +246,7 @@ export const now = {
   items: [
     {
       label: 'Building',
-      text: 'Perde, a film archive that turns a folder of films into a cinema, is out as v0.1.0 for macOS, Linux and Windows. Pulse watches my home server from the menu bar. Lunula and Silicon Duel are on the bench, and this site was rebuilt from scratch as a notebook.',
+      text: 'Burnrate, a menu bar meter for AI coding tools, is out for macOS, Windows and Linux. Perde, PriceSpawn and Hafızamda are in store review. Rainwend, Farchime, Sepetim, Akrabam, KiraKanıt and Ses Ver are next.',
     },
     {
       label: 'Focus',
@@ -256,7 +256,7 @@ export const now = {
     },
     {
       label: 'Running',
-      text: 'A 2012 Mac mini in the corner runs Ubuntu Server and Docker. The sites I host myself go out through Cloudflare Tunnel; the screenshots on this page are taken there every night.',
+      text: 'A 2012 Mac mini in the corner runs Ubuntu Server and Docker. The sites I host myself go out through Cloudflare Tunnel; the screenshots of my sites are taken there every night.',
     },
     {
       label: 'Reading',
@@ -318,75 +318,42 @@ export const uses: { heading: string; sub: string; items: { name: string; note: 
   },
 ]
 
-// ——— Notebook redesign (home page) ———
+// ——— Home page ———
 
-export type Experience = {
-  label: string
-  role: string
-  period: string
-  chip: string
-  dot: string
+export const hero = {
+  intro: 'I’m Kutluhan, a full stack developer in Istanbul. The apps below are',
+  marked: 'working copies you can click.',
+  /** The green strip in light, the badge in dark. `app` is the slug it opens. */
+  news: {
+    app: 'burnrate',
+    short: 'New: Burnrate for macOS, Windows and Linux',
+    title: 'See what your AI coding tools really use with',
+    name: 'Burnrate',
+    text: 'Tokens, cost and limits in your menu bar.',
+    href: 'https://burnrate.kutluhangil.dev/en/',
+  },
 }
 
-export const notebook = {
-  greeting: 'Hi, I’m Kutluhan.',
-  label: 'Who am I',
-  status: AVAILABLE_FOR_WORK ? 'Open to full-time roles & freelance' : 'Heads down, building',
-  experience: {
-    hotels: {
-      label: 'Hotels',
-      role: 'Guest service · Radisson Blu, Crowne Plaza, Park City resorts',
-      period: '2013 – 2022',
-      chip: 'bg-nb-tag-studio',
-      dot: 'bg-nb-dot-studio',
-    },
-    amazon: {
-      label: 'Amazon',
-      role: 'Senior Selling Partner Support Associate',
-      period: '2022 – 2024',
-      chip: 'bg-nb-tag-startup',
-      dot: 'bg-nb-dot-startup',
-    },
-    studio: {
-      label: 'ReBuildReBreak',
-      role: 'Independent full stack studio',
-      period: '2024 – Present',
-      chip: 'bg-nb-tag-freelance',
-      dot: 'bg-nb-dot-freelance',
-    },
-  } satisfies Record<string, Experience>,
-  work: {
-    label: 'Work',
-    intro:
-      'Every card is a real front page, screenshotted from the live site. The deck reads my GitHub on its own: a public repo with a homepage shows up here, and an update to the repo updates its card.',
-  },
-  files: {
-    intro:
-      'The deck shows what is live. This is the whole drawer: every public repository with what it is for, what it is built with and when it last moved. Open a file for the README, the language mix and the latest commits.',
-  },
-  about: {
-    label: 'About · the story so far',
-  },
-  path: {
-    label: 'Path · 2009 — today',
-    intro: 'Hotels on two continents, Amazon’s seller support desk, then a deliberate jump into software. The order matters: each stop taught something the next one needed.',
-  },
-  team: {
-    label: 'Team projects · GoIT years',
-  },
-  toolkit: {
-    label: 'Toolkit',
-    intro: 'What I reach for today. The case files above show where each of these has been used in earnest.',
-  },
-  certificate: {
-    label: 'Credentials',
-    body: 'Ten months and 700+ hours of training across front end and back end: HTML5, CSS3, JavaScript (ES6+), React, Node.js, MongoDB, TypeScript and REST APIs, with 36 graded assignments and four team projects.',
-  },
-  notes: {
-    label: 'Notes',
-  },
-  contact: {
-    title: 'Write to me.',
-    note: 'A role, a project, or a question about something on this page — I answer every email.',
-  },
-}
+export type Service = { icon: LucideIcon; title: string; text: string }
+
+/** Light shows the first three, large; dark shows all eight in a grid. */
+export const services: Service[] = [
+  { icon: AppWindow, title: 'Websites', text: 'React, Next.js and TypeScript, from the first sketch to the live address.' },
+  { icon: Smartphone, title: 'Apps', text: 'Flutter and SwiftUI on the phone, menu bar tools on the desktop.' },
+  { icon: Server, title: 'Servers', text: 'Node.js, Supabase and PostgreSQL, in Docker on a machine I run myself.' },
+  { icon: Box, title: '3D and motion', text: 'Three.js scenes, WebGL shaders and GSAP where they earn their place.' },
+  { icon: PenTool, title: 'Design', text: 'Figma to the pixel, accessible by default.' },
+  { icon: Rocket, title: 'Shipping', text: 'Planned first, then built and released in phases.' },
+  { icon: Bot, title: 'AI at work', text: 'Agents write with me. I plan, review and test what goes out.' },
+  { icon: ConciergeBell, title: 'Service', text: 'Eight years with customers in the room, in English and Turkish.' },
+]
+
+/** The path in three stops; /about has all of it. */
+export const stops = [
+  { years: '2013 – 2022', place: 'Hotels', role: 'Guest service in Park City and Istanbul' },
+  { years: '2022 – 2024', place: 'Amazon', role: 'Senior Selling Partner Support Associate' },
+  { years: '2024 – now', place: 'ReBuildReBreak', role: 'My own full stack studio' },
+]
+
+export const certificate =
+  'Ten months and 700+ hours of training across front end and back end, with 36 graded assignments and four team projects.'

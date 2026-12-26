@@ -1,8 +1,8 @@
 import { useEffect, type ReactNode } from "react";
 import { Link, useParams } from "wouter";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Star } from "lucide-react";
-import { NotebookPage } from "@/components/notebook/NotebookPage";
-import { Readme } from "@/components/notebook/Readme";
+import { SitePage } from "@/components/site/SitePage";
+import { Readme } from "@/components/site/Readme";
 import { useCaseFiles, useRepoDetail } from "@/hooks/use-projects";
 import { dayMonthYear, host, monthYear } from "@/lib/format";
 import { accentFor, GITHUB_USER, type CaseFile as File, type RepoDetail } from "@/lib/projects";
@@ -16,23 +16,23 @@ export default function CaseFile() {
   const detail = useRepoDetail(file);
 
   useEffect(() => {
-    document.title = file ? `${file.name} · Case file · Kutluhan Gül` : "Case file · Kutluhan Gül";
+    document.title = file ? `${file.name} · Kutluhan Gül` : "Repository · Kutluhan Gül";
   }, [file]);
 
   if (!file) {
     return (
-      <NotebookPage>
-        <div className="nb-page-gutter py-[clamp(64px,16svh,180px)]">
-          <p className="nb-label">Case file</p>
-          <h1 className="mt-5 text-[clamp(2.4rem,1rem+5vw,5rem)] leading-[1.02] font-bold tracking-[-0.03em]">No such file.</h1>
-          <p className="nb-body mt-6">
-            Nothing in the drawer goes by “{slug}”.{" "}
-            <Link href="/#files" className="nb-link nb-focus">
-              Back to the case files
+      <SitePage>
+        <div className="site-gutter py-[clamp(64px,16svh,180px)]">
+          <p className="site-eyebrow">Repository</p>
+          <h1 className="site-h1 mt-3 break-words">No such file.</h1>
+          <p className="site-body mt-6">
+            Nothing here goes by “{slug}”.{" "}
+            <Link href="/work" className="site-link">
+              Back to the repositories
             </Link>
           </p>
         </div>
-      </NotebookPage>
+      </SitePage>
     );
   }
 
@@ -40,32 +40,32 @@ export default function CaseFile() {
   const next = files[at + 1];
 
   return (
-    <NotebookPage>
-      <article className="nb-page-gutter pb-[clamp(64px,12svh,140px)]">
-        <Link href="/#files" className="nb-focus mt-10 inline-flex items-center gap-2 text-sm text-nb-muted hover:text-nb-ink">
-          <ArrowLeft className="size-4" aria-hidden /> All case files
+    <SitePage>
+      <article className="site-gutter pb-[clamp(64px,12svh,140px)]">
+        <Link href="/work" className="mt-10 inline-flex items-center gap-2 text-sm text-site-muted hover:text-site-ink">
+          <ArrowLeft className="size-4" aria-hidden /> All repositories
         </Link>
 
         <header className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-end">
           <div>
-            <p className="nb-label">
-              Case file Nº {String(at + 1).padStart(2, "0")} · {file.language ?? "Repository"}
+            <p className="site-eyebrow">
+              {file.language ?? "Repository"}
             </p>
-            <h1 className="mt-5 text-[clamp(2.4rem,1rem+5vw,5.5rem)] leading-[1.02] font-bold tracking-[-0.03em] break-words">{file.name}</h1>
-            <p className="nb-body mt-6 max-w-[38rem] text-nb-ink/80">{file.summary}</p>
+            <h1 className="site-h1 mt-3 break-words">{file.name}</h1>
+            <p className="site-body mt-6 max-w-[38rem] text-site-ink/80">{file.summary}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               {file.url && (
-                <a href={file.url} target="_blank" rel="noopener noreferrer" className="nb-button nb-focus" style={{ background: file.accent }}>
+                <a href={file.url} target="_blank" rel="noopener noreferrer" className="btn btn-solid" style={{ background: file.accent }}>
                   Visit {host(file.url)} <ArrowUpRight className="size-4" aria-hidden />
                 </a>
               )}
-              <a href={file.repoUrl} target="_blank" rel="noopener noreferrer" className="nb-button-ghost nb-focus">
+              <a href={file.repoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
                 Source on GitHub <ArrowUpRight className="size-4" aria-hidden />
               </a>
             </div>
           </div>
           {file.image && (
-            <a href={file.url ?? file.repoUrl} target="_blank" rel="noopener noreferrer" className="nb-focus block overflow-hidden rounded-[20px] shadow-[0_40px_80px_-40px_rgba(10,12,20,0.55)]">
+            <a href={file.url ?? file.repoUrl} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-[20px] shadow-[0_40px_80px_-40px_rgba(10,12,20,0.55)]">
               <picture>
                 {file.imageMobile && <source media="(max-width: 639px)" srcSet={file.imageMobile} />}
                 <img src={file.image} alt={`The ${host(file.url ?? "")} homepage`} className="block aspect-[16/9] w-full object-cover object-top max-sm:aspect-[4/5]" />
@@ -81,16 +81,16 @@ export default function CaseFile() {
             <Commits detail={detail.data} />
           </aside>
 
-          <section aria-label="README" className="min-w-0 border-t border-nb-rule pt-8 lg:border-t-0 lg:pt-0">
-            <p className="nb-label mb-6">README.md</p>
+          <section aria-label="README" className="min-w-0 border-t border-site-line pt-8 lg:border-t-0 lg:pt-0">
+            <p className="site-eyebrow mb-6">README.md</p>
             {detail.isPending ? (
-              <p className="nb-body animate-pulse">Opening the file…</p>
+              <p className="site-body animate-pulse">Opening the file…</p>
             ) : detail.data?.readme ? (
               <Readme markdown={detail.data.readme} repo={file.repo} branch={file.branch} />
             ) : (
-              <p className="nb-body">
+              <p className="site-body">
                 This repository has no README yet. The{" "}
-                <a href={file.repoUrl} className="nb-link" target="_blank" rel="noopener noreferrer">
+                <a href={file.repoUrl} className="site-link" target="_blank" rel="noopener noreferrer">
                   source
                 </a>{" "}
                 says the rest.
@@ -99,24 +99,24 @@ export default function CaseFile() {
           </section>
         </div>
 
-        <nav aria-label="More case files" className="mt-[clamp(56px,10svh,120px)] grid gap-4 border-t border-nb-rule pt-8 sm:grid-cols-2">
+        <nav aria-label="More repositories" className="mt-[clamp(56px,10svh,120px)] grid gap-4 border-t border-site-line pt-8 sm:grid-cols-2">
           {prev ? <Neighbour file={prev} dir="prev" /> : <span />}
           {next && <Neighbour file={next} dir="next" />}
         </nav>
       </article>
-    </NotebookPage>
+    </SitePage>
   );
 }
 
 function Facts({ file }: { file: File }) {
   const rows: [string, ReactNode][] = [
-    ["Repository", <a href={file.repoUrl} target="_blank" rel="noopener noreferrer" className="nb-link break-all">{`${GITHUB_USER}/${file.repo}`}</a>],
+    ["Repository", <a href={file.repoUrl} target="_blank" rel="noopener noreferrer" className="site-link break-all">{`${GITHUB_USER}/${file.repo}`}</a>],
     [
       "Status",
       file.url ? (
         <span className="inline-flex items-center gap-2">
-          <span className="size-2 rounded-full bg-nb-live" aria-hidden /> Live at{" "}
-          <a href={file.url} target="_blank" rel="noopener noreferrer" className="nb-link break-all">
+          <span className="size-2 rounded-full bg-site-live" aria-hidden /> Live at{" "}
+          <a href={file.url} target="_blank" rel="noopener noreferrer" className="site-link break-all">
             {host(file.url)}
           </a>
         </span>
@@ -137,19 +137,19 @@ function Facts({ file }: { file: File }) {
 
   return (
     <div>
-      <p className="nb-label mb-4">The facts</p>
-      <dl className="divide-y divide-nb-rule border-y border-nb-rule text-sm">
+      <p className="site-eyebrow mb-4">The facts</p>
+      <dl className="divide-y divide-site-line border-y border-site-line text-sm">
         {rows.map(([k, v]) => (
           <div key={k} className="grid grid-cols-[6.5rem_1fr] gap-3 py-3">
-            <dt className="text-nb-label">{k}</dt>
-            <dd className="min-w-0 text-nb-ink">{v}</dd>
+            <dt className="text-site-faint">{k}</dt>
+            <dd className="min-w-0 text-site-ink">{v}</dd>
           </div>
         ))}
       </dl>
       {file.topics.length > 0 && (
         <ul className="mt-5 flex flex-wrap gap-2" aria-label="Topics">
           {file.topics.map((t) => (
-            <li key={t} className="rounded-full border border-nb-rule px-3 py-1 text-xs text-nb-muted">
+            <li key={t} className="rounded-full border border-site-line px-3 py-1 text-xs text-site-muted">
               {t}
             </li>
           ))}
@@ -171,8 +171,8 @@ function Languages({ detail }: { detail?: RepoDetail }) {
 
   return (
     <div>
-      <p className="nb-label mb-4">Built with</p>
-      <div className="flex h-2.5 overflow-hidden rounded-full bg-nb-rule" aria-hidden>
+      <p className="site-eyebrow mb-4">Built with</p>
+      <div className="flex h-2.5 overflow-hidden rounded-full bg-site-line" aria-hidden>
         {parts.map((p) => (
           <span key={p.name} style={{ width: `${p.share}%`, background: accentFor(p.name) }} />
         ))}
@@ -184,7 +184,7 @@ function Languages({ detail }: { detail?: RepoDetail }) {
               <span className="size-2.5 rounded-full" style={{ background: accentFor(p.name) }} aria-hidden />
               {p.name}
             </span>
-            <span className="text-nb-muted tabular-nums">{p.share.toFixed(1)}%</span>
+            <span className="text-site-muted tabular-nums">{p.share.toFixed(1)}%</span>
           </li>
         ))}
       </ul>
@@ -196,13 +196,13 @@ function Commits({ detail }: { detail?: RepoDetail }) {
   if (!detail?.commits.length) return null;
   return (
     <div>
-      <p className="nb-label mb-4">Latest commits</p>
+      <p className="site-eyebrow mb-4">Latest commits</p>
       <ol className="space-y-4 text-sm">
         {detail.commits.map((c) => (
           <li key={c.sha}>
             <a href={c.url} target="_blank" rel="noopener noreferrer" className="group block">
-              <span className="line-clamp-2 text-nb-ink group-hover:underline group-hover:underline-offset-4">{c.message}</span>
-              <span className="mt-1 block text-xs text-nb-muted">
+              <span className="line-clamp-2 text-site-ink group-hover:underline group-hover:underline-offset-4">{c.message}</span>
+              <span className="mt-1 block text-xs text-site-muted">
                 <code>{c.sha}</code> · {c.date ? monthYear(c.date) : ""}
               </span>
             </a>
@@ -217,14 +217,14 @@ function Neighbour({ file, dir }: { file: File; dir: "prev" | "next" }) {
   return (
     <Link
       href={`/work/${file.slug}`}
-      className={`group nb-focus block rounded-2xl border border-nb-rule p-5 transition-colors hover:border-nb-ink ${dir === "next" ? "sm:text-right" : ""}`}
+      className={`group block rounded-2xl border border-site-line p-5 transition-colors hover:border-site-ink ${dir === "next" ? "sm:text-right" : ""}`}
     >
-      <span className="nb-label flex items-center gap-2 sm:inline-flex">
+      <span className="site-eyebrow flex items-center gap-2 sm:inline-flex">
         {dir === "prev" ? <ArrowLeft className="size-3.5" aria-hidden /> : null}
         {dir === "prev" ? "Newer" : "Older"}
         {dir === "next" ? <ArrowRight className="size-3.5" aria-hidden /> : null}
       </span>
-      <span className="mt-2 block text-lg font-bold">{file.name}</span>
+      <span className="mt-2 block text-lg font-semibold">{file.name}</span>
     </Link>
   );
 }

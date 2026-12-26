@@ -1,29 +1,13 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { AppEntry, AppView, Chapter } from "@/data/apps";
+import { cn } from "@/lib/utils";
 
-// Copies are drawn for these sizes and scaled to fit, like the Perde site's tour window.
+// Copies are drawn for these sizes and scaled to fit.
 const DESK = { w: 1200, h: 750 };
 const SCREEN = { w: 390, h: 844 };
-const BEZEL = 12;
 const BAR = { ios: 50, android: 36 };
-const MORPH = { type: "spring", stiffness: 80, damping: 17, mass: 1 } as const;
 const EVOLVE_EASE = [0.65, 0, 0.35, 1] as const;
-
-function useBoxSize<T extends HTMLElement>() {
-  const ref = useRef<T>(null);
-  const [size, setSize] = useState({ width: 0, viewport: 0 });
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const read = () => setSize({ width: el.clientWidth, viewport: window.innerHeight });
-    read();
-    const watch = new ResizeObserver(read);
-    watch.observe(el);
-    return () => watch.disconnect();
-  }, []);
-  return [ref, size] as const;
-}
 
 /** The phone's own status bar, drawn above the copy so every app gets the same one. */
 function StatusBar({ android, ink, bg }: { android: boolean; ink: "light" | "dark"; bg: string }) {
@@ -50,7 +34,7 @@ function StatusBar({ android, ink, bg }: { android: boolean; ink: "light" | "dar
   );
 }
 
-type FrameSize = { width: number; height: number; scale: number; fluid: boolean };
+export type FrameSize = { width: number; height: number; scale: number; fluid: boolean };
 
 /** One running copy: the iframe at the size it was drawn for, scaled into the frame. */
 function Copy({ app, view, size, onFrame }: { app: AppEntry; view: AppView; size: FrameSize; onFrame: (frame: HTMLIFrameElement | null) => void }) {
@@ -103,27 +87,36 @@ function Copy({ app, view, size, onFrame }: { app: AppEntry; view: AppView; size
   );
 }
 
+/** How large a copy is drawn: `width` is what the frame offers it. A fluid copy fills the frame instead of scaling. */
+export function deviceSize(app: AppEntry, width: number, fluidHeight?: number): FrameSize {
+  const drawn = app.form === "phone" ? SCREEN : DESK;
+  if (app.fluid && fluidHeight) return { width, height: fluidHeight, scale: 1, fluid: true };
+  return { width, height: (drawn.h * width) / drawn.w, scale: width / drawn.w, fluid: false };
+}
+
+type DeviceProps = {
+  app: AppEntry;
+  view: AppView;
+  chapter: Chapter;
+  size: FrameSize;
+  /** The tour is playing in this device: its copy may act the chapter out. */
+  auto: boolean;
+  /** Load the copy; until then the frame stays empty. */
+  live: boolean;
+  onInteract: () => void;
+  className?: string;
+};
+
 /**
- * One window that becomes each app in turn, running a working copy of it. Picking another app morphs the frame
- * (a Mac window into a phone and back), a scan line sweeps down and the new copy resolves out of a blueprint grid.
- * Chapters reach the copy as a message, a hash route or a click done inside it.
+ * A glass frame, a window or a phone, running a working copy of one app. Another app resolves into the frame
+ * from the top down behind a scan line. Chapters reach the copy as a message, a hash route or a click done inside it.
  */
-export function AppStage({ app, view, chapter, auto, live, onInteract }: { app: AppEntry; view: AppView; chapter: Chapter; auto: boolean; live: boolean; onInteract: () => void }) {
-  const [boxRef, box] = useBoxSize<HTMLDivElement>();
+export function Device({ app, view, chapter, size, auto, live, onInteract, className }: DeviceProps) {
   const reduce = useReducedMotion();
   const [frame, setFrame] = useState<{ el: HTMLIFrameElement | null; loaded: boolean }>({ el: null, loaded: false });
   const phone = app.form === "phone";
   const interact = useRef(onInteract);
   interact.current = onInteract;
-
-  const wide = box.width >= 720;
-  const deskScale = Math.min(1, box.width / DESK.w);
-  const fluid = !phone && !wide && Boolean(app.fluid);
-  const stageHeight = wide ? DESK.h * deskScale : phone ? Math.min(box.viewport * 0.74, 700) : fluid ? Math.min(640, box.viewport * 0.72) : DESK.h * deskScale;
-  const phoneScale = Math.min(1, (stageHeight * 0.96) / (SCREEN.h + BEZEL * 2));
-  const size: FrameSize = phone
-    ? { width: (SCREEN.w + BEZEL * 2) * phoneScale, height: (SCREEN.h + BEZEL * 2) * phoneScale, scale: phoneScale, fluid: false }
-    : { width: fluid ? box.width : DESK.w * deskScale, height: fluid ? stageHeight : DESK.h * deskScale, scale: deskScale, fluid };
 
   const copyKey = `${app.slug}:${view.src ?? app.src}`;
   const onFrame = useRef((el: HTMLIFrameElement | null) => setFrame({ el, loaded: true })).current;
@@ -155,54 +148,21 @@ export function AppStage({ app, view, chapter, auto, live, onInteract }: { app: 
   }, [frame, chapter, auto]);
 
   return (
-    <div
-      ref={boxRef}
-      id="app-stage"
-      role="tabpanel"
-      aria-label={`${app.name}, ${chapter.title}`}
-      className="relative h-[clamp(320px,56svh,700px)] transition-[height] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none"
-      style={box.width ? { height: stageHeight } : undefined}
-    >
-      {box.width > 0 && (
-        <motion.div
-          className="absolute top-1/2 left-1/2 overflow-hidden bg-[#0d0d0f] shadow-[0_50px_100px_-40px_rgba(20,16,12,0.7),0_0_0_1px_rgba(0,0,0,0.28)]"
-          style={{ x: "-50%", y: "-50%" }}
-          initial={false}
-          animate={{ width: size.width, height: size.height, borderRadius: phone ? 54 * phoneScale + 6 : 16 * Math.max(deskScale, 0.6) }}
-          transition={reduce ? { duration: 0 } : MORPH}
-        >
+    <div className={cn("device", phone ? "device-phone" : "device-desktop", className)} aria-label={`${app.name}, ${chapter.title}`} role="group">
+      <div className="device-screen" style={{ width: size.width, height: size.height, borderRadius: phone ? 46 * size.scale : undefined }}>
+        {!frame.loaded && <p className="absolute inset-0 grid place-items-center text-sm text-white/50">Opening {app.name}…</p>}
+        <AnimatePresence initial={false}>{live && <Copy key={copyKey} app={app} view={view} size={size} onFrame={onFrame} />}</AnimatePresence>
+        {!reduce && frame.loaded && (
           <motion.div
-            className="absolute overflow-hidden"
-            initial={false}
-            animate={phone ? { inset: BEZEL * phoneScale, borderRadius: 44 * phoneScale } : { inset: 0, borderRadius: 0 }}
-            transition={reduce ? { duration: 0 } : MORPH}
-          >
-            {!frame.loaded && <p className="absolute inset-0 grid place-items-center text-xs tracking-[0.14em] text-white/40 uppercase">Opening {app.name}…</p>}
-            <AnimatePresence initial={false}>{live && <Copy key={copyKey} app={app} view={view} size={size} onFrame={onFrame} />}</AnimatePresence>
-
-            {!reduce && (
-              <motion.div key={`evolve-${app.slug}`} aria-hidden className="pointer-events-none absolute inset-0 z-20" initial={{ opacity: 1 }} animate={{ opacity: 0 }} transition={{ delay: 1.1, duration: 0.5 }}>
-                {/* the blueprint the new app is printed from */}
-                <motion.div
-                  className="absolute inset-0"
-                  style={{ backgroundImage: "linear-gradient(rgba(255,174,33,0.35) 1px, transparent 1px), linear-gradient(90deg, rgba(255,174,33,0.35) 1px, transparent 1px)", backgroundSize: "24px 24px" }}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: [0, 0.9, 0] }}
-                  transition={{ duration: 1.3, ease: "easeInOut" }}
-                />
-                {/* the scan line, a bright edge with a glow trailing above it */}
-                <motion.div
-                  className="absolute inset-x-0 h-[34%]"
-                  style={{ background: "linear-gradient(180deg, transparent, rgba(255,174,33,0.18) 70%, rgba(255,214,140,0.85) 99%, #fff)" }}
-                  initial={{ top: "-36%" }}
-                  animate={{ top: "102%" }}
-                  transition={{ duration: 1.15, delay: 0.15, ease: EVOLVE_EASE }}
-                />
-              </motion.div>
-            )}
-          </motion.div>
-        </motion.div>
-      )}
+            key={`scan-${app.slug}`}
+            aria-hidden
+            className="device-scan"
+            initial={{ top: "-36%" }}
+            animate={{ top: "102%" }}
+            transition={{ duration: 1.1, ease: EVOLVE_EASE }}
+          />
+        )}
+      </div>
     </div>
   );
 }

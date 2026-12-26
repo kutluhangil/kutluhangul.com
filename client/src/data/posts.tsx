@@ -41,8 +41,8 @@ export const posts: Post[] = [
         <p>I successfully passed all exams and earned this certificate.</p>
         <p>In addition to the program, I also developed 8 personal projects during this period, which I'll be sharing gradually.</p>
         <p>You can check my work here:<br />
-          🔗 <a href="https://github.com/kutluhangil" className="nb-link">https://github.com/kutluhangil</a><br />
-          🔗 <a href="https://www.kutluhangul.com/" className="nb-link">https://www.kutluhangul.com/</a>
+          🔗 <a href="https://github.com/kutluhangil" className="site-link">https://github.com/kutluhangil</a><br />
+          🔗 <a href="https://www.kutluhangul.com/" className="site-link">https://www.kutluhangul.com/</a>
         </p>
         <p>(My portfolio website is also one of the projects I built — you can explore my work there in detail.)</p>
         <p>Throughout this journey, I also improved my English by completing additional training focused on understanding and using technical terms in software development.</p>

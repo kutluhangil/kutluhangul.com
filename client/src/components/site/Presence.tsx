@@ -41,8 +41,8 @@ export function Presence() {
   return (
     <p className="flex items-center gap-2">
       <span className="relative flex size-2" aria-hidden>
-        <span className="absolute inline-flex size-full animate-ping rounded-full bg-nb-live opacity-60" />
-        <span className="relative inline-flex size-2 rounded-full bg-nb-live" />
+        <span className="absolute inline-flex size-full animate-ping rounded-full bg-site-live opacity-60" />
+        <span className="relative inline-flex size-2 rounded-full bg-site-live" />
       </span>
       {counts.online} reading now · {counts.views.toLocaleString("en-GB")} visits
     </p>

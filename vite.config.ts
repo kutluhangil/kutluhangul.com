@@ -1,10 +1,22 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
+
+/** The host serves /apps/<slug>/ from its index.html; the dev server needs to be told. */
+const appCopies: Plugin = {
+  name: "app-copies",
+  configureServer(server) {
+    server.middlewares.use((req, _res, next) => {
+      req.url = req.url?.replace(/^(\/apps\/[\w-]+\/)(?=\?|$)/, "$1index.html");
+      next();
+    });
+  },
+};
 
 export default defineConfig({
   plugins: [
     react(),
+    appCopies,
   ],
   resolve: {
     alias: {

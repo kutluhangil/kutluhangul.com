@@ -1,42 +1,25 @@
-import { lazy, Suspense } from "react";
-import { usePortfolioTheme } from "@/components/portfolio-theme";
-import { NotebookHero } from "@/components/notebook/NotebookHero";
-import { AppsSection } from "@/components/notebook/AppsSection";
-import { WorkSection } from "@/components/notebook/WorkSection";
-import { CaseFilesSection } from "@/components/notebook/CaseFilesSection";
-import { AboutSection } from "@/components/notebook/AboutSection";
-import { ToolkitSection } from "@/components/notebook/ToolkitSection";
-import { CertificateSection } from "@/components/notebook/CertificateSection";
-import { NotesSection } from "@/components/notebook/NotesSection";
-import { ContactSection } from "@/components/notebook/ContactSection";
-import { NotebookFooter } from "@/components/notebook/NotebookFooter";
+import { useEffect } from "react";
+import { AboutSection } from "@/components/site/AboutSection";
+import { ContactSection } from "@/components/site/ContactSection";
+import { Hero } from "@/components/site/Hero";
+import { NotesSection } from "@/components/site/NotesSection";
+import { ServicesSection } from "@/components/site/ServicesSection";
+import { SitePage } from "@/components/site/SitePage";
+import { SitesSection } from "@/components/site/SitesSection";
 
-const OrangeHero = lazy(() => import("@/components/ui/mainframe-hero"));
-
-/** The two editions share the same portfolio sections and anchors. */
 export default function Home() {
-  const theme = usePortfolioTheme();
+  useEffect(() => {
+    document.title = "Kutluhan Gül — Full Stack Developer";
+  }, []);
 
   return (
-    <div className="notebook portfolio-home">
-      <main id="main">
-        {theme === "light" ? (
-          <NotebookHero />
-        ) : (
-          <Suspense fallback={<div className="mainframe-hero" aria-hidden />}>
-            <OrangeHero />
-          </Suspense>
-        )}
-        <AppsSection />
-        <WorkSection />
-        <CaseFilesSection />
-        <AboutSection />
-        <ToolkitSection />
-        <CertificateSection />
-        <NotesSection />
-        <ContactSection />
-      </main>
-      <NotebookFooter />
-    </div>
+    <SitePage>
+      <Hero />
+      <ServicesSection />
+      <SitesSection />
+      <AboutSection />
+      <NotesSection />
+      <ContactSection />
+    </SitePage>
   );
 }

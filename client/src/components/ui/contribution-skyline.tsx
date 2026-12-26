@@ -246,9 +246,6 @@ const MON = [
 ];
 const WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const DAY = 86400000;
-/** what a dimmed day fades toward, and the ground the city stands on: warm paper tones */
-const DIM = "#ebe4d8";
-const GROUND = "#efe8dc";
 
 function rng(seed: number) {
   let a = seed >>> 0;
@@ -584,7 +581,7 @@ export default function ContributionSkyline({
         ];
         ctx.save();
         ctx.globalAlpha = 0.55 * e;
-        ctx.fillStyle = GROUND;
+        ctx.fillStyle = st.palette[0];
         ctx.shadowColor = "rgba(31,27,22,.18)";
         ctx.shadowBlur = 24;
         ctx.shadowOffsetY = 10;
@@ -648,7 +645,7 @@ export default function ContributionSkyline({
         ];
         tops[i] = top;
         const gl = glow.current[i] * appear;
-        const base = mix(st.palette[c.lvl], DIM, 1 - gl);
+        const base = mix(st.palette[c.lvl], st.palette[0], 1 - gl);
         sides[i] = [];
         ctx.globalAlpha = appear;
         // the sides that face us
@@ -710,7 +707,7 @@ export default function ContributionSkyline({
         }
         if (i === st.hover) {
           ctx.globalAlpha = 1;
-          ctx.strokeStyle = "#1f1b16";
+          ctx.strokeStyle = st.palette[4];
           ctx.lineWidth = 1.5;
           ctx.beginPath();
           top.forEach(([x, y], j) => (j ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
@@ -722,7 +719,7 @@ export default function ContributionSkyline({
       geom.current = { tops, sides, order };
 
       // month and weekday labels, laid on the ground so they travel with it
-      ctx.fillStyle = "#a27b54";
+      ctx.fillStyle = "#8a8499";
       ctx.font = `${st.narrow ? 10 : 11}px ${labelFont}`;
       ctx.textBaseline = "middle";
       let lastMonth = -1;
@@ -906,22 +903,22 @@ export default function ContributionSkyline({
   return (
     <div
       ref={rootRef}
-      className={`relative w-full max-w-[980px] overflow-hidden rounded-[28px] bg-nb-card text-nb-ink shadow-[0_0_0_1px_rgba(31,27,22,.08),0_24px_48px_-28px_rgba(31,27,22,.4)] ${narrow ? "p-4" : "p-6"} ${className}`}
+      className={`relative w-full max-w-[980px] overflow-hidden rounded-[28px] bg-site-card text-site-ink shadow-[0_0_0_1px_rgba(31,27,22,.08),0_24px_48px_-28px_rgba(31,27,22,.4)] ${narrow ? "p-4" : "p-6"} ${className}`}
       onPointerDownCapture={() => (touched.current = true)}
       onKeyDownCapture={() => (touched.current = true)}
     >
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h3 className={`truncate font-bold tracking-[-0.022em] ${narrow ? "text-[19px]" : "text-[22px]"}`}>{title}</h3>
-          <p className="truncate text-[13px] text-nb-muted">
-            <b className="font-bold tabular-nums text-nb-ink">{total.toLocaleString("en-US")}</b>{" "}
+          <p className="truncate text-[13px] text-site-muted">
+            <b className="font-bold tabular-nums text-site-ink">{total.toLocaleString("en-US")}</b>{" "}
             {narrow ? "in the last six months" : `${noun[1]} in the last year`}
           </p>
         </div>
         <div
           role="radiogroup"
           aria-label="View"
-          className="relative flex shrink-0 rounded-full bg-nb-paper p-[3px] shadow-[inset_0_1px_2px_rgba(31,27,22,.08)]"
+          className="relative flex shrink-0 rounded-full bg-site-page p-[3px] shadow-[inset_0_1px_2px_rgba(31,27,22,.08)]"
         >
           {[
             { on: false, label: "Grid", icon: I.grid },
@@ -944,12 +941,12 @@ export default function ContributionSkyline({
                     sib?.focus();
                   }
                 }}
-                className={`relative z-0 flex items-center gap-1.5 rounded-full px-3 py-[5px] text-[13px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-nb-ink/50 ${active ? "text-nb-ink" : "text-nb-muted hover:text-nb-ink"}`}
+                className={`relative z-0 flex items-center gap-1.5 rounded-full px-3 py-[5px] text-[13px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-site-ink/50 ${active ? "text-site-ink" : "text-site-muted hover:text-site-ink"}`}
               >
                 {active && (
                   <motion.span
                     layoutId={`${uid}-seg`}
-                    className="absolute inset-0 -z-10 rounded-full bg-nb-card shadow-[0_1px_2px_rgba(31,27,22,.12),0_3px_8px_-2px_rgba(31,27,22,.12)]"
+                    className="absolute inset-0 -z-10 rounded-full bg-site-card shadow-[0_1px_2px_rgba(31,27,22,.12),0_3px_8px_-2px_rgba(31,27,22,.12)]"
                     transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 38 }}
                   />
                 )}
@@ -967,7 +964,7 @@ export default function ContributionSkyline({
         tabIndex={0}
         role="img"
         aria-label={`${title}: ${total} ${noun[1]}. Use the arrow keys to read each day.`}
-        className={`relative mt-4 select-none rounded-[18px] outline-none focus-visible:ring-2 focus-visible:ring-nb-ink/40 ${sky ? "cursor-grab active:cursor-grabbing" : "cursor-default"} touch-pan-y`}
+        className={`relative mt-4 select-none rounded-[18px] outline-none focus-visible:ring-2 focus-visible:ring-site-ink/40 ${sky ? "cursor-grab active:cursor-grabbing" : "cursor-default"} touch-pan-y`}
         style={{ height: H }}
         initial={reduce ? false : { opacity: 0, y: 10 }}
         animate={seen ? { opacity: 1, y: 0 } : undefined}
@@ -990,7 +987,7 @@ export default function ContributionSkyline({
             {hc && tip && (
               <motion.div
                 key="tip"
-                className="rounded-[11px] bg-nb-ink/90 px-2.5 py-1.5 whitespace-nowrap text-nb-paper shadow-[0_8px_20px_-8px_rgba(0,0,0,.5)] backdrop-blur-md"
+                className="rounded-[11px] bg-site-ink/90 px-2.5 py-1.5 whitespace-nowrap text-site-page shadow-[0_8px_20px_-8px_rgba(0,0,0,.5)] backdrop-blur-md"
                 initial={{ opacity: 0, y: 4, scale: 0.96 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 4, scale: 0.96 }}
@@ -999,7 +996,7 @@ export default function ContributionSkyline({
                 <span className="block text-[13px] font-bold tabular-nums">
                   {hc.v === 0 ? "Nothing" : `${hc.v} ${hc.v === 1 ? noun[0] : noun[1]}`}
                 </span>
-                <span className="block text-[11px] text-nb-paper/60">{longDate(hc.date)}</span>
+                <span className="block text-[11px] text-site-page/60">{longDate(hc.date)}</span>
               </motion.div>
             )}
           </AnimatePresence>
@@ -1019,20 +1016,20 @@ export default function ContributionSkyline({
               onFocus={() => setStreak(c.id)}
               onBlur={() => setStreak(null)}
               onClick={() => setStreak((s) => (s === c.id ? null : c.id))}
-              className={`flex items-center gap-2 rounded-full py-1.5 pr-3 pl-2 text-[12.5px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-nb-ink/50 ${streak === c.id ? "bg-nb-ink text-nb-paper" : "bg-nb-paper text-nb-ink hover:bg-[#e8e0d3]"}`}
+              className={`flex items-center gap-2 rounded-full py-1.5 pr-3 pl-2 text-[12.5px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-site-ink/50 ${streak === c.id ? "bg-site-ink text-site-page" : "bg-site-page text-site-ink hover:bg-site-ink/10"}`}
             >
               <span
-                className={`grid h-5 w-5 place-items-center rounded-full ${c.id === "now" ? "text-[#e8890c]" : c.id === "long" ? "text-nb-highlight" : "text-nb-live"} ${streak === c.id ? "bg-white/15" : "bg-nb-card"}`}
+                className={`grid h-5 w-5 place-items-center rounded-full ${c.id === "now" ? "text-[#e8890c]" : c.id === "long" ? "text-site-mark" : "text-site-live"} ${streak === c.id ? "bg-white/15" : "bg-site-card"}`}
               >
                 <Ico d={c.icon} size={11} />
               </span>
-              {!tiny && <span className={streak === c.id ? "text-nb-paper/70" : "text-nb-muted"}>{c.label}</span>}
+              {!tiny && <span className={streak === c.id ? "text-site-page/70" : "text-site-muted"}>{c.label}</span>}
               <span className="font-bold tabular-nums">{tiny ? `${c.label.split(" ")[0]} ${c.value}` : c.value}</span>
             </button>
           ))}
         </div>
         {!narrow && (
-          <div className="flex items-center gap-1.5 text-[11.5px] text-nb-label" aria-hidden="true">
+          <div className="flex items-center gap-1.5 text-[11.5px] text-site-faint" aria-hidden="true">
             Less
             {palette.map((c) => (
               <span key={c} className="h-[11px] w-[11px] rounded-[3px]" style={{ background: c }} />

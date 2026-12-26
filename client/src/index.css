@@ -3,47 +3,67 @@
 @tailwind utilities;
 
 /* ============================================================
-   THE NOTEBOOK — one typewriter face on paper. Plan: docs/redesign-plan.md
-   Palette lives in tailwind.config.ts (`nb.*`); Henry's hero keeps its own copy.
+   Two designs over one set of content. Plan: docs/two-themes-plan.md
+   Light is a warm page with serif headlines and a yellow marker; dark is deep space with violet glass.
+   Components read the --site-* tokens; what only one theme has lives in styles/.
    ============================================================ */
 
 @layer base {
   :root {
-    /* shadcn tokens, for the few ui-kit pieces that read them */
-    --background: 37 39% 92%;
-    --foreground: 34 17% 10%;
-    --card: 40 56% 96%;
-    --card-foreground: 34 17% 10%;
-    --popover: 40 56% 96%;
-    --popover-foreground: 34 17% 10%;
-    --primary: 34 17% 10%;
-    --primary-foreground: 37 39% 92%;
-    --secondary: 36 21% 84%;
-    --secondary-foreground: 34 17% 10%;
-    --muted: 36 21% 84%;
-    --muted-foreground: 32 13% 26%;
-    --accent: 36 100% 56%;
-    --accent-foreground: 34 17% 10%;
-    --destructive: 4 62% 44%;
-    --destructive-foreground: 37 39% 92%;
-    --border: 36 21% 75%;
-    --input: 36 21% 75%;
-    --ring: 34 17% 10%;
-    --radius: 0.75rem;
+    color-scheme: light;
+    --site-page: 251 249 243;
+    --site-card: 255 255 255;
+    --site-ink: 51 51 51;
+    --site-muted: 103 101 96;
+    --site-faint: 118 110 98;
+    --site-line: 219 215 205;
+    --site-mark: 247 220 31;
+    --site-accent: 201 82 0;
+    --site-solid: 22 22 22;
+    --site-on-solid: 255 255 255;
+    --site-live: 46 125 80;
+    --site-alert: 180 51 42;
+    --site-font: "Albert Sans Variable", ui-sans-serif, system-ui, sans-serif;
+    --site-display: "Source Serif 4 Variable", ui-serif, Georgia, serif;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --site-page: 3 0 20;
+    --site-card: 15 11 36;
+    --site-ink: 244 240 255;
+    --site-muted: 171 167 190;
+    --site-faint: 150 142 182;
+    --site-line: 38 34 58;
+    --site-mark: 186 156 255;
+    --site-accent: 186 156 255;
+    --site-solid: 244 240 255;
+    --site-on-solid: 12 6 34;
+    --site-live: 112 224 160;
+    --site-alert: 255 140 140;
+    --site-font: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+    --site-display: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   }
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 88px;
     -webkit-text-size-adjust: 100%;
+    background: rgb(var(--site-page));
   }
 
   body {
-    @apply bg-nb-paper font-notebook text-nb-ink antialiased;
+    @apply bg-site-page font-body text-site-ink antialiased;
+    overflow-x: clip;
   }
 
   ::selection {
-    background: rgb(255 174 33 / 0.45);
-    color: #1f1b16;
+    background: rgb(var(--site-mark) / 0.45);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--site-accent));
+    outline-offset: 3px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -57,66 +77,103 @@
 }
 
 @layer components {
-  .notebook {
-    @apply bg-nb-paper font-notebook text-nb-ink antialiased;
-  }
-
-  .nb-page-gutter {
-    padding-inline: 20px;
+  .site-gutter {
+    padding-inline: max(20px, calc((100% - 1200px) / 2));
   }
   @media (min-width: 640px) {
-    .nb-page-gutter { padding-inline: 40px; }
+    .site-gutter { padding-inline: max(40px, calc((100% - 1200px) / 2)); }
   }
-  @media (min-width: 1024px) {
-    /* the text keeps a fixed measure: past 1200px the extra width goes to the margins, not the lines */
-    .nb-page-gutter { padding-inline: max(clamp(48px, 5.9vw, 112px), calc((100% - 1200px) / 2)); }
-  }
-
-  /* type scale shared by every section */
-  .nb-label {
-    @apply text-[clamp(0.8rem,0.75rem+0.2vw,0.95rem)] tracking-[0.08em] text-nb-label uppercase;
-  }
-  .nb-h2 {
-    @apply max-w-[22ch] text-[clamp(1.9rem,0.8rem+3vw,3.8rem)] leading-[1.12] font-bold tracking-[-0.02em];
-  }
-  .nb-body {
-    @apply text-[clamp(0.875rem,0.78rem+0.3vw,1.05rem)] leading-[2.15] text-nb-muted;
-  }
-  .nb-link {
-    @apply font-bold text-nb-ink underline decoration-nb-rule underline-offset-4 transition-colors hover:decoration-nb-ink;
-  }
-  .nb-focus {
-    @apply focus-visible:outline focus-visible:outline-[1.5px] focus-visible:outline-offset-4 focus-visible:outline-nb-ink;
-  }
-  /* a pill that reads like a label on an index card */
-  .nb-chip {
-    @apply inline-flex items-center gap-2 rounded-full border border-nb-rule px-3.5 py-1.5 text-sm text-nb-muted transition-colors hover:border-nb-ink hover:text-nb-ink;
-  }
-  .nb-chip[aria-pressed='true'] {
-    @apply border-nb-ink bg-nb-ink text-nb-paper;
-  }
-  .nb-button {
-    @apply inline-flex items-center gap-2 rounded-full bg-nb-ink px-6 py-3 text-sm font-bold text-nb-paper transition-transform hover:-translate-y-0.5;
-  }
-  .nb-button-ghost {
-    @apply inline-flex items-center gap-2 rounded-full border border-nb-ink px-6 py-3 text-sm font-bold text-nb-ink transition-colors hover:bg-nb-ink hover:text-nb-paper;
+  .site-section {
+    padding-block: clamp(56px, 9vw, 112px);
   }
 
-  /* the same two-layer paper grain as the hero */
-  .nb-sheet {
-    position: relative;
-    isolation: isolate;
+  /* type */
+  .site-h1,
+  .site-h2,
+  .site-h3 {
+    font-family: var(--site-display);
+    text-wrap: balance;
   }
-  .nb-sheet::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    opacity: 0.45;
-    pointer-events: none;
-    background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.29 0 0 0 0 0.2 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.05' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.42 0 0 0 0 0.3 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
-    background-size: 240px 240px, 520px 520px;
+  .site-h1 { @apply text-[clamp(2.5rem,1.35rem+4.4vw,4.25rem)] leading-[1.1]; }
+  .site-h2 { @apply text-[clamp(2rem,1.35rem+2.4vw,3.35rem)] leading-[1.14]; }
+  .site-h3 { @apply text-[clamp(1.35rem,1.15rem+0.8vw,1.75rem)] leading-[1.2]; }
+
+  :root:not([data-theme="dark"]) :is(.site-h1, .site-h2, .site-h3) {
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
+  :root[data-theme="dark"] :is(.site-h1, .site-h2, .site-h3) {
+    font-weight: 500;
+    letter-spacing: -0.025em;
+  }
+  :root[data-theme="dark"] :is(.site-h1, .site-h2) {
+    padding-bottom: 0.1em;
+    background: linear-gradient(#fff 20%, rgb(255 255 255 / 0.66));
+    background-clip: text;
+    color: transparent;
+  }
+  .site-h1 em, .site-h2 em { font-style: italic; }
+  :root[data-theme="dark"] :is(.site-h1, .site-h2) em { font-style: normal; }
+
+  .site-lead { @apply text-[clamp(1.05rem,1rem+0.35vw,1.3rem)] leading-[1.5] text-site-muted; text-wrap: pretty; }
+  .site-body { @apply text-[1.0625rem] leading-[1.7] text-site-muted; text-wrap: pretty; }
+  .site-eyebrow { @apply text-sm font-medium text-site-faint; }
+
+  /* the marker: yellow ink on paper, violet light in space */
+  .site-mark {
+    padding: 0.08em 0.1em;
+    border-radius: 2px;
+    background: linear-gradient(transparent 14%, rgb(var(--site-mark) / 0.6) 14% 90%, transparent 90%);
+    color: #161616;
+    box-decoration-break: clone;
+  }
+  :root[data-theme="dark"] .site-mark {
+    padding: 0;
+    background: linear-gradient(90deg, #e59cff, #ba9cff, #9cb2ff);
+    background-clip: text;
+    color: transparent;
+  }
+
+  .site-link {
+    @apply font-medium text-site-ink underline decoration-site-line decoration-2 underline-offset-4 transition-colors hover:decoration-site-accent;
+  }
+
+  .site-card {
+    @apply rounded-3xl border border-site-line bg-site-card;
+  }
+  :root[data-theme="dark"] .site-card {
+    background: linear-gradient(rgb(186 156 255 / 0.05), rgb(186 156 255 / 0.015)), rgb(var(--site-page));
+    border-color: rgb(255 255 255 / 0.09);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  }
+
+  .site-chip {
+    @apply inline-flex min-h-9 items-center gap-2 rounded-full border border-site-line px-3.5 text-sm text-site-muted transition-colors hover:border-site-faint hover:text-site-ink;
+  }
+  .site-chip[aria-pressed="true"] {
+    @apply border-site-solid bg-site-solid text-site-on-solid;
+  }
+
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap px-5 text-[0.95rem] font-semibold transition-[background,box-shadow,transform] duration-200 active:scale-[0.98] disabled:opacity-60;
+    border-radius: 999px;
+  }
+  .btn-solid { background: #161616; color: #fff; }
+  .btn-solid:hover { background: #333; }
+  .btn-ghost { background: rgb(22 22 22 / 0.07); color: rgb(var(--site-ink)); }
+  .btn-ghost:hover { background: rgb(22 22 22 / 0.12); }
+
+  :root[data-theme="dark"] .btn { border-radius: 10px; font-weight: 500; color: #f4f0ff; }
+  :root[data-theme="dark"] .btn-solid {
+    border: 1px solid rgb(207 184 255 / 0.38);
+    background: linear-gradient(rgb(60 8 126 / 0), rgb(60 8 126 / 0.32)), rgb(113 47 255 / 0.2);
+    box-shadow: inset 0 0 12px rgb(191 151 255 / 0.24);
+  }
+  :root[data-theme="dark"] .btn-solid:hover { box-shadow: inset 0 0 16px rgb(191 151 255 / 0.5); }
+  :root[data-theme="dark"] .btn-ghost {
+    border: 1px solid rgb(243 238 255 / 0.1);
+    background: rgb(147 130 255 / 0.04);
+    box-shadow: inset 0 0 12px rgb(255 255 255 / 0.07);
+  }
+  :root[data-theme="dark"] .btn-ghost:hover { background: rgb(147 130 255 / 0.12); }
 }

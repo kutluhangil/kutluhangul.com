@@ -1,132 +1,137 @@
-// Build with `node --import tsx script/build.ts`, then run from the project root.
+// Build with `npm run build`, then run `node script/check-portfolio-themes.mjs` from the project root.
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { extname, resolve } from "node:path";
 import { chromium } from "playwright";
 
 const origin = "https://portfolio.test";
 const root = resolve("dist/public");
-const mime = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".webm": "video/webm" };
-const browser = await chromium.launch({ headless: true, args: ["--single-process", "--no-zygote"] });
+const mime = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
+const days = Array.from({ length: 52 * 7 }, (_, i) => ({ date: new Date(Date.UTC(2026, 0, i + 1)).toISOString().slice(0, 10), count: i % 9 }));
+const browser = await chromium.launch({ headless: true, args: ["--enable-unsafe-swiftshader"] });
+const errors = [];
 
-try {
-  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-  await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin });
+/** A fresh visitor, with the built site served from disk and every other origin cut off. */
+async function visit(options) {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, ...options });
+  await context.route("**/*", (route) => {
+    const { origin: from, pathname } = new URL(route.request().url());
+    if (from !== origin) return route.abort();
+    if (pathname === "/api/contributions") return route.fulfill({ json: { days } });
+    if (pathname.startsWith("/api/")) return route.fulfill({ status: 503 });
+    let file = resolve(root, `.${pathname}`);
+    if (!extname(file)) file = existsSync(`${file}/index.html`) ? `${file}/index.html` : resolve(root, "index.html");
+    return existsSync(file) ? route.fulfill({ path: file, contentType: mime[extname(file)] }) : route.fulfill({ status: 404 });
+  });
   const page = await context.newPage();
-  page.setDefaultTimeout(9000);
-  const errors = [];
+  page.setDefaultTimeout(12_000);
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.route("**/*", async (route) => {
-    const requested = new URL(route.request().url());
-    if (requested.origin !== origin) return route.abort();
-    if (requested.pathname === "/api/contributions") {
-      const days = Array.from({ length: 52 * 7 }, (_, i) => ({
-        date: new Date(Date.UTC(2026, 0, i + 1)).toISOString().slice(0, 10), count: i % 9,
-      }));
-      return route.fulfill({ json: { days } });
-    }
-    if (requested.pathname.startsWith("/api/")) return route.fulfill({ status: 503 });
-    let file = resolve(root, `.${requested.pathname}`);
-    if (!extname(file) && !existsSync(`${file}/index.html`)) file = resolve(root, "index.html");
-    else if (!extname(file)) file = resolve(file, "index.html");
-    if (!existsSync(file)) return route.fulfill({ status: 404 });
-    const range = route.request().headers().range;
-    if (file.endsWith(".webm") && range) {
-      const bytes = readFileSync(file);
-      const start = Number(range.slice(6).split("-")[0]);
-      return route.fulfill({
-        status: 206,
-        headers: { "Accept-Ranges": "bytes", "Content-Range": `bytes ${start}-${bytes.length - 1}/${bytes.length}` },
-        contentType: "video/webm",
-        body: bytes.subarray(start),
-      });
-    }
-    return route.fulfill({ path: file, contentType: mime[extname(file)] });
-  });
-
-  const light = page.getByRole("button", { name: "Light", exact: true });
-  const orange = page.getByRole("button", { name: "Orange", exact: true });
-  await page.goto(origin, { waitUntil: "domcontentloaded" });
-  await page.getByRole("heading", { name: /I turn ideas into/ }).waitFor();
-  assert.equal(await light.getAttribute("aria-pressed"), "true");
-  assert.equal(await page.evaluate(() => performance.getEntriesByType("resource").some((entry) => entry.name.includes("mainframe.webm"))), false);
-
-  await orange.click();
-  const hero = page.getByRole("region", { name: /Hey there/ });
-  await hero.waitFor();
-  const video = hero.locator("video");
-  await page.mouse.move(128, 315);
-  await page.waitForFunction(() => {
-    const clip = document.querySelector("video");
-    return clip.readyState >= 2 && clip.currentTime < 0.5 && !clip.seeking;
-  });
-  await page.mouse.move(1290, 650);
-  await page.waitForFunction(() => {
-    const clip = document.querySelector("video");
-    return clip.currentTime > 3.4 && !clip.seeking;
-  });
-  assert.ok(await video.evaluate((clip) => clip.paused));
-  const visiblePrompt = page.locator(".mainframe-prompt span[aria-hidden]").last();
-  await page.waitForFunction((element) => element.textContent.endsWith("together?"), await visiblePrompt.elementHandle());
-
-  await hero.getByRole("button", { name: "Copy email" }).click();
-  await page.waitForFunction(() => document.querySelector(".mainframe-hero [role=status]").textContent.length > 0);
-  assert.equal(await hero.getByRole("status").textContent(), "Email copied.");
-  assert.match(await page.evaluate(() => navigator.clipboard.readText()), /^[^@]+@[^@]+$/);
-  await hero.getByRole("button", { name: "Explore my apps" }).click();
-  await page.getByRole("dialog", { name: "Choose an app" }).getByRole("link").nth(1).click();
-  await page.waitForURL("**/#apps");
-  await page.waitForFunction(() => Math.abs(document.getElementById("apps").getBoundingClientRect().top) < 30);
-
-  const deck = page.getByRole("region", { name: "Projects", exact: true });
-  assert.ok(await deck.locator("article").count() > 1);
-  await deck.evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
-  await deck.locator("a").first().waitFor();
-  await deck.evaluate((el) => window.scrollBy({ top: el.offsetHeight, behavior: "instant" }));
-  await deck.locator("article").last().waitFor();
-  await deck.locator("article").first().waitFor({ state: "hidden" });
-  await page.locator("#files a").first().click();
-  await page.waitForURL("**/work/*");
-  assert.equal(await orange.getAttribute("aria-pressed"), "true");
-  await page.reload({ waitUntil: "domcontentloaded" });
-  await page.locator(".portfolio-page").waitFor();
-  assert.equal(await orange.getAttribute("aria-pressed"), "true");
-  assert.equal(await page.locator("html").getAttribute("data-portfolio-theme"), "orange");
-
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(origin, { waitUntil: "domcontentloaded" });
-  await hero.waitFor();
-  await video.waitFor();
-  await page.waitForFunction((element) => element.textContent.endsWith("together?"), await visiblePrompt.elementHandle());
-  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
-  await hero.getByRole("button", { name: "Open navigation" }).click();
-  const mobileMenu = page.getByRole("dialog", { name: "Explore" });
-  await mobileMenu.waitFor();
-  await mobileMenu.getByRole("link", { name: "Apps" }).press("Escape");
-  await mobileMenu.waitFor({ state: "hidden" });
-  await page.waitForFunction(() => document.activeElement?.getAttribute("aria-label") === "Open navigation");
-  await hero.getByRole("button", { name: "Open navigation" }).click();
-  await mobileMenu.getByRole("link", { name: "Contact" }).click();
-  await page.waitForURL("**/#contact");
-  await mobileMenu.waitFor({ state: "hidden" });
-  await page.waitForFunction(() => Math.abs(document.getElementById("contact").getBoundingClientRect().top) < 30);
-
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto(origin, { waitUntil: "domcontentloaded" });
-  await hero.waitFor();
-  await video.waitFor();
-  assert.match(await visiblePrompt.textContent(), /together\?$/);
-  await page.setViewportSize({ width: 320, height: 650 });
-  await page.waitForFunction(() => window.innerWidth === 320 && document.documentElement.scrollWidth === 320);
-  await page.mouse.move(295, 350);
-  assert.equal(await video.getAttribute("src"), null);
-  await light.click();
-  await page.getByRole("heading", { name: /I turn ideas into/ }).waitFor();
-  assert.equal(await page.locator(".mainframe-video").count(), 0);
-  await page.reload({ waitUntil: "domcontentloaded" });
-  assert.equal(await light.getAttribute("aria-pressed"), "true");
-  assert.deepEqual(errors, []);
-  console.log("PASS: Light default, Orange persistence, video seeking, clipboard, app link, project deck, case route, mobile menu and reduced motion");
-} finally {
-  await browser.close();
+  return page;
 }
+
+const theme = (page) => page.evaluate(() => document.documentElement.dataset.theme);
+const near = (page, id) => page.waitForFunction((el) => Math.abs(document.getElementById(el).getBoundingClientRect().top - 88) < 60, id);
+const fits = (page) => page.waitForFunction(() => document.documentElement.scrollWidth === window.innerWidth);
+
+const checks = {
+  async "theme follows the system, then the visitor"() {
+    const page = await visit({ colorScheme: "dark" });
+    await page.goto(origin);
+    assert.equal(await theme(page), "dark");
+    await page.locator(".hero-badge").waitFor();
+    await page.getByRole("button", { name: "Switch to the light theme" }).click();
+    await page.getByText("See what your AI coding tools really use").waitFor();
+    assert.equal(await theme(page), "light");
+    await page.reload();
+    assert.equal(await theme(page), "light");
+    await page.getByRole("button", { name: "Close the news" }).click();
+    await page.reload();
+    await page.locator(".hero").waitFor();
+    assert.equal(await page.locator(".announcement").count(), 0);
+    // the theme that no longer exists falls back to the system's
+    await page.evaluate(() => localStorage.setItem("portfolio-theme", "orange"));
+    await page.reload();
+    assert.equal(await theme(page), "dark");
+  },
+
+  async "desktop apps run in the window, phone apps in the phone"() {
+    const page = await visit();
+    await page.goto(origin);
+    const desktop = page.locator(".device-desktop iframe");
+    const phone = page.locator(".device-phone iframe");
+    await page.locator("#apps").scrollIntoViewIfNeeded();
+    await desktop.waitFor();
+    await phone.waitFor();
+    assert.match(await desktop.getAttribute("src"), /burnrate/);
+    await page.getByRole("tab", { name: "SubSense" }).click();
+    await page.locator('.device-phone iframe[src*="subsense"]').waitFor();
+    assert.match(await desktop.getAttribute("src"), /burnrate/);
+    await page.getByRole("tab", { name: "Pulse" }).click();
+    await page.locator('.device-desktop iframe[src*="pulse"]').waitFor();
+    await page.getByRole("button", { name: "Play the tour" }).waitFor();
+    const screens = page.locator(".apps-screen");
+    await screens.nth(1).click();
+    assert.equal(await screens.nth(1).getAttribute("aria-current"), "true");
+    await page.getByRole("tab", { name: "Pulse" }).press("ArrowRight");
+    assert.equal(await page.getByRole("tab", { name: "Lunula" }).getAttribute("aria-selected"), "true");
+  },
+
+  async "sites, repositories, about and old links"() {
+    const page = await visit();
+    await page.goto(origin);
+    const deck = page.getByRole("region", { name: "Projects", exact: true });
+    await deck.evaluate((el) => window.scrollTo({ top: el.offsetTop + el.offsetHeight, behavior: "instant" }));
+    await deck.locator("article").last().waitFor();
+    assert.equal(await deck.locator("article").count(), 6);
+    await page.getByRole("link", { name: /^All \d+ sites/ }).click();
+    await page.waitForURL("**/work?show=live");
+    assert.equal(await page.getByRole("button", { name: /^Live sites/ }).getAttribute("aria-pressed"), "true");
+    await page.locator('main a[href^="/work/"]').first().click();
+    await page.waitForURL("**/work/*");
+    for (const [from, to] of [["/#files", "/work"], ["/#certificate", "/about"], ["/#notes", "/blog"], ["/workshop", "/work"]]) {
+      await page.goto("about:blank");
+      await page.goto(origin + from);
+      await page.waitForURL(`**${to}`);
+    }
+    await page.goto(`${origin}/about`);
+    await page.locator("main canvas").first().waitFor();
+  },
+
+  async "phone: one device, menu, no sideways scroll"() {
+    for (const colorScheme of ["light", "dark"]) {
+      const page = await visit({ colorScheme, viewport: { width: 390, height: 844 } });
+      await page.goto(origin);
+      await page.locator(".device").waitFor();
+      assert.equal(await page.locator(".device").count(), 1);
+      await fits(page);
+      const menu = page.getByRole("button", { name: "Open menu" });
+      await menu.click();
+      await page.keyboard.press("Escape");
+      await menu.click();
+      await page.locator("#site-nav").getByRole("link", { name: "Contact" }).click();
+      await near(page, "contact");
+      await page.setViewportSize({ width: 320, height: 650 });
+      await fits(page);
+      for (const path of ["/work", "/about", "/blog", "/now", "/uses"]) {
+        await page.goto(origin + path);
+        await page.locator("h1").waitFor();
+        await fits(page);
+      }
+    }
+  },
+
+  async "reduced motion: the tour stands still"() {
+    const page = await visit({ reducedMotion: "reduce", colorScheme: "dark" });
+    await page.goto(origin);
+    await page.locator(".black-hole canvas[data-ready]").first().waitFor({ state: "attached" });
+    await page.locator("#apps").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(7500);
+    assert.equal(await page.locator(".apps-screen").first().getAttribute("aria-current"), "true");
+  },
+};
+
+const results = await Promise.allSettled(Object.values(checks).map((run) => run()));
+await browser.close();
+results.forEach((r, i) => console.log(r.status === "fulfilled" ? "PASS" : "FAIL", Object.keys(checks)[i], r.reason?.message ?? ""));
+assert.deepEqual(errors, []);
+if (results.some((r) => r.status === "rejected")) process.exit(1);

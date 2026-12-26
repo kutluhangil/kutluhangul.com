@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Link } from "wouter";
-import { NotebookPage, PageHead } from "@/components/notebook/NotebookPage";
+import { SitePage, PageHead } from "@/components/site/SitePage";
 
 export default function NotFound() {
   useEffect(() => {
@@ -8,19 +8,19 @@ export default function NotFound() {
   }, []);
 
   return (
-    <NotebookPage>
-      <PageHead label="404" title="This page was torn out.">
-        The address doesn’t lead anywhere any more.{" "}
-        <Link href="/" className="nb-link nb-focus">
-          Back to the first page
+    <SitePage>
+      <PageHead label="404" title="This page doesn’t exist">
+        The address doesn’t lead anywhere.{" "}
+        <Link href="/" className="site-link">
+          Back to the start
         </Link>
         , or open the{" "}
-        <Link href="/#files" className="nb-link nb-focus">
-          case files
+        <Link href="/work" className="site-link">
+          repositories
         </Link>
         .
       </PageHead>
       <div className="pb-[clamp(48px,10svh,120px)]" />
-    </NotebookPage>
+    </SitePage>
   );
 }

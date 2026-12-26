@@ -85,6 +85,8 @@ async function writeSitemap(files: CaseFile[]) {
   const pages = [
     { loc: "/", lastmod: today, priority: "1.0" },
     { loc: "/blog", lastmod: today, priority: "0.6" },
+    { loc: "/work", lastmod: today, priority: "0.8" },
+    { loc: "/about", lastmod: today, priority: "0.8" },
     { loc: "/now", lastmod: today, priority: "0.5" },
     { loc: "/uses", lastmod: today, priority: "0.5" },
     ...files.map((f) => ({ loc: `/work/${f.slug}`, lastmod: f.pushedAt.slice(0, 10), priority: f.url ? "0.7" : "0.5" })),

@@ -10,17 +10,20 @@ export default {
         sm: ".1875rem", /* 3px */
       },
       colors: {
-        // The notebook palette. Henry's hero keeps its own copy inside the component.
-        nb: {
-          paper: "rgb(var(--nb-paper, 241 235 225) / <alpha-value>)",
-          card: "rgb(var(--nb-card, 250 246 238) / <alpha-value>)",
-          ink: "rgb(var(--nb-ink, 31 27 22) / <alpha-value>)",
-          muted: "rgb(var(--nb-muted, 75 67 58) / <alpha-value>)",
-          label: "rgb(var(--nb-label, 162 123 84) / <alpha-value>)",
-          rule: "rgb(var(--nb-rule, 203 193 178) / <alpha-value>)",
-          highlight: "rgb(var(--nb-highlight, 255 174 33) / <alpha-value>)",
-          live: "rgb(var(--nb-live, 90 154 78) / <alpha-value>)",
-          stamp: "rgb(var(--nb-stamp, 180 51 42) / <alpha-value>)",
+        // Both designs share these names; index.css gives them their values.
+        site: {
+          page: "rgb(var(--site-page) / <alpha-value>)",
+          card: "rgb(var(--site-card) / <alpha-value>)",
+          ink: "rgb(var(--site-ink) / <alpha-value>)",
+          muted: "rgb(var(--site-muted) / <alpha-value>)",
+          faint: "rgb(var(--site-faint) / <alpha-value>)",
+          line: "rgb(var(--site-line) / <alpha-value>)",
+          mark: "rgb(var(--site-mark) / <alpha-value>)",
+          accent: "rgb(var(--site-accent) / <alpha-value>)",
+          solid: "rgb(var(--site-solid) / <alpha-value>)",
+          "on-solid": "rgb(var(--site-on-solid) / <alpha-value>)",
+          live: "rgb(var(--site-live) / <alpha-value>)",
+          alert: "rgb(var(--site-alert) / <alpha-value>)",
         },
         // Flat / base colors (regular buttons)
         background: "hsl(var(--background) / <alpha-value>)",
@@ -94,7 +97,8 @@ export default {
         },
       },
       fontFamily: {
-        notebook: ["'Courier Prime'", "'Courier New'", "ui-monospace", "monospace"],
+        body: "var(--site-font)",
+        display: "var(--site-display)",
       },
       keyframes: {
         "accordion-down": {
