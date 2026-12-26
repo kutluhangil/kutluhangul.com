@@ -158,6 +158,7 @@ export const en = {
     top: "Back to top",
     apps: "Apps I made",
     tryHere: "Try it on this page",
+    tryLine: "Telling takes a while,\n*trying* takes a click.",
     presence: (online: number, visits: string) => `${online} reading now · ${visits} visits`,
   },
 

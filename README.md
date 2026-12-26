@@ -56,7 +56,7 @@ A portfolio goes stale the week after it ships. This one reads my GitHub instead
 | **Turkish and English** | English at `/`, Turkish at `/tr`, each with its own title, description and `hreflang`. A Turkish browser starts in Turkish, the TR/EN switch in the header is remembered. Repository texts stay in the language they have on GitHub. |
 | **A headline that falls** | The hero line changes every few seconds. The new one pops in word by word; the words of the old one drop out of it and pile up on the window below, next to the skills. It is real physics (matter-js, loaded after the page): grab a word and throw it. On a phone the pile slides the way the phone is tilted. Both languages have their own lines. |
 | **A year on GitHub** | The contribution calendar as a grid that turns into a 3D skyline, in the colours of each design. |
-| **App dock** | The footer ends with the icon of every app, growing under the pointer. Each opens its store page, or its site, its repository or the copy on the page until it has one. |
+| **App logos** | The footer ends with one sentence and the logo of every app, small and grey until pointed at. Each opens its store page, or its site, its repository or the copy on the page until it has one. |
 | **Black hole and sunset** | The dark hero is a small WebGL shader drawn at 960 × 540 and 30 frames a second, only while it is on screen. The light one is CSS gradients with app notes drifting along a curved `offset-path`. |
 | **Apps** | Eighteen desktop and phone apps, each running as a working copy you can click through. Desktop apps open in the window, phone apps in the phone beside it, and on small screens only the picked one is shown. Burnrate, Perde and Pulse are their own sites' tours, SubSense is the real app built on demo data, the rest are copies drawn from each app's source (ScreenDrop's ripple is its Metal shader ported to WebGL). Chapters play by themselves, a dock of icons jumps to any of them, and a switch flips macOS / Windows / Linux or iOS / Android. |
 | **The deck** | Six live sites, the featured ones first, as full-width cards that stack as you scroll; `/work` has all of them. |
@@ -143,7 +143,7 @@ Environment variable names: `VITE_WEB3FORMS_KEY` (contact form, a public form ke
 ```
 api/                    Vercel functions: projects, repo, presence
 client/src/
-  components/site/      header, footer and every section; Hero, HeroTitle, AppDock, LinkedInSection, BlackHole (WebGL), AppsShowcase, Globe
+  components/site/      header, footer and every section; Hero, HeroTitle, AppLogos, LinkedInSection, BlackHole (WebGL), AppsShowcase, Globe
   components/apps/      Device.tsx (the window and the phone, each running a copy in an iframe)
   components/ui/        scroll-stacking-cards.tsx (deck), contribution-skyline.tsx
   components/theme.tsx  light or dark, saved on the device

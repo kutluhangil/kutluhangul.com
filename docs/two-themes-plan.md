@@ -21,7 +21,7 @@ kara delik ve gün batımı zemini bu repoda çizilir. Dışarıdan görsel bağ
 | 6 | Notlar | liste | liste |
 | 7 | LinkedIn (`#linkedin`) | Elfsight akışı, koyu kartlar | aynı, açık kartlar |
 | 8 | İletişim (`#contact`) | kara delik | gün batımı paneli |
-| 9 | Alt bilgi | dört bağlantı kutusu, mor ufukta uygulama ikonları | aynı, gün batımında ikonlar |
+| 9 | Alt bilgi | dört bağlantı kutusu, bir cümle, soluk uygulama logoları | aynı |
 
 Bütün repolar ana sayfadan `/work` sayfasına taşınır; eski `/#files` bağlantısı oraya gider.
 Sertifika, ekip projeleri ve GitHub etkinliği `/about` sayfasına taşınır.

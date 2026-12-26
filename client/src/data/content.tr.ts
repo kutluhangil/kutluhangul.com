@@ -149,6 +149,7 @@ export const tr: Content = {
     top: "Başa dön",
     apps: "Yaptığım uygulamalar",
     tryHere: "Bu sayfada deneyin",
+    tryLine: "Anlatmak uzun sürer,\n*denemek* bir tık.",
     presence: (online, visits) => `Şu an ${online} kişi okuyor · ${visits} ziyaret`,
   },
 

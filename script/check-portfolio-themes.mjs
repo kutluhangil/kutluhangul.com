@@ -110,13 +110,17 @@ const checks = {
   async "the footer has every app, stores first, and the home page the year on GitHub"() {
     const page = await visit();
     await page.goto(origin);
-    const links = await page.locator(".app-dock a").evaluateAll((all) => all.map((a) => a.href));
+    const links = await page.locator(".app-logos a").evaluateAll((all) => all.map((a) => a.href));
     assert.equal(links.length, 18);
     assert.ok(links.slice(0, 3).every((href) => /play\.google\.com|apps\.apple\.com/.test(href)));
-    for (const src of await page.locator(".app-dock img").evaluateAll((all) => all.map((i) => new URL(i.src).pathname))) assert.ok(existsSync(resolve(root, `.${src}`)), src);
-    assert.equal(await page.locator(".footer-horizon").count(), 0);
+    for (const src of await page.locator(".app-logos img").evaluateAll((all) => all.map((i) => new URL(i.src).pathname))) assert.ok(existsSync(resolve(root, `.${src}`)), src);
+    const logo = page.locator(".app-logos img").nth(4);
+    const look = () => logo.evaluate((el) => getComputedStyle(el).filter);
+    assert.equal(await look(), "grayscale(1)");
+    await logo.hover();
+    await page.waitForFunction((el) => getComputedStyle(el).filter === "none", await logo.elementHandle());
     await page.getByText("A year on GitHub").first().waitFor();
-    await page.locator('.app-dock a[aria-label^="Rainwend"]').click();
+    await page.locator('.app-logos a[aria-label^="Rainwend"]').click();
     await near(page, "apps");
     await page.getByRole("heading", { name: "Rainwend" }).waitFor();
     await page.locator('footer a[href="/#work"]').click();
