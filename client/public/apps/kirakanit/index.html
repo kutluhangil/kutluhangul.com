@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>KiraKanıt · tour</title>
+<link rel="stylesheet" href="/apps/_kit/phone.css">
+<style>
+/* KiraKanıt (SwiftUI and Compose) for the kutluhangul.com tour. Colours from shared/tokens/tokens.json, the sample flat
+   from the app's own demo record. The rooms are drawings; the fingerprints are real SHA-256 sums of what is drawn. */
+@font-face{font-family:SourceSerif;src:url(serif.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--bg:#f4f6f9;--text:#0f1b2d;--muted:#556274;--accent:#1d3b6e;--line:rgba(255,255,255,.9);--tab-bg:rgba(255,255,255,.66);--tab-on:#fff;--font:Inter,system-ui,sans-serif;--soft:#e9eef5;--box:#d6e3ff;--wait:#8a4b00;--rule:#e4e8ee}
+:root[data-os=android]{--bg:#f7f9fc}
+body:before,body:after{content:"";position:absolute;border-radius:50%;filter:blur(50px)}
+body:before{top:-120px;right:-90px;width:300px;height:300px;background:#d6e3ff}
+body:after{top:260px;left:-140px;width:260px;height:260px;background:#e7e2f5}
+.screen{z-index:1}
+h1,h2,.serif{font-family:SourceSerif,Georgia,serif;font-weight:600;letter-spacing:-.015em}
+h1{font-size:32px;line-height:1.15}h2{font-size:20px}
+.eye{font-size:12px;font-weight:600;letter-spacing:.05em;color:var(--muted)}
+.head{display:flex;align-items:center;gap:9px;margin-bottom:14px}.head>div{flex:1}
+.round{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--accent);box-shadow:0 4px 14px rgba(15,27,45,.08)}
+.card{background:#fff;border-radius:26px;padding:18px;margin-bottom:14px;box-shadow:0 8px 26px rgba(15,27,45,.06)}
+.metric{font-size:30px;line-height:1.15;margin:8px 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span,.chips button{padding:7px 12px;border-radius:18px;font-size:13px;font-weight:600;background:var(--soft);color:var(--muted)}
+.chips .on{background:var(--accent);color:#fff}
+.wait{display:flex;align-items:center;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);width:100%;font-size:14px;font-weight:600;color:var(--wait)}
+.wait:before{content:"";width:8px;height:8px;border-radius:50%;background:#c46a00}
+.wait.ok{color:var(--accent)}.wait.ok:before{background:var(--accent)}
+.wait svg{margin-left:auto}
+.bar{display:flex;justify-content:space-between;align-items:center;margin:4px 0 10px}.bar button{font-size:13.5px;font-weight:600;color:var(--accent)}
+.row{display:flex;width:100%;align-items:center;gap:13px;min-height:62px;padding:9px 0;border-bottom:1px solid var(--rule)}.row:last-child{border:0}
+.row .thumb{width:44px;height:44px;border-radius:12px;overflow:hidden;background:var(--soft);flex:none;display:grid;place-items:center;color:var(--muted)}
+.row b{display:block;font-size:15px}.row small{color:var(--muted);font-size:12.5px;display:block}.row em{margin-left:auto;font-style:normal;font-size:13px;font-weight:600;color:var(--accent)}.row em.no{color:var(--wait)}
+.fab{position:absolute;z-index:4;right:20px;bottom:100px;width:60px;height:60px;border-radius:22px;background:var(--accent);color:#fff;display:grid;place-items:center;box-shadow:0 14px 28px rgba(29,59,110,.35);transition:.2s}
+body[data-at=capture] .tabs{opacity:0;pointer-events:none}
+body:not([data-at=report]) .fab{opacity:0;transform:scale(.6);pointer-events:none}
+svg.room{display:block;width:100%;height:100%}
+.cam{padding:0;background:#0b121d;color:#eef2f8}
+.view{position:absolute;inset:0 0 250px}
+.frame{position:absolute;inset:70px 26px 280px;border:2px solid rgba(255,255,255,.75);border-radius:20px}
+.camtop{position:absolute;top:12px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600}
+.camtop span{padding:8px 13px;border-radius:18px;background:rgba(11,18,29,.65)}
+.camtop button{width:44px;height:44px;border-radius:50%;background:rgba(11,18,29,.65);display:grid;place-items:center}
+.pad{position:absolute;inset:auto 0 0;height:262px;padding:18px 22px;background:#0b121d;border-radius:28px 28px 0 0}
+.pad p{color:#9ba8bc;font-size:14px;min-height:40px}
+.dots{display:flex;gap:5px;margin-bottom:14px}.dots i{flex:1;height:4px;border-radius:9px;background:#334766}.dots i.on{background:#9db8ec}
+.shot{width:74px;height:74px;border-radius:50%;border:4px solid #eef2f8;padding:5px;margin:16px auto 12px;display:block}.shot:before{content:"";display:block;height:100%;border-radius:50%;background:#eef2f8;transition:transform .15s}.shot:active:before,.shot.hit:before{transform:scale(.82)}
+.hash{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:#9db8ec;text-align:center;min-height:17px}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.flash.go{animation:flash .35s}@keyframes flash{from{opacity:.9}}
+.cmp{position:relative;height:300px;border-radius:24px;overflow:hidden;margin:12px 0;touch-action:none;cursor:ew-resize}
+.cmp>div{position:absolute;inset:0}.cmp .in{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp:after{content:"";position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 10px rgba(0,0,0,.4)}
+.cmp i{position:absolute;z-index:2;left:var(--x);top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--accent);font-style:normal;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.cmp span{position:absolute;z-index:2;top:12px;padding:5px 10px;border-radius:12px;background:rgba(11,18,29,.72);color:#fff;font-size:12px;font-weight:600}
+.tag{margin-left:auto;flex:none;padding:5px 10px;border-radius:12px;background:var(--box);color:#0b2350;font-size:12px;font-weight:600}.tag.new{background:#ffe6c7;color:var(--wait)}
+.cta{display:block;width:100%;height:52px;border-radius:18px;background:var(--accent);color:#fff;font-weight:600;text-align:center;margin-top:12px}.cta.alt{background:var(--soft);color:var(--accent)}
+.mono{font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);line-height:1.5}
+</style>
+
+<section class="screen on" data-screen="report">
+  <div class="head"><div><p class="eye">MY REPORTS</p><h1>Kadıköy flat</h1></div><button class="round" data-toast="A new property starts a new report" aria-label="Add property"><i data-i="plus"></i></button><button class="round" data-approve aria-label="Send for approval"><i data-i="people"></i></button></div>
+  <div class="card"><p class="eye">KADIKÖY FLAT · MOVE-IN REPORT</p><p class="serif metric" data-metric></p><div class="chips" data-chips></div><button class="wait" data-approve data-status>Awaiting landlord approval</button></div>
+  <div class="bar"><h2>Rooms</h2><button data-toast="Pantry, terrace, storage: any room you name">+ Add room</button></div>
+  <div class="card" style="padding:4px 18px" data-rooms></div>
+</section>
+
+<section class="screen cam" data-screen="capture" data-tab="rooms">
+  <div class="view" data-view></div><div class="frame"></div><div class="flash"></div>
+  <div class="camtop"><span data-step></span><button data-go="report" aria-label="Close the camera"><i data-i="x"></i></button></div>
+  <div class="pad"><div class="dots" data-dots></div><b data-title></b><p data-guide></p><button class="shot" aria-label="Take photo"></button><div class="hash" data-hash></div></div>
+</section>
+
+<section class="screen" data-screen="rooms"><h1 style="margin-bottom:14px">Rooms</h1><div class="card" style="padding:4px 18px" data-rooms></div></section>
+
+<section class="screen" data-screen="compare">
+  <p class="eye">COMPARE · KITCHEN</p><h1>Counter, left corner</h1>
+  <div class="cmp" style="--x:50%"><div data-out></div><div class="in" data-in></div><span style="left:12px">Move-in</span><span style="right:12px">Move-out</span><i>‹›</i></div>
+  <div class="card"><h2 style="margin-bottom:4px">Damage list</h2>
+    <div class="row"><span><b>Fine scratch, left corner</b><small>Recorded on the first day</small></span><span class="tag">Existed at move-in</span></div>
+    <div class="row"><span><b>Burn mark by the stove</b><small>Not in the move-in photos</small></span><span class="tag new">New</span></div></div>
+  <p class="note">Each photo's SHA-256 fingerprint and server timestamp are written to the report. Both approvals appear on the final PDF page.</p>
+</section>
+
+<section class="screen" data-screen="settings"><h1 style="margin-bottom:14px">Settings</h1>
+  <div class="card" style="padding:4px 18px"><button class="row" data-pdf><i data-i="doc"></i><span><b>Export PDF report</b><small>Photos, fingerprints and both approvals</small></span></button><div class="row"><i data-i="shield"></i><span><b>Storage</b><small>On the device first, cloud in Frankfurt if you want it</small></span></div><div class="row"><i data-i="clock"></i><span><b>Data retention</b><small>Ask 3 years after move-out</small></span></div></div>
+  <p class="note">KiraKanıt does not issue a legal deed; it creates a timestamped, tamper-evident record. This record is not legal advice.</p></section>
+
+<button class="fab" data-capture="Bathroom" aria-label="Capture room"><i data-i="camera" data-size="26"></i></button>
+<nav class="tabs"><button class="on" data-go="report"><i data-i="doc"></i>Report</button><button data-go="rooms"><i data-i="home"></i>Rooms</button><button data-go="compare"><i data-i="compare"></i>Compare</button><button data-go="settings"><i data-i="gear"></i>Settings</button></nav>
+
+<div class="sheet" data-sheet="approve" style="--sheet:#fff"><h2>Two signatures, one record</h2><p class="note" style="margin:6px 0 14px">The other side opens a link in the browser, no app needed, and confirms with a one-time e-mail code or adds an objection.</p>
+  <p class="eye">MANIFEST SHA-256</p><p class="mono" data-manifest></p><p class="note" data-lock style="margin-top:10px"></p>
+  <button class="cta" data-sign>Approve as the landlord</button><button class="cta alt" data-close>Close</button></div>
+<div class="sheet" data-sheet="pdf" style="--sheet:#fff"><h2>Move-in report.pdf</h2><div style="border:1px solid var(--rule);border-radius:8px;padding:18px;margin:14px 0"><p class="serif" style="font-size:17px">Kadıköy flat · Move-in report</p><p class="note">9 areas · version 1</p><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:12px 0" data-pages></div><p class="mono" data-manifest></p></div><button class="cta" data-close>Done</button></div>
+
+<script src="/apps/_kit/tour.js"></script>
+<script src="/apps/_kit/phone.js"></script>
+<script>
+var STEPS = [['Wide angle', 'Take the whole room in one frame from the doorway.'], ['Walls', 'Get the paint, the plaster and the sockets in focus.'], ['Floor', 'Show the parquet, the tiles and the skirting.'], ['Ceiling', 'Damp, blistered paint and light fittings.'], ['Doors and windows', 'Locks, handles, glass and seals.']];
+var ROOMS = [['Living room', 14, 2, '#dfe6ee'], ['Kitchen', 11, 1, '#efe6d8'], ['Bathroom', 0, 0, '#d9e8ea'], ['Bedroom 1', 6, 0, '#e8e2ee'], ['Bedroom 2', 5, 0, '#e4eadf'], ['Balcony', 4, 0, '#dbe7f2'], ['Hallway', 4, 0, '#eee5df'], ['WC', 3, 0, '#e2e8e8'], ['Meters', 0, 0, '#e6e6e6']];
+var room = 2, step = 0, signed = false;
+
+/* one drawn room; the camera moves over it from step to step */
+function draw(i, box) {
+  var c = ROOMS[i][3];
+  return '<svg class="room" viewBox="' + (box || '0 0 390 540') + '" preserveAspectRatio="xMidYMid slice"><rect width="390" height="540" fill="' + c + '"/><path d="M0 0h390l-70 70H70z" fill="#fff" opacity=".55"/><path d="M0 540h390l-70-150H70z" fill="#b99b78"/><path d="M95 390L38 540M195 390v150M295 390l57 150M52 430h286M26 480h338" stroke="#9c7f5e" stroke-width="2"/><path d="M0 0l70 70v320L0 540zM390 0l-70 70v320l70 150z" fill="#0f1b2d" opacity=".07"/>' +
+    (i === 2 || i === 7 ? '<path d="M70 230h250M70 270h250M70 310h250M70 350h250M110 190v200M150 190v200M190 190v200M230 190v200M270 190v200" stroke="#fff" opacity=".7"/><rect x="92" y="320" width="150" height="70" rx="26" fill="#fff"/><rect x="262" y="180" width="44" height="60" rx="6" fill="#bcd3dc"/><path d="M262 320h50v14h-50zM282 334h10v56h-10z" fill="#fff"/>'
+      : i === 8 ? '<rect x="110" y="170" width="70" height="100" rx="8" fill="#fff"/><rect x="210" y="170" width="70" height="100" rx="8" fill="#fff"/><path d="M122 190h46v18h-46zM222 190h46v18h-46z" fill="#0f1b2d"/>'
+      : '<rect x="125" y="130" width="140" height="130" rx="4" fill="#a9c8e6"/><path d="M125 130h140v130H125zM195 130v130M125 195h140" fill="none" stroke="#fff" stroke-width="7"/><rect x="92" y="318" width="150" height="58" rx="12" fill="#1d3b6e" opacity=".75"/><path d="M285 390V250a14 14 0 0 1 28 0v140z" fill="#8c6a48" opacity=".7"/>') + '</svg>';
+}
+function counter(burn) {
+  return '<svg class="room" viewBox="0 0 350 300" preserveAspectRatio="xMidYMid slice"><rect width="350" height="300" fill="#efe6d8"/><path d="M0 40h350M0 80h350M0 120h350M50 0v150M120 0v150M190 0v150M260 0v150" stroke="#fff" stroke-width="3"/><rect y="150" width="350" height="34" fill="#cfc4b2"/><rect y="184" width="350" height="116" fill="#fff"/><path d="M116 184v116M234 184v116" stroke="#d8dde4" stroke-width="3"/><rect x="215" y="136" width="110" height="15" rx="4" fill="#26313f"/><path d="M226 134h34M280 134h34" stroke="#0f1b2d" stroke-width="5" stroke-linecap="round"/><path d="M28 160l34 11 12-3" stroke="#8d8069" stroke-width="2" fill="none"/><circle cx="50" cy="166" r="27" fill="none" stroke="#c46a00" stroke-width="3" stroke-dasharray="6 5"/>' +
+    (burn ? '<ellipse cx="186" cy="166" rx="17" ry="8" fill="#4a2f1b"/><ellipse cx="186" cy="166" rx="25" ry="12" fill="#4a2f1b" opacity=".3"/><circle cx="186" cy="166" r="31" fill="none" stroke="#c40c0c" stroke-width="3"/>' : '') + '</svg>';
+}
+async function sha(text) {
+  var sum = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(sum)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+}
+function list() {
+  var done = ROOMS.filter(function (r) { return r[1]; }).length;
+  $('[data-metric]').textContent = done + ' of 9 areas captured';
+  $('[data-chips]').innerHTML = ROOMS.map(function (r) { return '<span class="' + (r[1] ? 'on' : '') + '">' + r[0] + '</span>'; }).join('');
+  $$('[data-rooms]').forEach(function (box) {
+    box.innerHTML = ROOMS.map(function (r, i) {
+      var meters = i === 8, sub = meters ? 'Electric, water, gas' : r[1] ? r[1] + ' photos' + (r[2] ? ' · ' + r[2] + ' damage note' + (r[2] > 1 ? 's' : '') : '') : 'Not captured yet';
+      return '<button class="row" data-capture="' + r[0] + '"><span class="thumb">' + (r[1] ? draw(i) : icon('camera', 20)) + '</span><span><b>' + r[0] + '</b><small>' + sub + '</small></span><em class="' + (r[1] ? '' : 'no') + '">' + (!r[1] ? 'Missing' : r[2] ? r[2] + ' note' + (r[2] > 1 ? 's' : '') : 'Done') + '</em></button>';
+    }).join('');
+  });
+  sha(JSON.stringify(ROOMS)).then(function (h) { $$('[data-manifest]').forEach(function (m) { m.textContent = h; }); });
+}
+function status() {
+  $('[data-status]').innerHTML = (signed ? 'Approved by both parties · Locked' : 'Awaiting landlord approval') + icon('next', 16);
+  $('[data-status]').classList.toggle('ok', signed);
+  $('[data-lock]').textContent = signed ? 'Locked. A change now opens version 2; version 1 stays as it is.' : 'Until both sides approve, the report stays open.';
+  $('[data-sign]').hidden = signed;
+}
+var BOX = ['0 0 390 540', '60 90 220 305', '30 376 240 150', '40 0 310 200', '110 110 200 280'];
+function camera() {
+  $('[data-view]').innerHTML = draw(room, BOX[step]);
+  $('[data-step]').textContent = ROOMS[room][0] + ' · ' + (step + 1) + '/5';
+  $('[data-title]').textContent = STEPS[step][0]; $('[data-guide]').textContent = STEPS[step][1];
+  $('[data-dots]').innerHTML = STEPS.map(function (s, i) { return '<i class="' + (i <= step ? 'on' : '') + '"></i>'; }).join('');
+}
+function openCamera(name) { room = ROOMS.findIndex(function (r) { return r[0] === name; }); step = 0; $('[data-hash]').textContent = ''; camera(); show('capture'); }
+async function shoot() {
+  var f = $('.flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
+  $('[data-hash]').textContent = 'SHA-256 #' + (await sha($('[data-view]').innerHTML + Date.now())).slice(0, 16);
+  ROOMS[room][1]++; signed = false; list(); status();
+  if (step === 4) { toast(ROOMS[room][0] + ' captured'); setTimeout(function () { if (document.body.dataset.at === 'capture') show('report'); }, 1200); return; }
+  step++; setTimeout(camera, 350);
+}
+on('[data-capture]', function (b) { openCamera(b.dataset.capture); });
+on('.shot', shoot);
+on('[data-approve]', function () { openSheet('approve'); });
+on('[data-pdf]', function () { openSheet('pdf'); });
+on('[data-sign]', function () { signed = true; status(); toast('Both sides approved. Locked.'); });
+
+var cmp = $('.cmp');
+function split(p) { cmp.style.setProperty('--x', Math.max(4, Math.min(96, p)) + '%'); }
+function drag(e) { var r = cmp.getBoundingClientRect(); split((e.clientX - r.left) / r.width * 100); }
+cmp.addEventListener('pointerdown', function (e) { run++; cmp.setPointerCapture(e.pointerId); drag(e); });
+cmp.addEventListener('pointermove', function (e) { if (e.buttons) drag(e); });
+$('[data-in]').innerHTML = counter(false); $('[data-out]').innerHTML = counter(true);
+$('[data-pages]').innerHTML = [0, 1, 3].map(function (i) { return '<div style="height:76px;border-radius:5px;overflow:hidden">' + draw(i) + '</div>'; }).join('');
+
+var run = 0;
+function later(ms, f) { var id = run; setTimeout(function () { if (id === run) f(); }, ms); }
+function reset() { run++; closeSheet(); ROOMS[2][1] = 0; signed = false; list(); status(); }
+reset(); document.body.dataset.at = 'report';
+tour({
+  os: function (os) { document.documentElement.dataset.os = os; },
+  chapters: {
+    report: function () { reset(); show('report'); },
+    capture: function (auto) { reset(); openCamera('Bathroom'); if (auto) [900, 2200, 3500].forEach(function (t) { later(t, function () { var b = $('.shot'); b.classList.add('hit'); setTimeout(function () { b.classList.remove('hit'); }, 180); shoot(); }); }); },
+    compare: function (auto) { reset(); show('compare'); split(50); if (auto) for (var i = 0; i < 60; i++) (function (k) { later(700 + k * 45, function () { split(50 + Math.sin(k / 59 * Math.PI * 2) * 38); }); })(i); },
+    approve: function (auto) { reset(); show('report'); openSheet('approve'); if (auto) later(2300, function () { signed = true; status(); }); }
+  }
+});
+</script>

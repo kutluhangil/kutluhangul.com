@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hafızamda · tour</title>
+<link rel="stylesheet" href="/apps/_kit/phone.css">
+<style>
+/* Hafızamda (Flutter) for the kutluhangul.com tour, in Turkish like the app. Cards, wallpaper and badges are the app's own;
+   the next date after each answer comes from FSRS with the default weights. */
+@font-face{font-family:Instrument;src:url(serif.woff2) format("woff2");font-display:swap}
+:root{--bg:#f3f6f9;--text:#0d1523;--muted:#5a6678;--accent:#1e6bf5;--line:rgba(255,255,255,.9);--tab-bg:rgba(255,255,255,.74);--tab-on:#e3e8f0;--font:Inter,system-ui,sans-serif;--card:rgba(255,255,255,.9);--rule:#dfe5ec;--lime:#d4ff00}
+body{background:#f3f6f9 url(wallpaper.webp) center bottom/cover}
+body:before{content:"";position:absolute;inset:0;background:linear-gradient(#f3f6f9 6%,rgba(243,246,249,.6) 40%,rgba(243,246,249,.45))}
+.screen{z-index:1}
+h1{font-size:33px;font-weight:700;letter-spacing:-.03em}.sub{color:var(--muted);font-size:14px;font-weight:600}
+.head{display:flex;justify-content:space-between;align-items:center;margin:4px 0 14px}
+.pill{display:flex;align-items:center;gap:7px;height:42px;padding:0 15px;border-radius:21px;background:#fff;font-weight:700;box-shadow:0 8px 20px rgba(30,50,90,.09)}.pill svg{color:#f26a1b}
+.card{background:var(--card);border-radius:28px;padding:18px;margin-bottom:14px;box-shadow:0 12px 30px rgba(30,50,90,.08)}
+.week{display:flex;justify-content:space-between;text-align:center;font-size:12.500px;font-weight:700;color:var(--muted)}.week i{display:grid;place-items:center;width:33px;height:33px;margin-top:6px;border-radius:50%;background:#1d1a18;border:2.500px solid #c79a3a}.week i svg{width:22px}.week .now{color:var(--accent)}.week .now i{background:none;border-color:#dfe5ec;border-top-color:#c79a3a;border-right-color:#c79a3a}.week .no i{background:none;border-color:#dfe5ec}
+.gauge{position:relative;width:250px;height:226px;margin:10px auto 0}.gauge>svg{position:absolute;inset:0}.gauge b{position:absolute;left:0;right:0;top:66px;text-align:center;font:400 56px/1 Instrument,serif;color:#ecd28c}
+.hero{position:relative;display:block;width:100%;height:58px;border-radius:20px;background:var(--lime);font-weight:700;font-size:17px;text-align:center;margin:6px 0 20px;transition:transform .15s}.hero:active{transform:translateY(3px)}
+.hero:before,.hero:after{content:"";position:absolute;inset:0;border-radius:20px;z-index:-1}.hero:before{background:#5a12d6;transform:rotate(-1.300deg) translateY(4px)}.hero:after{background:#58d68d;transform:rotate(1deg) translateY(4px)}
+.wrap{position:relative;isolation:isolate}
+.line{display:flex;align-items:center;gap:14px}.line img{width:54px}.line b{display:block;font-size:17px}.line small{color:var(--muted);font-size:13.500px}
+.study{padding-bottom:30px}.study .head{gap:14px}.x{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(30,50,90,.1)}
+.prog{flex:1;height:6px;border-radius:9px;background:#d9dfe7;overflow:hidden}.prog i{display:block;height:100%;border-radius:9px;background:var(--accent);transition:width .4s}
+.deck{position:relative;height:486px;touch-action:pan-y;cursor:grab}
+.deck:before{content:"";position:absolute;inset:14px 14px -12px;border-radius:34px;background:rgba(255,255,255,.75);box-shadow:0 12px 30px rgba(30,50,90,.08)}
+.flash{position:absolute;inset:0;border-radius:34px;background:#fbfcfe;box-shadow:0 16px 40px rgba(30,50,90,.12);padding:28px;display:flex;flex-direction:column;justify-content:center;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.flash.drag{transition:none}.flash.front{align-items:center;text-align:center;gap:7px}
+.flash h2{font-size:43px;letter-spacing:-.035em;line-height:1.1}.flash .m{font-size:29px;font-weight:700;letter-spacing:-.025em;line-height:1.2;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--rule)}
+.flash .q{font-size:19px;font-weight:600;line-height:1.35}.flash p{color:var(--muted);line-height:1.4;margin-top:6px}.flash dl{display:grid;grid-template-columns:92px 1fr;gap:7px;border-top:1px solid var(--rule);padding-top:17px;margin-top:17px}.flash dt{color:var(--muted)}.flash dd{font-weight:600}
+.say{width:58px;height:58px;border-radius:50%;background:#e1ebfe;color:var(--accent);display:grid;place-items:center;margin-top:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}.two button{height:56px;border-radius:28px;background:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 8px 20px rgba(30,50,90,.1)}
+.stat{border-radius:26px;color:#fff;padding:17px;position:relative;overflow:hidden}.stat small{opacity:.8}.stat .n{font-size:35px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.bars{display:flex;gap:5px;align-items:flex-end;height:64px;margin:12px 0 4px}.bars i{flex:1;border-radius:6px;background:#f1a05d}.bars i:last-child{background:#fff}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:12px}.badges .card{text-align:center;margin:0;padding:16px 10px}.badges img{width:98px;display:block;margin:0 auto 6px}.badges small{display:block;color:var(--muted);font-size:13px;margin:3px 0 9px}.badges span{font-size:12px;font-weight:700;color:var(--accent);background:#e1ebfe;border-radius:12px;padding:4px 10px}.badges .off{opacity:.45;filter:grayscale(1)}
+.fall{position:relative;height:216px;overflow:hidden;margin:-18px -18px 14px;border-radius:28px 28px 0 0;background:radial-gradient(circle at 30% 10%,#e8ddfb,#f7f8fb 70%)}
+.fall span{position:absolute;padding:6px 13px;border-radius:12px;font-weight:700;font-size:15px;color:#fff;touch-action:none;cursor:grab;will-change:transform;left:0;top:0;box-shadow:0 3px 8px rgba(30,50,90,.12)}
+body[data-at=study] .tabs,body[data-at=quiz] .tabs{opacity:0;pointer-events:none}
+.gap{display:inline-block;width:92px;border-bottom:3px solid var(--accent);height:20px}.gap.full{width:auto;height:auto;color:var(--accent)}
+.opt{display:flex;justify-content:space-between;width:100%;padding:17px 18px;border-top:1px solid var(--rule);font-size:17px;font-weight:600}.opt:first-child{border:0}.opt.good{color:#128a4b}.opt.bad{color:#c8330b}
+</style>
+
+<section class="screen on" data-screen="today">
+  <div class="head"><div><p class="sub">Cumartesi</p><h1>Bugün</h1></div><span class="pill"><i data-i="flame"></i>11</span></div>
+  <div class="card"><div class="week" data-week></div><div class="gauge"><svg viewBox="0 0 250 226" data-dial></svg><b data-left></b></div><p style="text-align:center;font-weight:600;color:var(--muted)">30 kelimeden</p></div>
+  <div class="wrap"><button class="hero" data-study>Devam Et</button></div>
+  <button class="card line" style="width:100%" data-go="badges"><img src="hundred_words.webp" alt=""><span><b>7 / 12 Başarım</b><small>Çalıştıkça yeni rozetler açılır.</small></span></button>
+  <button class="card line" style="width:100%" data-quiz><i data-i="pen" data-size="28"></i><span><b>Boşluk doldurma</b><small>YDS 7 Mart 2027</small></span></button>
+</section>
+
+<section class="screen study" data-screen="study" data-tab="today">
+  <div class="head"><button class="x" data-go="today" aria-label="Kapat"><i data-i="x"></i></button><div class="prog"><i data-prog></i></div><b data-count style="color:var(--muted);font-size:14px"></b></div>
+  <div class="deck" data-deck></div><div data-actions class="wrap"></div>
+</section>
+
+<section class="screen study" data-screen="quiz" data-tab="today">
+  <div class="head"><button class="x" data-go="today" aria-label="Kapat"><i data-i="x"></i></button><div class="prog"><i style="width:10%"></i></div><b style="color:var(--muted);font-size:14px">1 / 10</b></div>
+  <div class="card" style="padding:24px;margin-top:30px"><p class="sub">Boşluğa hangisi gelir?</p><p style="font-size:23px;font-weight:600;line-height:1.45;margin:10px 0 8px">Many of these problems <span class="gap"></span> poor planning.</p><p style="color:var(--muted)">Bu sorunların çoğu kötü planlamadan kaynaklanıyor.</p></div>
+  <div class="card" style="padding:0"><button class="opt" data-opt>dazzle</button><button class="opt" data-opt>indicate</button><button class="opt" data-opt="1">stem from</button></div>
+</section>
+
+<section class="screen" data-screen="stats"><h1 style="margin-bottom:14px">Özet</h1>
+  <div class="stat" style="background:linear-gradient(200deg,#2f74dc,#0b2160);margin-bottom:14px;text-align:center"><b style="float:left;font-size:14px">Şu an neredesin</b><svg viewBox="0 0 300 160" style="display:block;clear:both"><path d="M25 150a125 125 0 0 1 250 0" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="11" stroke-linecap="round"/><path d="M25 150a125 125 0 0 1 2-20" fill="none" stroke="#8fd0ff" stroke-width="11" stroke-linecap="round"/><circle cx="27" cy="130" r="10" fill="#fff"/></svg><div style="margin-top:-92px"><small>YDS</small><div class="n" style="font-size:46px">%3</div><small>116 / 3.412 kelime</small></div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:20px"><span><b>0</b><br><small>kalıcı</small></span><span><b>3.296</b><br><small>kaldı</small></span><span><b>3</b><br><small>seviye</small></span></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="stat" style="background:linear-gradient(200deg,#d1571f,#5a1f08)"><b style="font-size:14px">Son 7 gün</b><div><span class="n">198</span> <small>kelime</small></div><div class="bars"><i style="height:90%"></i><i style="height:90%"></i><i style="height:90%"></i><i style="height:90%"></i><i style="height:90%"></i><i style="height:90%"></i><i style="height:54%"></i></div><small>+48 önceki haftadan</small></div>
+  <div class="stat" style="background:linear-gradient(200deg,#2b9a6c,#0c4630)"><b style="font-size:14px">Hatırlama</b><div class="n">%81</div><small>Son 7 günde bildiğin kartlar</small><svg viewBox="0 0 160 70" style="position:absolute;left:0;bottom:0;width:100%"><path d="M0 30q50-18 90-6t70-8v54H0z" fill="rgba(255,255,255,.2)"/><circle cx="128" cy="20" r="5" fill="#fff"/></svg></div></div>
+</section>
+
+<section class="screen" data-screen="badges" data-tab="profile"><div class="head" style="justify-content:flex-start;gap:14px"><button class="x" data-go="today" aria-label="Geri"><i data-i="back"></i></button><h1>Başarımlar</h1></div><div class="badges" data-badges></div></section>
+
+<section class="screen" data-screen="profile"><h1 style="margin-bottom:14px">Profil</h1><div class="card"><div class="fall" data-fall></div><b style="font-size:26px;letter-spacing:-.02em">Deniz</b><p style="color:var(--muted)">Seviye 3 · Kâşif</p><div style="display:flex;justify-content:space-between;font-size:13px;margin:16px 0 7px"><b>4.396 XP</b><span style="color:var(--muted)">Sonraki için 104 XP kaldı</span></div><div class="prog"><i style="width:94%"></i></div></div>
+  <button class="card line" style="width:100%" data-go="badges"><img src="daily_goal.webp" alt=""><span><b>Başarımlar</b><small>7 / 12 kilidi açıldı</small></span></button></section>
+
+<nav class="tabs"><button class="on" data-go="today"><i data-i="home"></i>Bugün</button><button data-study><i data-i="cards"></i>Kartlar</button><button data-go="stats"><i data-i="bars"></i>Özet</button><button data-go="profile"><i data-i="user"></i>Profil</button></nav>
+
+<script src="/apps/_kit/tour.js"></script>
+<script src="/apps/_kit/phone.js"></script>
+<script src="words.js"></script>
+<script>
+var LOTUS = '<svg viewBox="0 0 60 40"><path d="M30 38C14 38 5 30 2 21c9-1 15 2 19 7C17 19 18 10 22 6c5 4 7 9 8 14 1-5 3-10 8-14 4 4 5 13 1 22 4-5 10-8 19-7-3 9-12 17-28 17z" fill="#e59bb4"/><path d="M30 38c-6-6-8-22 0-34 8 12 6 28 0 34z" fill="#fbdce6"/><path d="M30 38C22 36 14 29 13 17c8 3 14 11 17 21zM30 38c8-2 16-9 17-21-8 3-14 11-17 21z" fill="#f3bfd0"/></svg>';
+var done = 12, seen = 0, open = false, run = 0;
+function dial() {
+  var out = '', part = done / 30, i, a;
+  for (i = 0; i <= 90; i++) { a = (-220 + i * 260 / 90) * Math.PI / 180; var r = 96 + Math.sin(i * 7) * 2; out += '<path d="M' + (125 + r * Math.cos(a)) + ' ' + (122 + r * Math.sin(a)) + 'L' + (125 + 118 * Math.cos(a)) + ' ' + (122 + 118 * Math.sin(a)) + '" stroke="' + (i / 90 <= part ? ['#c79a3a', '#a97b22', '#dcb65a'][i % 3] : '#e9ecf0') + '" stroke-width="8"/>'; }
+  $('[data-dial]').innerHTML = out + '<circle cx="125" cy="122" r="84" fill="#1d1a18"/><g transform="translate(83 126) scale(1.4)">' + LOTUS.replace(/<\/?svg[^>]*>/g, '') + '</g>';
+  $('[data-left]').textContent = 30 - done;
+}
+$('[data-week]').innerHTML = ['P', 'S', 'Ç', 'P', 'C', 'C', 'P'].map(function (d, i) { return '<span class="' + (i === 5 ? 'now' : i > 5 ? 'no' : '') + '">' + d + '<i>' + (i < 5 ? LOTUS : '') + '</i></span>'; }).join('');
+
+/* FSRS asks again when recall drops to 90%, and that is what stability means: the first interval is the first stability */
+function nextDay(knew) { return Math.max(1, Math.round(knew ? 2.3065 : .212)); }
+function card() {
+  var w = WORDS[seen % WORDS.length];
+  $('[data-prog]').style.width = done / 30 * 100 + '%'; $('[data-count]').textContent = done + ' / 30';
+  $('[data-deck]').innerHTML = open
+    ? '<div class="flash"><p style="font-weight:700;margin:0">' + w[0] + '</p><div class="m">' + w[3] + '</div><div class="q">' + w[4] + '</div><p>' + w[5] + '</p><dl><dt>Eş anlamlı</dt><dd>' + w[6].join(', ') + '</dd>' + (w[7].length ? '<dt>Zıt anlamlı</dt><dd>' + w[7].join(', ') + '</dd>' : '') + '</dl></div>'
+    : '<div class="flash front"><p>' + w[1] + '</p><h2>' + w[0] + '</h2><p style="font-size:18px">' + w[2] + '</p><button class="say" data-say aria-label="Dinle">' + icon('speaker', 26) + '</button></div>';
+  $('[data-actions]').innerHTML = open ? '<div class="two"><button data-knew="0"><span style="color:#c8330b">' + icon('x') + '</span>Bilmiyorum</button><button data-knew="1"><span style="color:var(--accent)">' + icon('check') + '</span>Biliyorum</button></div>' : '<button class="hero" style="margin-top:30px" data-flip>Anlamını Göster</button>';
+}
+function answer(knew) {
+  var f = $('.flash'), d = nextDay(knew); f.classList.remove('drag');
+  f.style.transform = 'translateX(' + (knew ? 440 : -440) + 'px) rotate(' + (knew ? 14 : -14) + 'deg)'; f.style.opacity = 0;
+  toast(knew ? 'Tekrar ' + d + ' gün sonra' : 'Yarın tekrar sorulacak');
+  setTimeout(function () { seen++; done = Math.min(30, done + 1); open = false; dial(); card(); }, 280);
+}
+function study() { run++; open = false; card(); show('study'); }
+var drag = null;
+$('[data-deck]').addEventListener('pointerdown', function (e) { if (!open || e.target.closest('button')) return; drag = e.clientX; this.setPointerCapture(e.pointerId); $('.flash').classList.add('drag'); });
+$('[data-deck]').addEventListener('pointermove', function (e) { if (drag === null) return; var x = e.clientX - drag; $('.flash').style.transform = 'translateX(' + x + 'px) rotate(' + x / 22 + 'deg)'; });
+$('[data-deck]').addEventListener('pointerup', function (e) { if (drag === null) return; var x = e.clientX - drag; drag = null; if (Math.abs(x) > 80) answer(x > 0); else { $('.flash').classList.remove('drag'); $('.flash').style.transform = ''; } });
+function speak() { if (!window.speechSynthesis) return; var u = new SpeechSynthesisUtterance(WORDS[seen % WORDS.length][0]); u.lang = 'en-GB'; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+function pick(b) { $$('[data-opt]').forEach(function (o) { o.classList.remove('good', 'bad'); }); var ok = b.dataset.opt === '1'; b.classList.add(ok ? 'good' : 'bad'); if (ok) { $('.gap').textContent = 'stem from'; $('.gap').classList.add('full'); toast('Doğru · +10 XP'); } }
+function quiz() { run++; $('.gap').textContent = ''; $('.gap').classList.remove('full'); $$('[data-opt]').forEach(function (o) { o.classList.remove('good', 'bad'); }); show('quiz'); }
+$('[data-badges]').innerHTML = [['first_word', 'İlk Adım', 'İlk kelimeni çalıştın.', 25], ['ten_words', 'Isınma Turu', '10 farklı kelime çalıştın.', 50], ['hundred_words', 'Kelime Avcısı', '100 farklı kelimeye ulaştın.', 150], ['daily_goal', 'Günlük Zafer', 'İlk günlük hedefini tamamladın.', 75], ['streak_3', 'Kıvılcım', '3 gün üst üste.', 60], ['streak_7', 'Yedi Gün', '7 gün üst üste.', 120]].map(function (b) { return '<div class="card"><img src="' + b[0] + '.webp" alt=""><b>' + b[1] + '</b><small>' + b[2] + '</small><span>Açıldı · +' + b[3] + ' XP</span></div>'; }).join('');
+
+/* the words you know fall into the profile card; throw them around */
+var FALL = ['dramatic', 'ensure', 'massive', 'vulnerable', 'attain', 'rely', 'eager', 'exception', 'tend', 'issue', 'examine', 'conduct', 'amid'], PAINT = ['#d9420f', '#fff', '#d9420f', '#d9420f', '#fff', '#1e6bf5', '#5a12d6', '#58d68d', '#58d68d', '#d9420f', '#d4ff00', '#fff', '#fff'], bodies = [], held;
+function fall() {
+  var box = $('[data-fall]');
+  box.innerHTML = FALL.map(function (w, i) { return '<span style="background:' + PAINT[i] + (/fff|d4ff|58d6/.test(PAINT[i]) ? ';color:#0d1523' : '') + '">' + w + '</span>'; }).join('');
+  bodies = $$('span', box).map(function (el, i) { return { el: el, w: el.offsetWidth, h: el.offsetHeight, x: 10 + i * 71 % Math.max(1, box.clientWidth - el.offsetWidth - 20), y: -40 - i * 46, vx: (i % 3 - 1) * .8, vy: 0, a: 0 }; });
+}
+(function step() {
+  if (document.body.dataset.at === 'profile' && bodies.length) {
+    var W = $('[data-fall]').clientWidth, H = 216;
+    bodies.forEach(function (b) { if (b === held) return; b.vy += .35; b.x += b.vx; b.y += b.vy; if (b.x < 0) { b.x = 0; b.vx *= -.4; } if (b.x + b.w > W) { b.x = W - b.w; b.vx *= -.4; } if (b.y + b.h > H) { b.y = H - b.h; b.vy *= -.25; b.vx *= .8; } });
+    for (var k = 0; k < 4; k++) bodies.forEach(function (a, i) { bodies.slice(i + 1).forEach(function (b) {
+      var ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+      if (ox <= 0 || oy <= 0) return;
+      if (oy < ox) { var up = a.y < b.y ? a : b, low = up === a ? b : a; if (up !== held) up.y -= low === held ? oy : oy * .8; if (low !== held && low.y + low.h < H) low.y += oy * .2; up.vy = Math.min(up.vy, low.vy) * .4; up.vx *= .9; } else { var s = a.x < b.x ? -1 : 1; if (a !== held) a.x += s * ox / 2; if (b !== held) b.x -= s * ox / 2; }
+    }); });
+    bodies.forEach(function (b) { b.a += (Math.max(-14, Math.min(14, b.vx * 5)) - b.a) * .1; b.el.style.transform = 'translate(' + b.x.toFixed(1) + 'px,' + Math.min(b.y, H - b.h).toFixed(1) + 'px) rotate(' + b.a.toFixed(1) + 'deg)'; });
+  }
+  requestAnimationFrame(step);
+})();
+$('[data-fall]').addEventListener('pointerdown', function (e) { held = bodies.find(function (b) { return b.el === e.target; }); if (held) { held.px = e.clientX; held.py = e.clientY; this.setPointerCapture(e.pointerId); } });
+$('[data-fall]').addEventListener('pointermove', function (e) { if (!held) return; held.vx = e.clientX - held.px; held.vy = e.clientY - held.py; held.x += held.vx; held.y += held.vy; held.px = e.clientX; held.py = e.clientY; });
+$('[data-fall]').addEventListener('pointerup', function () { held = null; });
+addEventListener('screen', function (e) { if (e.detail === 'profile') setTimeout(fall, 60); });
+
+on('[data-study]', study); on('[data-quiz]', quiz);
+on('[data-flip]', function () { open = true; card(); });
+on('[data-knew]', function (b) { answer(b.dataset.knew === '1'); });
+on('[data-say]', speak); on('[data-opt]', pick);
+function later(ms, f) { var id = run; setTimeout(function () { if (id === run) f(); }, ms); }
+dial(); card(); document.body.dataset.at = 'today';
+tour({
+  os: function (os) { document.documentElement.dataset.os = os; },
+  chapters: {
+    today: function () { run++; done = 12; dial(); show('today'); },
+    study: function (auto) { seen = 0; done = 12; study(); if (auto) { later(1300, function () { open = true; card(); }); later(3600, function () { answer(true); }); later(5000, function () { open = true; card(); }); } },
+    quiz: function (auto) { quiz(); if (auto) later(1700, function () { pick($('[data-opt="1"]')); }); },
+    stats: function () { run++; show('stats'); },
+    profile: function () { run++; show('profile'); },
+    badges: function () { run++; show('badges'); }
+  }
+});
+</script>

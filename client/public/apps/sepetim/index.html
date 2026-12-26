@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sepetim · tour</title>
+<link rel="stylesheet" href="/apps/_kit/phone.css">
+<style>
+/* Sepetim (SwiftUI) for the kutluhangul.com tour, in Turkish like the app and on its own sample data. Colours from
+   DesignSystem/Tokens.swift: receipt paper, shelf-label yellow. */
+:root{--bg:#eaefef;--text:#16181a;--muted:#4e555c;--accent:#16181a;--line:rgba(255,255,255,.85);--tab-bg:rgba(244,246,246,.78);--tab-on:#d5dcdc;--paper:#f4f6f6;--field:#e6ecec;--rule:#c7cfd1;--yellow:#ffd400;--up:#c83e0b;--upbg:#fdece6;--down:#185abc;--downbg:#e8f0fe;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
+h1{font-size:34px;font-weight:700;letter-spacing:-.025em;margin:4px 0 14px}
+.mono,.eye{font-family:var(--mono)}.eye{font-size:11.500px;letter-spacing:.06em;font-weight:600;color:var(--muted)}
+.months{display:flex;gap:8px;margin-bottom:18px}.months button{height:40px;padding:0 15px;border-radius:20px;background:var(--paper);font:500 14px var(--mono);color:var(--muted)}.months .on{background:var(--yellow);color:var(--text);font-weight:700}
+.paper{position:relative;background:var(--paper);padding:18px;margin-bottom:26px}
+.paper:before,.paper:after{content:"";position:absolute;left:0;right:0;height:6px;background:linear-gradient(135deg,transparent 50%,var(--paper) 50%) 0 0/8px 6px,linear-gradient(225deg,transparent 50%,var(--paper) 50%) 0 0/8px 6px}
+.paper:before{top:-6px}.paper:after{bottom:-6px;transform:scaleY(-1)}
+.dash{border-top:1px dashed var(--rule)}
+.two{display:grid;grid-template-columns:1.15fr 1fr;margin:14px 0 16px}.two>div+div{border-left:1px solid var(--rule);padding-left:15px}
+.big{font:700 45px/1.15 var(--mono);letter-spacing:-.07em;margin:6px 0 30px}
+.tag{padding:4px 8px;border-radius:5px;background:var(--field);font:600 11px var(--mono)}
+.row{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;min-height:58px}.row b{display:block;font-size:15px;font-weight:600}.row small{font:12.500px var(--mono);color:var(--muted)}
+.up,.down{font:700 13.500px var(--mono);padding:6px 11px;border-radius:14px;color:var(--up);background:var(--upbg);white-space:nowrap}.down{color:var(--down);background:var(--downbg)}
+.pack{display:inline-block;font:600 11px var(--mono);color:var(--up);background:var(--upbg);padding:2px 6px;border-radius:4px;margin:3px 0}
+.scan{position:absolute;z-index:4;left:50%;bottom:98px;transform:translateX(-50%);display:flex;align-items:center;gap:9px;height:52px;padding:0 22px;border-radius:26px;background:var(--yellow);font-weight:700;font-size:16px;box-shadow:0 12px 26px -8px rgba(0,0,0,.35);transition:.25s;white-space:nowrap}
+body:not([data-at=summary]):not([data-at=receipts]) .scan,body[data-at=scan] .tabs,body[data-at=confirm] .tabs{opacity:0;pointer-events:none}
+.cam{background:#17191b;color:#fff;padding:0;overflow:hidden}.camtop{position:absolute;z-index:3;top:12px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:center;font:600 13px var(--mono)}.camtop button{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center}
+.slip{position:absolute;left:62px;right:62px;top:82px;bottom:160px;background:#f7f5ef;color:#24211c;padding:20px 16px;font:12px/2 var(--mono);transform:rotate(-1.200deg)}.slip div{display:flex;justify-content:space-between;padding:0 5px;border-radius:3px;transition:background .3s}.slip .hit{background:rgba(255,212,0,.6)}.slip .cut{background:#24211c;color:#24211c}
+.beam{position:absolute;z-index:2;left:44px;right:44px;top:76px;height:3px;background:var(--yellow);box-shadow:0 0 18px 4px rgba(255,212,0,.55);opacity:0}.beam.go{opacity:1;animation:beam 2.400s linear forwards}@keyframes beam{from{top:76px}to{top:630px}}
+.camfoot{position:absolute;left:24px;right:24px;bottom:34px;text-align:center}.camfoot p{font-size:14px;opacity:.8;min-height:22px}
+.shot{width:72px;height:72px;border-radius:50%;border:4px solid #fff;background:var(--yellow);box-shadow:inset 0 0 0 4px #17191b;margin-top:12px}
+.btn{display:block;width:100%;height:54px;border-radius:27px;background:var(--yellow);font-weight:700;font-size:16px;text-align:center}
+.shelf{background:var(--yellow);border-radius:10px;padding:16px 18px;margin-bottom:26px;display:flex;justify-content:space-between;align-items:end}.shelf b{font:700 38px/1 var(--mono);letter-spacing:-.06em}
+.back{display:flex;align-items:center;gap:5px;height:40px;font-weight:600;margin-left:-5px}
+</style>
+
+<section class="screen on" data-screen="summary"><h1>Özet</h1><div class="months" data-months></div>
+  <div class="paper"><div style="display:flex;justify-content:space-between;align-items:center"><span class="eye">KİŞİSEL ENFLASYON</span><span class="tag">ÖRNEK VERİ</span></div>
+    <div class="two"><div><span class="eye" data-label></span><p class="big" data-mine></p><small class="mono" style="font-size:11.500px;color:var(--muted)">harcamanın %93'ü<br>üzerinden · 4 fiş</small></div><div><span class="eye">TÜİK TÜFE</span><p class="mono" style="font-weight:700;font-size:19px;margin:6px 0 2px" data-tufe></p><small class="mono" style="font-size:11px;color:var(--muted)">Kaynak: TCMB EVDS</small><svg viewBox="0 0 130 62" style="display:block;margin-top:16px;overflow:visible" data-steps></svg></div></div>
+    <div class="dash" style="padding-top:14px;display:flex;justify-content:space-between"><span class="eye">EN ÇOK ARTAN 5 ÜRÜN</span><span class="eye">AYLIK</span></div><div data-top></div></div>
+</section>
+<section class="screen" data-screen="receipts"><h1>Fişler</h1><div class="paper" style="padding:6px 18px" data-receipts></div></section>
+<section class="screen" data-screen="products"><h1>Ürünler</h1><div class="paper" style="padding:6px 18px" data-products></div></section>
+<section class="screen" data-screen="product" data-tab="products"><button class="back" data-go="products"><i data-i="back"></i>Ürünler</button><h1 data-pname></h1>
+  <div class="shelf"><span><span class="eye" style="color:inherit">SON BİRİM FİYAT</span><br><b data-pprice></b></span><span class="mono" data-punit></span></div>
+  <div class="paper"><span class="eye">FİYAT GEÇMİŞİ</span><svg viewBox="0 0 310 130" style="display:block;margin:16px 0 4px;overflow:visible" data-pchart></svg><div style="display:flex;justify-content:space-between"><span class="eye">EYL</span><span class="eye">EKİ</span><span class="eye">KAS</span><span class="eye">ARA</span></div></div>
+  <div class="paper" data-pack><span class="pack">Ambalaj küçüldü</span><p style="margin-top:6px;color:var(--muted)">Etiketteki fiyat az değişti ama paket küçüldü. Sepetim bu yüzden kilo ve litre fiyatını izler.</p></div></section>
+<section class="screen" data-screen="settings"><h1>Ayarlar</h1><div class="paper" style="padding:6px 18px"><div class="row"><span><b>Hesap</b><small>İsteğe bağlı</small></span></div><div class="row dash"><span><b>Fiş fotoğrafları</b><small>Yalnız bu iPhone'da</small></span></div><div class="row dash"><span><b>TÜFE verisi</b><small>TCMB EVDS, aylık</small></span></div></div></section>
+<section class="screen cam" data-screen="scan" data-tab="receipts"><div class="camtop"><button data-go="summary" aria-label="Kapat"><i data-i="x"></i></button><span data-found></span><span style="width:44px"></span></div>
+  <div class="slip" data-slip></div><div class="beam"></div><div class="camfoot"><p data-hint>Yazma, çek · Fişi çerçeveye hizala</p><button class="shot" aria-label="Fotoğraf çek"></button></div></section>
+<section class="screen" data-screen="confirm" data-tab="receipts"><h1>Fişi onayla</h1><div class="paper"><div style="display:flex;justify-content:space-between"><span class="eye">MARKET · 14 ARA</span><span class="eye">6 SATIR</span></div><div data-lines style="margin-top:8px"></div><div class="dash row" style="padding-bottom:0"><b>TOPLAM</b><b class="mono" data-total></b></div></div>
+  <p style="font-size:13.500px;color:var(--muted);margin-bottom:16px">2 hassas satır (kart/kasiyer) gizlilik için atıldı.</p><button class="btn" data-save>Fişi Kaydet</button></section>
+
+<button class="scan" data-scan><i data-i="scan"></i>Fiş Tara</button>
+<nav class="tabs"><button class="on" data-go="summary"><i data-i="doc"></i>Özet</button><button data-go="receipts"><i data-i="receipt"></i>Fişler</button><button data-go="products"><i data-i="box"></i>Ürünler</button><button data-go="settings"><i data-i="gear"></i>Ayarlar</button></nav>
+
+<script src="/apps/_kit/tour.js"></script>
+<script src="/apps/_kit/phone.js"></script>
+<script>
+/* name, unit, unit price for Sep, Oct, Nov, Dec, raw receipt name, amount on the receipt */
+var G = [['Çamaşır Deterjanı 4kg', 'kg', [61.2, 63.5, 65, 74.75], 'DETERJAN 4KG', 299], ['Tam Yağlı Süt 1L', 'L', [39.9, 41, 42.5, 46.9], 'SUT T.YAGLI 1L', 46.9], ['Beyaz Peynir 500g', 'kg', [298, 304, 308, 337.78], 'B.PEYNIR 450G', 152, 1], ['Sızma Zeytinyağı 1L', 'L', [362, 366, 369, 399], 'ZEYTINYAGI 1L', 399], ['Rize Çay 1kg', 'kg', [192, 199, 202, 215], 'RIZE CAY 1KG', 215], ['Domates', 'kg', [38, 44.5, 52, 49.9], 'DOMATES', 62.38]];
+var M = [['Eyl', 'EYLÜL', 1.9, 2.6], ['Eki', 'EKİM', 2.8, 2.7], ['Kas', 'KASIM', 3.4, 2.2], ['Ara', 'ARALIK', 6.8, 2.9]], month = 3, open = 2, saved = false, run = 0;
+function tl(n) { return n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function pct(n) { return (n < 0 ? '−' : '+') + '%' + Math.abs(n).toFixed(1).replace('.', ','); }
+function change(g) { return month ? (g[2][month] / g[2][month - 1] - 1) * 100 : 0; }
+function badge(n) { return '<span class="' + (n < 0 ? 'down' : 'up') + '">' + (n < 0 ? '▼ ' : '▲ ') + pct(n) + '</span>'; }
+function row(g, i) { return '<button class="row' + (i ? ' dash' : '') + '" data-product="' + G.indexOf(g) + '"><span><b>' + g[0] + '</b>' + (g[5] && month === 3 ? '<span class="pack">Ambalaj küçüldü</span><br>' : '') + '<small>' + (month ? tl(g[2][month - 1]) + ' → ' : '') + tl(g[2][month]) + ' ₺/' + g[1] + '</small></span>' + (month ? badge(change(g)) : '') + '</button>'; }
+function draw() {
+  $('[data-months]').innerHTML = M.map(function (m, i) { return '<button data-month="' + i + '" class="' + (i === month ? 'on' : '') + '">' + m[0] + (i === month ? ' 2026' : '') + '</button>'; }).join('');
+  $('[data-label]').textContent = M[month][1] + ' · SEPETİN'; $('[data-mine]').textContent = pct(M[month][2]); $('[data-tufe]').textContent = pct(M[month][3]);
+  var d = 'M0 ' + (58 - M[0][2] * 7), x = 0; M.slice(0, month + 1).forEach(function (m, i) { var y = 58 - m[2] * 7; d += 'V' + y + 'H' + (x = (i + 1) * 31); });
+  $('[data-steps]').innerHTML = '<path d="' + d + '" fill="none" stroke="#16181a" stroke-width="2"/><path d="M0 60H130" stroke="#c7cfd1" stroke-dasharray="3 3"/><circle cx="' + x + '" cy="' + (58 - M[month][2] * 7) + '" r="5" fill="#ffd400" stroke="#16181a" stroke-width="2"/>';
+  $('[data-top]').innerHTML = G.slice().sort(function (a, b) { return change(b) - change(a); }).slice(0, 5).map(row).join('');
+  $('[data-products]').innerHTML = G.map(row).join('');
+  $('[data-receipts]').innerHTML = (saved ? [['Market', '14 Ara · 6 ürün · Kâğıt fiş', sum()]] : []).concat([['Market', '6 Ara · 11 ürün · Kâğıt fiş', 1284.4], ['e-Arşiv', '28 Kas · 8 ürün · e-Arşiv PDF', 946.15], ['Pazar', '15 Kas · 5 ürün · Kâğıt fiş', 412.5], ['Market', '2 Kas · 14 ürün · Kâğıt fiş', 1530.9]]).map(function (r, i) { return '<div class="row' + (i ? ' dash' : '') + '"><span><b>' + r[0] + '</b><small>' + r[1] + '</small></span><b class="mono">' + tl(r[2]) + ' ₺</b></div>'; }).join('');
+}
+function sum() { return G.reduce(function (s, g) { return s + g[4]; }, 0); }
+function product(i) {
+  open = i; var g = G[i], lo = Math.min.apply(0, g[2]) * .97, hi = Math.max.apply(0, g[2]), Y = function (v) { return 118 - (v - lo) / (hi - lo) * 100; }, d = 'M0 ' + Y(g[2][0]);
+  g[2].forEach(function (v, k) { d += 'V' + Y(v) + 'H' + (k + 1) * 77; });
+  $('[data-pname]').textContent = g[0]; $('[data-pprice]').textContent = tl(g[2][3]); $('[data-punit]').textContent = '₺/' + g[1]; $('[data-pack]').hidden = !g[5];
+  $('[data-pchart]').innerHTML = '<path d="' + d + '" fill="none" stroke="#16181a" stroke-width="2.500"/><circle cx="308" cy="' + Y(g[2][3]) + '" r="6" fill="#ffd400" stroke="#16181a" stroke-width="2.500"/>';
+  show('product');
+}
+function scan() {
+  run++; $('.beam').classList.remove('go'); $('[data-found]').textContent = ''; $('[data-hint]').textContent = 'Yazma, çek · Fişi çerçeveye hizala';
+  $('[data-slip]').innerHTML = '<div style="justify-content:center;font-weight:700">MARKET</div><div style="justify-content:center">14.12.2026 18:42</div><p class="dash" style="margin:6px 0"></p>' + G.map(function (g) { return '<div data-l><span>' + g[3] + '</span><span>' + tl(g[4]) + '</span></div>'; }).join('') + '<p class="dash" style="margin:6px 0"></p><div style="font-weight:700"><span>TOPLAM</span><span>' + tl(sum()) + '</span></div><div data-p>KART **** ****</div><div data-p>KASİYER 04</div>';
+  show('scan');
+}
+function shoot() {
+  var id = ++run; $('.beam').classList.add('go'); $('[data-hint]').textContent = 'Okunuyor, telefondan çıkmadan…';
+  $$('[data-l]').forEach(function (l, i) { setTimeout(function () { if (id === run) { l.classList.add('hit'); $('[data-found]').textContent = i + 1 + ' fiyat satırı yakalandı'; } }, 560 + i * 130); });
+  setTimeout(function () { if (id === run) $$('[data-p]').forEach(function (p) { p.classList.add('cut'); }); }, 1700);
+  setTimeout(function () { if (id === run) confirm_(); }, 2900);
+}
+function confirm_() {
+  $('[data-lines]').innerHTML = G.map(function (g, i) { return '<div class="row' + (i ? ' dash' : '') + '"><span><b>' + g[0] + '</b><small>' + g[3] + '</small></span><b class="mono">' + tl(g[4]) + '</b></div>'; }).join('');
+  $('[data-total]').textContent = tl(sum()) + ' ₺'; show('confirm');
+}
+on('[data-month]', function (b) { month = +b.dataset.month; draw(); });
+on('[data-product]', function (b) { product(+b.dataset.product); });
+on('[data-scan]', scan); on('.shot', shoot);
+on('[data-save]', function () { saved = true; draw(); show('receipts'); toast('Fiş kaydedildi'); });
+function later(ms, f) { var id = run; setTimeout(function () { if (id === run) f(); }, ms); }
+function reset() { run++; month = 3; saved = false; draw(); }
+draw(); document.body.dataset.at = 'summary';
+tour({
+  chapters: {
+    summary: function (auto) { reset(); show('summary'); if (auto) [1, 2, 3].forEach(function (m, i) { later(500 + i * 800, function () { month = m; draw(); }); }); },
+    scan: function (auto) { reset(); scan(); if (auto) later(900, shoot); },
+    product: function () { reset(); product(2); },
+    products: function () { reset(); show('products'); }
+  }
+});
+</script>

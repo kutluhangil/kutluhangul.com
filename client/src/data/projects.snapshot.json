@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T18:30:22.239Z",
+  "generatedAt": "2026-12-26T20:56:52.263Z",
   "repos": [
     {
       "name": "aipointerfind",
@@ -83,7 +83,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-07-23T12:52:21Z",
-      "pushed_at": "2026-12-08T15:41:20Z",
+      "pushed_at": "2026-12-22T11:46:53Z",
       "archived": false
     },
     {
@@ -221,7 +221,7 @@
       "stargazers_count": 0,
       "license": "MIT",
       "created_at": "2026-12-02T21:13:36Z",
-      "pushed_at": "2026-12-15T17:51:19Z",
+      "pushed_at": "2026-12-18T20:46:26Z",
       "archived": false
     },
     {
@@ -278,7 +278,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-04-26T11:17:49Z",
-      "pushed_at": "2026-12-08T17:11:29Z",
+      "pushed_at": "2026-12-16T07:48:23Z",
       "archived": false
     },
     {
@@ -376,6 +376,35 @@
       "archived": false
     },
     {
+      "name": "dil-sinavi-hazirlik",
+      "description": "Offline-first Flutter academic English vocabulary app for YDS, YÖKDİL, e-TEP, TOEFL, PTE & IELTS with FSRS spaced repetition, adaptive quick checks, matching game and foldable two-pane UI.",
+      "homepage": "https://dil-sinavi.kutluhangil.dev",
+      "html_url": "https://github.com/kutluhangil/dil-sinavi-hazirlik",
+      "default_branch": "main",
+      "language": "HTML",
+      "topics": [
+        "android",
+        "dart",
+        "english-vocabulary",
+        "flashcards",
+        "flutter",
+        "fsrs",
+        "ielts",
+        "ios",
+        "offline-first",
+        "spaced-repetition",
+        "supabase",
+        "toefl",
+        "yds",
+        "yokdil"
+      ],
+      "stargazers_count": 1,
+      "license": null,
+      "created_at": "2026-12-23T22:35:39Z",
+      "pushed_at": "2026-12-26T10:59:57Z",
+      "archived": false
+    },
+    {
       "name": "EchoMap",
       "description": "Echo Map: a sound map of your life. Record the short ambient sound of a place, pin it where it happened, and hear it again years later. Sound-reactive Skia rings, a custom Mapbox map, an opening 3D globe and a nostalgic timeline. Expo / React Native, local-first.",
       "homepage": "",
@@ -400,7 +429,7 @@
       "stargazers_count": 0,
       "license": "MIT",
       "created_at": "2026-06-09T19:41:05Z",
-      "pushed_at": "2026-11-12T22:04:19Z",
+      "pushed_at": "2026-12-22T19:35:11Z",
       "archived": false
     },
     {
@@ -564,7 +593,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-04-07T22:20:25Z",
-      "pushed_at": "2026-12-08T10:53:28Z",
+      "pushed_at": "2026-12-22T19:34:44Z",
       "archived": false
     },
     {
@@ -672,6 +701,31 @@
       "archived": false
     },
     {
+      "name": "iadex",
+      "description": "iadex: returns management for Shopify stores in Türkiye, as an interactive prototype. A self-service return portal, a merchant queue, auto-approve rules, Yurtiçi / Aras / MNG labels, customer risk scores and analytics, on sample data. Next.js + shadcn/ui, TR / EN.",
+      "homepage": null,
+      "html_url": "https://github.com/kutluhangil/iadex",
+      "default_branch": "main",
+      "language": "TypeScript",
+      "topics": [
+        "ecommerce",
+        "nextjs",
+        "react",
+        "resend",
+        "returns-management",
+        "saas",
+        "shadcn-ui",
+        "shopify",
+        "turkey",
+        "typescript"
+      ],
+      "stargazers_count": 0,
+      "license": "MIT",
+      "created_at": "2026-04-26T21:22:19Z",
+      "pushed_at": "2026-11-13T06:22:02Z",
+      "archived": false
+    },
+    {
       "name": "InteractiveAnnualReport",
       "description": "An interactive annual impact report for a concept London rewilding project: 52 rooftop apiaries across 11 boroughs, a D3 pollinator map, filterable biodiversity curves, a stormwater and urban-heat simulator, community impact and PDF export.",
       "homepage": "",
@@ -698,6 +752,29 @@
       "archived": false
     },
     {
+      "name": "IrisVerse",
+      "description": "A photorealistic sound-reactive 3D human eye with corneal refraction, 3D iris POM, and an explorable five-world universe behind its pupil. React Three Fiber, GLSL, GSAP and Web Audio API.",
+      "homepage": "https://irisverse.kutluhangil.dev",
+      "html_url": "https://github.com/kutluhangil/IrisVerse",
+      "default_branch": "main",
+      "language": "TypeScript",
+      "topics": [
+        "glsl",
+        "gsap",
+        "react-three-fiber",
+        "threejs",
+        "typescript",
+        "vite",
+        "web-audio-api",
+        "webgl"
+      ],
+      "stargazers_count": 0,
+      "license": "NOASSERTION",
+      "created_at": "2026-12-22T20:53:46Z",
+      "pushed_at": "2026-12-23T16:49:24Z",
+      "archived": false
+    },
+    {
       "name": "Iteron",
       "description": "Iteron: AI code generation as a live evolutionary loop. Each round streams two p5.js candidates from Gemini; pick a winner and it parents the next generation. Token-speed telemetry, an evolution tree, audio-reactive previews and export to React, CSS, Lottie or OS cursors.",
       "homepage": "https://iteron.vercel.app",
@@ -721,31 +798,6 @@
       "license": null,
       "created_at": "2026-04-26T11:19:32Z",
       "pushed_at": "2026-11-12T21:31:16Z",
-      "archived": false
-    },
-    {
-      "name": "iadex",
-      "description": "iadex: returns management for Shopify stores in Türkiye, as an interactive prototype. A self-service return portal, a merchant queue, auto-approve rules, Yurtiçi / Aras / MNG labels, customer risk scores and analytics, on sample data. Next.js + shadcn/ui, TR / EN.",
-      "homepage": null,
-      "html_url": "https://github.com/kutluhangil/iadex",
-      "default_branch": "main",
-      "language": "TypeScript",
-      "topics": [
-        "ecommerce",
-        "nextjs",
-        "react",
-        "resend",
-        "returns-management",
-        "saas",
-        "shadcn-ui",
-        "shopify",
-        "turkey",
-        "typescript"
-      ],
-      "stargazers_count": 0,
-      "license": "MIT",
-      "created_at": "2026-04-26T21:22:19Z",
-      "pushed_at": "2026-11-13T06:22:02Z",
       "archived": false
     },
     {
@@ -822,6 +874,35 @@
       "archived": false
     },
     {
+      "name": "KiraKanit",
+      "description": "Dual-approved rental handover record for Türkiye: room-by-room move-in/move-out capture with on-device SHA-256 manifests, email OTP web approval, side-by-side comparison, and Turkish PDF reports across SwiftUI (Liquid Glass), Jetpack Compose (M3 Expressive), Next.js, and Supabase.",
+      "homepage": null,
+      "html_url": "https://github.com/kutluhangil/KiraKanit",
+      "default_branch": "main",
+      "language": "Swift",
+      "topics": [
+        "android",
+        "foldable",
+        "ios",
+        "jetpack-compose",
+        "liquid-glass",
+        "local-first",
+        "material-3-expressive",
+        "nextjs",
+        "pdf",
+        "rental-handover",
+        "sha256",
+        "supabase",
+        "swiftui",
+        "turkish"
+      ],
+      "stargazers_count": 0,
+      "license": null,
+      "created_at": "2026-12-22T20:53:52Z",
+      "pushed_at": "2026-12-23T16:10:37Z",
+      "archived": false
+    },
+    {
       "name": "KUT-OS",
       "description": "A living terminal portfolio: a tiny OS that boots in the browser with a real shell, a virtual file system, Snake, Tetris, a Vim editor, a music player, a guestbook, an assistant and 15+ easter eggs. Next.js, Three.js, Web Audio.",
       "homepage": "https://kut-os.kutluhangil.dev",
@@ -887,7 +968,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-04-07T22:16:48Z",
-      "pushed_at": "2026-12-14T20:12:50Z",
+      "pushed_at": "2026-12-22T18:23:13Z",
       "archived": false
     },
     {
@@ -966,7 +1047,7 @@
       "stargazers_count": 0,
       "license": "MIT",
       "created_at": "2026-10-28T08:15:55Z",
-      "pushed_at": "2026-12-02T07:56:45Z",
+      "pushed_at": "2026-12-26T10:58:23Z",
       "archived": false
     },
     {
@@ -1098,7 +1179,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-04-26T11:18:58Z",
-      "pushed_at": "2026-12-08T17:11:35Z",
+      "pushed_at": "2026-12-22T19:34:42Z",
       "archived": false
     },
     {
@@ -1234,7 +1315,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-06-30T11:22:18Z",
-      "pushed_at": "2026-12-08T10:53:23Z",
+      "pushed_at": "2026-12-22T19:34:43Z",
       "archived": false
     },
     {
@@ -1265,7 +1346,21 @@
       "stargazers_count": 0,
       "license": "NOASSERTION",
       "created_at": "2026-07-20T15:33:05Z",
-      "pushed_at": "2026-12-02T08:18:42Z",
+      "pushed_at": "2026-12-22T19:34:43Z",
+      "archived": false
+    },
+    {
+      "name": "ozlemcingirlar.com_V2",
+      "description": "Portfolio",
+      "homepage": null,
+      "html_url": "https://github.com/kutluhangil/ozlemcingirlar.com_V2",
+      "default_branch": "main",
+      "language": "TypeScript",
+      "topics": [],
+      "stargazers_count": 0,
+      "license": null,
+      "created_at": "2026-12-25T01:16:02Z",
+      "pushed_at": "2026-12-25T02:20:24Z",
       "archived": false
     },
     {
@@ -1295,7 +1390,7 @@
     },
     {
       "name": "Perde-Releases",
-      "description": "Perde — your film folder as an Apple TV style cinema. Free installers for macOS and Linux (Windows soon).",
+      "description": "Perde: your film folder as an Apple TV style cinema. Free installers for macOS, Windows 11 ARM64 and Linux. Mac App Store version in review.",
       "homepage": "https://perde.kutluhangil.dev",
       "html_url": "https://github.com/kutluhangil/Perde-Releases",
       "default_branch": "main",
@@ -1315,7 +1410,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-11-25T23:40:06Z",
-      "pushed_at": "2026-11-27T10:08:26Z",
+      "pushed_at": "2026-12-26T10:33:46Z",
       "archived": false
     },
     {
@@ -1421,7 +1516,7 @@
       "stargazers_count": 0,
       "license": "GPL-3.0",
       "created_at": "2026-11-27T09:22:14Z",
-      "pushed_at": "2026-12-02T01:22:27Z",
+      "pushed_at": "2026-12-18T22:24:02Z",
       "archived": false
     },
     {
@@ -1450,7 +1545,7 @@
       "stargazers_count": 0,
       "license": "MIT",
       "created_at": "2026-08-26T15:44:16Z",
-      "pushed_at": "2026-12-02T08:04:13Z",
+      "pushed_at": "2026-12-19T05:05:01Z",
       "archived": false
     },
     {
@@ -1531,7 +1626,7 @@
       "stargazers_count": 0,
       "license": "MIT",
       "created_at": "2026-10-19T22:45:02Z",
-      "pushed_at": "2026-11-27T09:06:23Z",
+      "pushed_at": "2026-12-22T19:46:59Z",
       "archived": false
     },
     {
@@ -1610,6 +1705,41 @@
       "license": null,
       "created_at": "2026-08-14T09:04:24Z",
       "pushed_at": "2026-11-13T11:43:31Z",
+      "archived": false
+    },
+    {
+      "name": "SpiderVerse",
+      "description": "Painterly sunset web-swinging browser game in Three.js — New York (Manhattan), Sunset City & Istanbul (Levent/Maslak) with PS5 DualSense & Xbox Spider-Man controls",
+      "homepage": "https://spiderverse.kutluhangil.dev/",
+      "html_url": "https://github.com/kutluhangil/SpiderVerse",
+      "default_branch": "main",
+      "language": "JavaScript",
+      "topics": [
+        "3d-game",
+        "browser-game",
+        "day-night-cycle",
+        "docker",
+        "dualsense",
+        "fan-game",
+        "gamepad",
+        "glsl",
+        "javascript",
+        "nodejs",
+        "open-world",
+        "procedural-generation",
+        "spider-man",
+        "spiderverse",
+        "threejs",
+        "vite",
+        "weather",
+        "web-game",
+        "web-swinging",
+        "webgl2"
+      ],
+      "stargazers_count": 1,
+      "license": "MIT",
+      "created_at": "2026-12-16T14:49:25Z",
+      "pushed_at": "2026-12-24T21:21:19Z",
       "archived": false
     },
     {
@@ -1737,7 +1867,7 @@
       "stargazers_count": 0,
       "license": null,
       "created_at": "2026-04-26T11:16:39Z",
-      "pushed_at": "2026-12-08T17:11:37Z",
+      "pushed_at": "2026-12-22T19:34:43Z",
       "archived": false
     },
     {

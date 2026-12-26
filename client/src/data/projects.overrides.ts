@@ -16,7 +16,7 @@ export const projectOverrides: ProjectOverrides = {
   ],
 
   featured: [
-    "UsageAI-Bar",
+    "Burnrate",
     "Perde-Releases",
     "Pulse",
     "Astrobender",

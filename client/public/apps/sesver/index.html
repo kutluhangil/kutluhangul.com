@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ses Ver · tour</title>
+<link rel="stylesheet" href="/apps/_kit/phone.css">
+<style>
+/* Ses Ver (SwiftUI and Compose) for the kutluhangul.com tour. Colours from docs/design/tokens.json, words from
+   docs/design/copy.md. The project makes no claim about how well it works, and neither does this page. */
+:root{--bg:#000;--text:#f4efe6;--muted:#b3ada2;--accent:#ffb23e;--line:#34302a;--tab-bg:rgba(31,28,24,.82);--tab-on:#34302a;--box:#1f1c18;--box2:#14120f;--edge:#34302a;--stop:#ff7a6b;--on:#1a1100;--mono:ui-monospace,"SF Mono",Menlo,monospace}
+body[data-side=rescuer]{--bg:#0e1114;--text:#eef2f5;--muted:#a2adb9;--line:#323a44;--tab-bg:rgba(23,28,33,.86);--tab-on:#323a44;--box:#171c21;--box2:#20262d;--edge:#323a44}
+body{transition:background .4s}
+.screen{padding:14px 24px 116px}
+h1{font-size:32px;line-height:1.12;letter-spacing:-.02em}
+.card{background:var(--box);border-radius:20px;padding:18px;margin-top:14px}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;border-radius:22px;background:var(--accent);color:var(--on);font-size:20px;font-weight:700;margin-top:14px}
+.row{display:flex;width:100%;align-items:center;gap:14px;min-height:60px;padding:9px 0;border-bottom:1px solid var(--edge)}.row:last-child{border:0}
+.row b{display:block;font-size:17px}.row small{display:block;color:var(--muted);font-size:13.5px}.row>svg:last-child{margin-left:auto;color:var(--accent)}
+.chips{display:flex;justify-content:space-between;font-size:14px;font-weight:600}.chips span{display:flex;gap:7px;align-items:center;padding:8px 13px;border-radius:12px;background:var(--box)}
+.on-title{text-align:center;margin:16px 0 12px;color:var(--accent)}.on-title small{display:block;color:var(--muted);font:600 16px var(--mono);letter-spacing:0;margin-top:6px}
+.here{position:relative;display:grid;place-items:center;align-content:center;gap:4px;width:212px;height:212px;margin:22px auto;border-radius:50%;background:var(--accent);color:var(--on);text-align:center;font-size:28px;font-weight:700;transition:transform .15s}
+.here:active{transform:scale(.96)}.here small{font-size:13px;font-weight:600;max-width:150px;line-height:1.3}
+.here:after{content:"";position:absolute;inset:0;border-radius:50%;border:4px solid var(--accent);opacity:0}
+.here.ring:after{animation:ring 1.6s ease-out}@keyframes ring{0%{opacity:.9;transform:none}100%{opacity:0;transform:scale(1.25)}}
+.ppl{display:flex;gap:6px;margin-top:10px}.ppl button{flex:1;height:44px;border-radius:12px;background:var(--box2);text-align:center;font:600 16px var(--mono)}.ppl button.on{background:var(--accent);color:var(--on)}
+.hold{position:relative;overflow:hidden;width:100%;height:60px;margin-top:14px;border-radius:22px;border:1.5px solid var(--stop);color:var(--stop);font-weight:700;text-align:center;touch-action:none}
+.hold:before{content:"";position:absolute;inset:0;background:var(--stop);opacity:.28;transform:scaleX(0);transform-origin:0 50%;transition:transform .2s}.hold.down:before{transform:none;transition:transform 3s linear}
+.sig{display:block;width:100%}.sig .id{display:flex;justify-content:space-between;align-items:baseline;font:700 24px var(--mono);color:var(--accent)}.sig .id small{font-size:14px;color:var(--muted)}
+.sig p{font-size:15px;color:var(--muted);margin-top:4px}.sig .facts{color:var(--text);font-weight:600}
+.sig.dim{border:1.5px dashed var(--edge);opacity:.55}
+.live{display:inline-flex;gap:8px;align-items:center;font-weight:600;color:var(--accent)}.live:before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;animation:blink 1.4s infinite}@keyframes blink{50%{opacity:.25}}
+.hero{font:700 76px/1 var(--mono);letter-spacing:-.05em;color:var(--accent);margin:16px 0 2px}.hero small{font-size:18px;letter-spacing:0;color:var(--muted)}
+.ramp{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;height:34px;margin:16px 0}.ramp i{border-radius:7px;background:#20262d;transition:background .4s}
+.bars{display:flex;align-items:flex-end;gap:6px;height:92px;margin-top:10px}.bars i{flex:1;border-radius:5px;background:#8a631e;transition:height .4s}.bars i:last-child{background:var(--accent)}
+.grid{position:relative;height:300px;border-radius:20px;overflow:hidden;margin-top:14px;display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(8,1fr);gap:2px;background:#0e1114}.grid i{border-radius:4px;background:#171c21;transition:background .5s}
+.mark{position:absolute;width:130px;height:104px;border:2.5px dashed #ffe3ae;border-radius:50%;left:46%;top:24%;opacity:0;transition:.4s}.mark.on{opacity:1}
+.exp{font-size:11.5px;font-weight:700;letter-spacing:.06em;padding:5px 10px;border-radius:12px;background:var(--box2);color:var(--muted)}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.three b{display:block;font:700 19px var(--mono)}.three small{color:var(--muted);font-size:13px}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+</style>
+
+<section class="screen on" data-screen="prep" data-side="victim">
+  <div style="display:flex;justify-content:space-between;align-items:baseline"><h1>Ready check</h1><b style="color:var(--accent)">5 / 6 ready</b></div>
+  <div class="card"><p style="font-size:19px">Start the signal with one tap. Holding the Action button also starts it.</p><button class="big" data-go="beacon"><i data-i="wave"></i>Start signal</button></div>
+  <div class="card" style="padding:5px 18px">
+    <div class="row"><i data-i="alert"></i><span><b>A real whistle</b><small>This app doesn't replace a whistle.</small></span></div>
+    <div class="row"><i data-i="speaker"></i><span><b>Volume</b><small>100%</small></span><i data-i="check"></i></div>
+    <div class="row"><i data-i="bell"></i><span><b>Critical alert permission</b><small>Sounds in silent mode</small></span><i data-i="check"></i></div>
+    <div class="row"><i data-i="shield"></i><span><b>Action button</b><small>Hold it to start the signal</small></span><i data-i="check"></i></div>
+    <button class="row" data-test><i data-i="ear"></i><span><b>Test the signal</b><small>Plays the whistle once</small></span></button></div>
+</section>
+
+<section class="screen" data-screen="beacon" data-side="victim">
+  <div class="chips"><span><i data-i="speaker" data-size="18"></i>Volume 100%</span><span>Battery 72%</span></div>
+  <h1 class="on-title">Signal is on<small data-next></small></h1>
+  <button class="here">I'm here<small data-touch>Tap now and then.</small></button>
+  <div class="card" style="padding:14px 16px"><b>How many of you?</b><div class="ppl" data-ppl></div></div>
+  <button class="hold">Hold 3 s to stop</button>
+</section>
+
+<section class="screen" data-screen="listen" data-side="rescuer">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h1>Listen</h1><span class="live">Listening</span></div>
+  <button class="big" data-silence><i data-i="ear"></i><span data-silence-text>Silence · 60 s focused listening</span></button>
+  <p class="note" style="font-weight:600">Signals heard</p><div data-signals></div>
+</section>
+
+<section class="screen" data-screen="near" data-side="rescuer" data-tab="listen">
+  <button data-go="listen" style="display:flex;align-items:center;gap:4px;height:40px;color:var(--muted);font-weight:600"><i data-i="back"></i>Listen</button>
+  <h1 style="font-family:var(--mono);color:var(--accent)">#3F0A</h1>
+  <p class="hero"><span data-snr>+9.2</span> <small>dB SNR</small></p><p style="font-size:20px;font-weight:700" data-trend>Steady</p>
+  <div class="ramp" data-ramp></div>
+  <div class="card"><b>Last 12 whistles</b><div class="bars" data-bars></div></div>
+  <p class="note">Hold the phone close to the surface and move slowly. Stay still for 2 s when a whistle comes.</p>
+</section>
+
+<section class="screen" data-screen="map" data-side="rescuer">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h1>Strength map</h1><span class="exp">EXPERIMENTAL</span></div>
+  <div class="grid" data-grid></div>
+  <div class="card three"><span><b data-samples>0</b><small>Samples</small></span><span><b>2.4 m²</b><small>Likely area</small></span><span><b>±1.2 m</b><small>Uncertainty</small></span></div>
+  <p class="note">The map shows where the signal is strongest on the surface, not the person's exact spot. Confirm with the team leader before digging.</p>
+  <button class="big" data-mark>Mark area</button>
+</section>
+
+<nav class="tabs"><button class="on" data-go="prep"><i data-i="shield"></i>Ready</button><button data-go="beacon"><i data-i="wave"></i>Signal</button><button data-go="listen"><i data-i="ear"></i>Listen</button><button data-go="map"><i data-i="layers"></i>Map</button></nav>
+
+<script src="/apps/_kit/tour.js"></script>
+<script src="/apps/_kit/phone.js"></script>
+<script>
+var ramp = ['#20262d', '#33301f', '#4a3a16', '#6a4f1a', '#8a631e', '#aa7524', '#c9862a', '#e49c34', '#ffb23e', '#ffe3ae'];
+var run = 0, next = 6, people = 0, touched = 0, levels, context;
+function later(ms, f) { var id = run; setTimeout(function () { if (id === run) f(); }, ms); }
+
+/* a short whistle, only after a tap in the page */
+function whistle() {
+  context = context || new (window.AudioContext || window.webkitAudioContext)();
+  [0, .22, .44].forEach(function (t, i) {
+    var o = context.createOscillator(), g = context.createGain(), at = context.currentTime + t;
+    o.frequency.setValueAtTime([2900, 3300, 2900][i], at);
+    g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.07, at + .02); g.gain.setValueAtTime(.07, at + .15); g.gain.linearRampToValueAtTime(0, at + .19);
+    o.connect(g).connect(context.destination); o.start(at); o.stop(at + .2);
+  });
+}
+function ring() { var h = $('.here'); h.classList.remove('ring'); void h.offsetWidth; h.classList.add('ring'); }
+function tick() {
+  if (document.body.dataset.at !== 'beacon') return;
+  if (--next < 1) { next = 8; ring(); }
+  $('[data-next]').textContent = 'next whistle: ' + next + ' s';
+  if (touched) $('[data-touch]').textContent = 'last touch: ' + (Date.now() - touched < 1500 ? 'just now' : Math.round((Date.now() - touched) / 1000) + ' s ago');
+}
+setInterval(tick, 1000);
+function drawPeople() { $('[data-ppl]').innerHTML = [1, 2, 3, 4, 5, 6, '7+'].map(function (n, i) { return '<button data-n="' + (i + 1) + '" class="' + (people === i + 1 ? 'on' : '') + '">' + n + '</button>'; }).join(''); }
+function here() { touched = Date.now(); ring(); $('[data-touch]').textContent = 'last touch: just now'; }
+
+var SIG = [['3F0A', '+9.2 dB', '3 people · Injured', 'Last touch 2–5 min ago · battery 50–74%', 'heard 4 s ago'], ['91C4', '+4.1 dB', '≥ 1 person', 'Automatic backup chain. No sign of life; the phone is playing on its own.', 'heard 22 s ago']];
+function drawSignals(n) {
+  $('[data-signals]').innerHTML = SIG.slice(0, n).map(function (s) { return '<button class="card sig" data-go="near"><span class="id">#' + s[0] + '<small>' + s[1] + '</small></span><p class="facts">' + s[2] + '</p><p>' + s[3] + '</p><p>' + s[4] + '</p></button>'; }).join('') + (n < 2 ? '<div class="card sig dim"><span class="id">#91C4</span><p class="facts">Confirming…</p><p>One whistle heard. Waiting for a second.</p></div>' : '');
+}
+function level(db) {
+  var before = levels[levels.length - 1]; levels = levels.slice(1).concat(db);
+  $('[data-snr]').textContent = '+' + db.toFixed(1);
+  $('[data-trend]').textContent = db - before > .8 ? 'Getting stronger' : db - before < -.8 ? 'Getting weaker' : 'Steady';
+  $('[data-ramp]').innerHTML = ramp.map(function (c, i) { return '<i style="background:' + (db / 24 * 10 > i ? c : '') + '"></i>'; }).join('');
+  $('[data-bars]').innerHTML = levels.map(function (l) { return '<i style="height:' + l / 24 * 100 + '%"></i>'; }).join('');
+}
+function near() { levels = [6.1, 5.4, 6.8, 7.2, 6.6, 7.9, 8.4, 7.7, 8.8, 9.4, 9, 9.2]; level(9.2); }
+function drawMap(n) {
+  var out = '', path = [];
+  for (var y = 0; y < 8; y++) for (var x = 0; x < 9; x++) path.push([x, y]);
+  path.forEach(function (p, i) {
+    var row = p[1], seen = row * 9 + (row % 2 ? 8 - p[0] : p[0]) < n, d = Math.hypot(p[0] - 5.3, (p[1] - 3) * 1.1), v = Math.max(0, Math.min(9, Math.round(9.4 - d * 1.7)));
+    out += '<i style="background:' + (seen ? ramp[v] : '') + '"></i>';
+  });
+  $('[data-grid]').innerHTML = out + '<span class="mark"></span>';
+  $('[data-samples]').textContent = n;
+}
+function silence() {
+  var s = 60; run++;
+  (function down() { $('[data-silence-text]').textContent = 'Silence · ' + s + ' s'; if (s === 57) { drawSignals(2); toast('2 whistles heard'); } if (s-- > 50) later(1000, down); else $('[data-silence-text]').textContent = 'Silence · 60 s focused listening'; })();
+}
+addEventListener('screen', function (e) { document.body.dataset.side = $('[data-screen="' + e.detail + '"]').dataset.side; if (e.detail === 'near') near(); });
+on('.here', function () { here(); whistle(); });
+on('[data-test]', function () { whistle(); toast('Did you hear it?'); });
+on('[data-n]', function (b) { people = +b.dataset.n; drawPeople(); });
+on('[data-silence]', silence);
+on('[data-mark]', function () { drawMap(72); $('.mark').classList.add('on'); toast('Area marked for the coordinator'); });
+$('.hold').addEventListener('pointerdown', function () { var b = this; b.classList.add('down'); b.timer = setTimeout(function () { b.classList.remove('down'); show('prep'); toast('Signal stopped'); }, 3000); });
+['pointerup', 'pointerleave', 'pointercancel'].forEach(function (n) { $('.hold').addEventListener(n, function () { clearTimeout(this.timer); this.classList.remove('down'); }); });
+
+drawPeople(); drawSignals(1); near(); drawMap(72); document.body.dataset.at = 'prep'; document.body.dataset.side = 'victim';
+tour({
+  os: function (os) { document.documentElement.dataset.os = os; },
+  chapters: {
+    prep: function () { run++; show('prep'); },
+    beacon: function (auto) { run++; people = 0; touched = 0; next = 3; drawPeople(); $('[data-touch]').textContent = 'Tap now and then.'; $('[data-next]').textContent = 'next whistle: 3 s'; show('beacon'); if (auto) { later(1600, here); later(2900, function () { people = 3; drawPeople(); }); } },
+    listen: function (auto) { run++; drawSignals(auto ? 1 : 2); show('listen'); if (auto) later(1200, silence); },
+    near: function (auto) { run++; show('near'); if (auto) [10.6, 12.4, 11.8, 14.9, 17.4].forEach(function (d, i) { later(900 + i * 800, function () { level(d); }); }); },
+    map: function (auto) { run++; show('map'); drawMap(auto ? 6 : 72); if (auto) { for (var i = 1; i <= 11; i++) (function (k) { later(k * 260, function () { drawMap(6 + k * 6); }); })(i); later(3300, function () { $('.mark').classList.add('on'); }); } }
+  }
+});
+</script>

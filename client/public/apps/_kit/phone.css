@@ -1,0 +1,25 @@
+/* What every hand-drawn phone copy shares: the reset, stacked screens, the floating iOS tab bar, sheets and the toast.
+   A copy sets its own colours through --bg, --text, --muted, --accent, --tab-bg, --tab-on, --line and --font. */
+@font-face{font-family:Inter;src:url(/apps/_kit/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden}
+body{position:relative;background:var(--bg);color:var(--text);font:15px/1.4 var(--font,-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif);-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ic{width:22px;height:22px;flex:none;display:block}
+.screen{position:absolute;inset:0;overflow:hidden auto;scrollbar-width:none;padding:10px 20px 120px;opacity:0;transform:translateY(10px);pointer-events:none;visibility:hidden;transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}
+.screen::-webkit-scrollbar{display:none}
+.screen.on{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition-delay:0s}
+.tabs{position:absolute;z-index:5;left:20px;right:20px;bottom:22px;height:62px;display:flex;padding:4px;border-radius:31px;background:var(--tab-bg);border:1px solid var(--line);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 12px 30px -14px rgba(0,0,0,.3)}
+.tabs button{flex:1;display:grid;justify-items:center;align-content:center;gap:2px;border-radius:27px;font-size:10.5px;font-weight:600;transition:background .25s,color .25s}
+.tabs button.on{background:var(--tab-on);color:var(--accent)}
+.sheet{position:absolute;z-index:8;inset:auto 0 0;max-height:92%;overflow-y:auto;scrollbar-width:none;padding:14px 22px 40px;border-radius:34px 34px 0 0;background:var(--sheet,var(--bg));box-shadow:0 -20px 60px -20px rgba(0,0,0,.45);transform:translateY(105%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.85,.2,1),visibility 0s .5s}
+.sheet.on{transform:none;visibility:visible;transition-delay:0s}
+.sheet:before{content:"";display:block;width:36px;height:5px;margin:0 auto 14px;border-radius:9px;background:currentColor;opacity:.2}
+.shade{position:absolute;z-index:7;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .35s}
+.shade.on{opacity:1;pointer-events:auto}
+.toast{position:absolute;z-index:9;left:50%;bottom:100px;max-width:88%;transform:translate(-50%,16px);opacity:0;pointer-events:none;padding:10px 16px;border-radius:16px;background:var(--text);color:var(--bg);font-size:13.5px;font-weight:600;text-align:center;transition:.3s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

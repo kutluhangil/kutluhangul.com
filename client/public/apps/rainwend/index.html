@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rainwend · tour</title>
+<link rel="stylesheet" href="/apps/_kit/phone.css">
+<style>
+/* Rainwend (SwiftUI and Compose) for the kutluhangul.com tour. Colours and type from shared/tokens/tokens.json; the river
+   is the app's own Boulder route, so the bends on the chart are the real ones. */
+@font-face{font-family:Barlow;src:url(barlow-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(barlow-semibold.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(barlowcondensed-semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--bg:#e6eff3;--text:#10264a;--muted:#47597a;--accent:#10264a;--line:rgba(255,255,255,.75);--tab-bg:rgba(244,248,250,.72);--tab-on:rgba(16,38,74,.12);--font:Barlow,system-ui,sans-serif;--rule:#bcd0db;--drop:#c2187a;--card:#f4f8fa;--sunk:#cfdfe7}
+:root.night{--bg:#0b1628;--text:#e4edf5;--muted:#9fb2c8;--accent:#e4edf5;--line:#223654;--tab-bg:rgba(19,34,58,.78);--tab-on:rgba(228,237,245,.14);--rule:#223654;--drop:#ff5bb0;--card:#13223a;--sunk:#1d304d}
+h1,h2,.fig{font-family:"Barlow Condensed",sans-serif;font-weight:600;letter-spacing:-.005em}
+h1{font-size:36px;line-height:1.08}h2{font-size:30px;line-height:1.12}
+.fig{font-size:28px;line-height:1.1}.figs{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0}.figs small{color:var(--muted);font-size:13px}
+.lead{color:var(--muted);font-size:15px}
+canvas{display:block;width:100%;touch-action:none}
+.full{padding:0;overflow:hidden}.full canvas{height:100%;cursor:grab}
+.round{width:46px;height:46px;border-radius:50%;background:var(--tab-bg);border:1px solid var(--line);display:grid;place-items:center;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.tools{position:absolute;top:10px;right:16px;display:grid;gap:8px}
+.now{position:absolute;left:18px;right:18px;bottom:100px;padding:15px 16px;border-radius:24px;background:var(--tab-bg);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);width:auto}
+.now small{color:var(--muted);font-size:14px}.now h2{margin:2px 0 10px}
+.track{height:7px;border-radius:9px;background:var(--rule);overflow:hidden}.track i{display:block;height:100%;border-radius:9px;background:var(--drop)}
+.now div.ends{display:flex;justify-content:space-between;margin-top:8px;font-size:14.500px}
+.top{display:flex;align-items:center;justify-content:space-between;margin:0 -4px 12px;font-weight:600}.top i{width:46px}
+.map{height:252px;border-radius:8px;margin-bottom:18px}
+.btn{display:flex;width:100%;height:54px;border-radius:27px;background:var(--text);color:var(--bg);font-weight:600;font-size:17px;align-items:center;justify-content:center;gap:9px;margin-top:16px}.btn.alt{background:none;color:var(--text);margin-top:4px}
+.day{display:flex;gap:17px;align-items:center;width:100%;min-height:66px;padding:10px 0;border-top:1px solid var(--rule)}.day .fig{flex:none;width:34px;text-align:center;font-size:24px;line-height:1}.day .fig small{display:block;font:400 12px var(--font);color:var(--muted)}.day:first-child .fig{color:var(--drop)}.day b{display:block;font-size:16px;font-weight:600}.day>span:nth-child(2) small{color:var(--muted);font-size:13.500px;line-height:1.35;display:block}.day svg{margin-left:auto}
+.fact{display:flex;gap:12px;align-items:center;min-height:60px;border-top:1px solid var(--rule)}.fact>span:first-child{width:36px;height:36px;border-radius:10px;background:var(--sunk);display:grid;place-items:center}.fact b{display:block;font-weight:600}.fact small{color:var(--muted);font-size:14px}
+.tabs{right:92px}.plus{position:absolute;z-index:5;right:20px;bottom:22px;width:62px;height:62px;border-radius:50%;background:var(--tab-bg);border:1px solid var(--line);display:grid;place-items:center;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+body[data-at=plan] .tabs,body[data-at=plan] .plus,body[data-at=meet] .tabs,body[data-at=meet] .plus,body[data-at=sea] .tabs,body[data-at=sea] .plus{opacity:0;pointer-events:none}
+.foot{position:absolute;left:20px;right:20px;bottom:30px}
+.sea{padding:0;overflow:hidden}.sea svg{position:absolute;inset:0;width:100%;height:100%}.sea path{animation:swell 6s ease-in-out infinite alternate}.sea path:nth-of-type(2){animation-duration:7.500s}.sea path:nth-of-type(3){animation-duration:9s}@keyframes swell{from{transform:translateX(-30px)}to{transform:translateX(0)}}
+.sea circle{animation:bob 3s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(7px)}}
+.end{position:absolute;left:16px;right:16px;bottom:34px;padding:20px 18px 10px;border-radius:26px;background:rgba(182,222,244,.94);color:#10264a}.end .btn{background:#10264a;color:#f4f8fa}.end .btn.alt{background:none;color:#10264a}
+</style>
+
+<section class="screen full on" data-screen="home">
+  <canvas data-map="home" aria-label="River chart, drag to move"></canvas>
+  <div class="tools"><button class="round" data-go="meet" aria-label="Drops that meet"><i data-i="people"></i></button><button class="round" data-zoom="1.6" aria-label="Zoom in"><i data-i="plus"></i></button><button class="round" data-zoom=".62" aria-label="Zoom out"><i data-i="minus"></i></button></div>
+  <button class="now" data-go="now"><small data-where></small><h2 data-head></h2><div class="track"><i></i></div><div class="ends"><b data-done></b><small data-left></small></div></button>
+</section>
+
+<section class="screen" data-screen="now" data-tab="home">
+  <div class="top"><button class="round" data-go="home" aria-label="Back"><i data-i="back"></i></button>Right now<i></i></div>
+  <p class="lead">3:14 PM, Tuesday, day 12</p><h2>Your drop is on its way to Gothenburg.</h2>
+  <div class="figs" style="grid-template-columns:1fr 1fr"><span><span class="fig">1.6 mph</span><br><small>slower than a walk</small></span><span><span class="fig">610</span><br><small>cubic feet a second</small></span></div>
+  <canvas class="map" data-map="now" style="height:190px"></canvas>
+  <div class="fact"><span><i data-i="clock" data-size="19"></i></span><span><b>Next</b><small>Gothenburg, Tuesday night</small></span></div><div class="fact"><span><i data-i="wave" data-size="19"></i></span><span><b>Last night</b><small>Passing North Platte</small></span></div>
+  <p class="lead" style="border-top:1px solid var(--rule);padding-top:12px">Position is an estimate from today’s river flow. It could be 25 miles off.</p>
+  <button class="btn" data-replay>Replay the trip</button>
+</section>
+
+<section class="screen" data-screen="plan">
+  <div class="top"><button class="round" data-go="home" aria-label="Back"><i data-i="back"></i></button>The way down<i></i></div>
+  <canvas class="map" data-map="plan" style="height:300px"></canvas>
+  <h2>Boulder to the Gulf in about 47 days.</h2>
+  <div class="figs"><span><span class="fig">2,389</span><br><small>river miles</small></span><span><span class="fig">6</span><br><small>rivers</small></span><span><span class="fig">11</span><br><small>states</small></span></div>
+  <p class="lead">Released today, it should arrive around February 11. Floods bring it sooner, ice and dams later.</p>
+  <div class="foot"><button class="btn" data-release>Release it</button></div>
+</section>
+
+<section class="screen" data-screen="log"><h1 style="margin-top:12px">Log</h1><p class="lead" style="margin-bottom:12px">One line a day, all the way down.</p><div data-log></div></section>
+
+<section class="screen" data-screen="meet" data-tab="drops">
+  <div class="top"><button class="round" data-go="home" aria-label="Back"><i data-i="back"></i></button>Drops that meet<i></i></div>
+  <canvas class="map" data-map="meet" style="height:290px"></canvas>
+  <h2>Your drop and the one from Pittsburgh meet near Cairo.</h2><p class="lead" style="margin-top:10px">Mississippi River, around January 14 for yours and January 9 for theirs. After that it is the same water.</p>
+  <div class="foot"><button class="btn" data-toast="Sends a link that opens your drop in their app"><i data-i="link"></i>Send my drop</button></div>
+</section>
+
+<section class="screen sea" data-screen="sea">
+  <svg viewBox="0 0 390 794" preserveAspectRatio="none"><path d="M0 250q55-16 110 0t110 0 110 0 110 0V794H0z" fill="#a9cbdc"/><circle cx="195" cy="245" r="12" fill="#c2187a" stroke="#fff" stroke-width="4"/><path d="M0 340q55-14 110 0t110 0 110 0 110 0V794H0z" fill="#7fb0c9"/><path d="M0 450q55-14 110 0t110 0 110 0 110 0V794H0z" fill="#3f7fa3"/></svg>
+  <div class="end"><h1>It’s in the sea.</h1><p style="margin-top:6px">47 days, 2,389 miles. Sometime next week the sun may lift it back up.</p><button class="btn" data-toast="A poster of the whole trip, ready to share">Make a chart of the trip</button><button class="btn alt" data-go="plan">Release another</button></div>
+</section>
+
+<nav class="tabs"><button class="on" data-go="home"><i data-i="drop"></i>Journey</button><button data-go="log"><i data-i="book"></i>Log</button><button data-go="meet"><i data-i="layers"></i>Drops</button></nav>
+<button class="plus" data-go="plan" aria-label="Release a drop"><i data-i="plus"></i></button>
+
+<script src="/apps/_kit/tour.js"></script>
+<script src="/apps/_kit/phone.js"></script>
+<script src="route.js"></script>
+<script>
+var NOW = 539, MI = .6214, TOTAL = 2389, km = NOW, run = 0;
+var LOG = [['Joins Platte River', 'South Platte River is behind you.'], ['North Platte', 'In World War II, people here gave food to millions of soldiers whose trains stopped.'], ['Ogallala', 'A huge store of water under the plains has this town’s name.'], ['Julesburg', 'It is named for Jules Beni, who had the trading post here.'], ['Passing Crook', '187 miles from the start.'], ['Passing Sterling', '158 miles from the start.'], ['A quiet stretch', 'About 33 miles of river, and no town to tell of.'], ['Passing Orchard', '90 miles from the start.'], ['A quiet stretch', 'About 33 miles of river, and no town to tell of.'], ['Joins South Platte River', 'Saint Vrain Creek is behind you.'], ['Joins Saint Vrain Creek', 'Boulder Creek is behind you.'], ['Released in Boulder', 'From here on it only goes down.']];
+$('[data-log]').innerHTML = LOG.map(function (l, i) { return '<button class="day" data-day="' + (12 - i) + '"><span class="fig">' + (12 - i) + '<small>day</small></span><span><b>' + l[0] + '</b><small>' + l[1] + '</small></span>' + icon('next', 16) + '</button>'; }).join('');
+
+function at(d) {
+  for (var i = 3; i < ROUTE.length; i += 3) if (ROUTE[i + 2] >= d) {
+    var a = ROUTE[i - 1], f = (d - a) / ((ROUTE[i + 2] - a) || 1);
+    return [ROUTE[i - 3] + (ROUTE[i] - ROUTE[i - 3]) * f, ROUTE[i - 2] + (ROUTE[i + 1] - ROUTE[i - 2]) * f];
+  }
+  return ROUTE.slice(-3, -1);
+}
+/* the chart: land, depth contours around the river, the travelled part in magenta */
+function chart(name, o) {
+  var c = $('[data-map="' + name + '"]'), w = c.clientWidth, h = c.clientHeight, r = Math.min(3, devicePixelRatio || 1), g = c.getContext('2d'), night = document.documentElement.classList.contains('night');
+  if (!w) return;
+  if (c.width !== Math.round(w * r) || c.height !== Math.round(h * r)) { c.width = Math.round(w * r); c.height = Math.round(h * r); }
+  g.setTransform(r, 0, 0, r, 0, 0);
+  g.fillStyle = night ? '#24303a' : '#f1e6be'; g.fillRect(0, 0, w, h);
+  var X = function (x) { return (x - o.x) * o.k + w / 2; }, Y = function (y) { return (y - o.y) * o.k + h / 2; };
+  var ink = night ? '#e4edf5' : '#10264a', drop = night ? '#ff5bb0' : '#c2187a';
+  g.strokeStyle = night ? 'rgba(228,237,245,.09)' : 'rgba(16,38,74,.1)'; g.lineWidth = 1; g.fillStyle = night ? 'rgba(228,237,245,.3)' : 'rgba(71,89,122,.55)'; g.font = 'italic 10px Barlow';
+  var s = 72, ox = ((-o.x * o.k + w / 2) % s + s) % s, oy = ((-o.y * o.k + h / 2) % s + s) % s, bx = Math.floor((o.x * o.k - w / 2) / s), by = Math.floor((o.y * o.k - h / 2) / s);
+  for (var x = ox - s; x < w; x += s) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+  for (var y = oy - s; y < h; y += s) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+  for (var i = -1; i < w / s + 1; i++) for (var j = -1; j < h / s + 1; j++) { var n = Math.abs(Math.sin((bx + i) * 12.9 + (by + j) * 78.2) * 437); if (n % 1 < .62) g.fillText(Math.floor(n % 1 * 90 + 4), ox + i * s + 12 + n * 7 % 40, oy + j * s + 18 + n * 13 % 40); }
+  g.lineJoin = g.lineCap = 'round';
+  function line(from, to, branch) {
+    g.beginPath();
+    if (branch) branch.forEach(function (p, i) { g[i ? 'lineTo' : 'moveTo'](X(p[0]), Y(p[1])); });
+    else { var a = at(from), b = at(to); g.moveTo(X(a[0]), Y(a[1])); for (var i = 0; i < ROUTE.length; i += 3) if (ROUTE[i + 2] > from && ROUTE[i + 2] < to) g.lineTo(X(ROUTE[i]), Y(ROUTE[i + 1])); g.lineTo(X(b[0]), Y(b[1])); }
+  }
+  function stroke(color, width, dash) { g.strokeStyle = color; g.lineWidth = width; g.setLineDash(dash || []); g.stroke(); g.setLineDash([]); }
+  var water = night ? ['rgba(31,75,107,.3)', 'rgba(31,75,107,.45)', '#1f4b6b', '#2f6d94'] : ['rgba(169,203,220,.3)', 'rgba(169,203,220,.42)', 'rgba(169,203,220,.75)', '#7fb0c9'], fat = o.fat || 1;
+  [58, 38, 18, 7].forEach(function (width, i) { line(0, 1e5); stroke(water[i], width * fat); if (o.branch) { line(0, 0, o.branch); stroke(water[i], width * fat); } });
+  if (o.dash) { line(o.done || 0, 1e5); stroke(drop, 2.4, [6, 6]); }
+  if (o.branch) { line(0, 0, o.branch); stroke(ink, 2.2, [5, 6]); }
+  if (o.done) { line(0, o.done); stroke(drop, 2.6); }
+  function dot(p, r, fill, edge) { g.beginPath(); g.arc(X(p[0]), Y(p[1]), r, 0, 7); g.fillStyle = fill; g.fill(); g.lineWidth = r > 7 ? 3 : 2; g.strokeStyle = edge; g.stroke(); }
+  g.font = '600 15px "Barlow Condensed"';
+  (o.towns || []).forEach(function (t) { var left = t[3]; dot([t[1], t[2]], 4, '#fff', '#10264a'); g.textAlign = left ? 'right' : 'left'; g.strokeStyle = night ? '#24303a' : '#f1e6be'; g.lineWidth = 4; var tx = X(t[1]) + (left ? -11 : 11), ty = Y(t[2]) + (t[4] || 4); g.strokeText(t[0], tx, ty); g.fillStyle = ink; g.fillText(t[0], tx, ty); });
+  g.textAlign = 'left';
+  if (o.ring) dot(o.ring, 10, '#fff', ink);
+  if (o.drop) dot(o.drop, 8.500, drop, '#fff');
+}
+var view = { x: 0, y: 0, k: 38 };
+function near(k) { return TOWNS.filter(function (t, i) { return k > 20 || i % 2 === 0; }).map(function (t, i) { return [t[0].split(',')[0], t[1], t[2], i % 2]; }); }
+function home() {
+  var miles = Math.round(km * MI), day = Math.max(1, Math.min(12, Math.ceil(km / 45))), next = TOWNS.find(function (t) { return t[3] > km; });
+  chart('home', { x: view.x, y: view.y, k: view.k, done: km, drop: at(km), towns: near(view.k), fat: Math.min(1.3, .5 + view.k / 50) });
+  $('[data-where]').textContent = 'Day ' + day + ', ' + (km < 35 ? 'Boulder Creek' : km < 60 ? 'Saint Vrain Creek' : km < 506 ? 'South Platte River' : 'Platte River');
+  $('[data-head]').textContent = 'On the way to ' + next[0].split(',')[0];
+  $('[data-done]').textContent = miles + ' miles'; $('[data-left]').textContent = (TOTAL - miles).toLocaleString('en-US') + ' to go';
+  $('.track i').style.width = Math.max(2, miles / TOTAL * 100) + '%';
+}
+function center() { var p = at(km); view.x = p[0]; view.y = p[1] + 90 / view.k; }
+function draw() {
+  home();
+  var p = at(NOW), pit = [['Pittsburgh', OHIO[0][0], OHIO[0][1], 1, -12]];
+  chart('now', { x: p[0] - 1, y: p[1], k: 34, done: NOW, drop: p, towns: near(34), fat: .9 });
+  chart('plan', { x: 95, y: 60, k: 1.72, dash: true, fat: .42, drop: at(0), towns: [['Platte River', at(700)[0], at(700)[1], 0, -9], ['Missouri River', at(1250)[0], at(1250)[1], 1, 14], ['Mississippi River', at(2700)[0], at(2700)[1], 1]] });
+  chart('meet', { x: 135, y: 58, k: 1.24, dash: true, done: NOW, branch: OHIO, fat: .34, ring: [168.050, 44.410], towns: [['You, Boulder', at(0)[0], at(0)[1], 0, 20]].concat(pit) });
+}
+/* replay: the drop runs the trip so far, the chart keeps it in sight */
+function replay() {
+  var id = ++run, t0 = performance.now(); show('home'); view.k = 26;
+  (function step(t) {
+    if (id !== run) return;
+    var f = Math.min(1, (t - t0) / 9000); km = 4 + (NOW - 4) * f; view.k = 26 + 12 * f; center(); home();
+    if (f < 1) requestAnimationFrame(step);
+  })(t0);
+}
+function reset() { run++; km = NOW; view.k = 38; center(); }
+var map = $('[data-map="home"]'), last;
+map.addEventListener('pointerdown', function (e) { if (km !== NOW) reset(); run++; last = [e.clientX, e.clientY]; map.setPointerCapture(e.pointerId); });
+map.addEventListener('pointermove', function (e) { if (!e.buttons || !last) return; view.x -= (e.clientX - last[0]) / view.k; view.y -= (e.clientY - last[1]) / view.k; last = [e.clientX, e.clientY]; home(); });
+on('[data-zoom]', function (b) { run++; var k = Math.max(3, Math.min(90, view.k * b.dataset.zoom)), h = map.clientHeight; view.k = k; if (k < 6 || k > 30) center(); home(); });
+on('[data-replay]', replay);
+on('[data-release]', function () { toast('It rained on Boulder. Off it goes.'); replay(); });
+on('[data-day]', function (b) { var d = +b.dataset.day; show('home'); run++; km = d === 12 ? NOW : Math.max(4, d * 45); view.k = 38; center(); home(); });
+addEventListener('screen', function () { requestAnimationFrame(draw); });
+addEventListener('resize', draw);
+
+reset(); document.body.dataset.at = 'home'; draw();
+if (document.fonts) Promise.all(['600 15px "Barlow Condensed"', 'italic 10px Barlow'].map(function (f) { return document.fonts.load(f); })).then(draw);
+tour({
+  os: function (os) { document.documentElement.dataset.os = os; },
+  chapters: {
+    home: function (auto) { reset(); show('home'); if (auto) setTimeout(replay, 500); },
+    plan: function () { reset(); show('plan'); },
+    log: function () { reset(); show('log'); },
+    meet: function () { reset(); show('meet'); },
+    sea: function () { reset(); show('sea'); }
+  }
+});
+</script>

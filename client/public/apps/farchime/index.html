@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Farchime · tour</title>
+<link rel="stylesheet" href="/apps/_kit/phone.css">
+<style>
+/* Farchime (SwiftUI) for the kutluhangul.com tour. Colours and layout from docs/design; the winds are sample readings and
+   the tubes are synthesized in the browser, five partials each, so they really ring when you pull or tap them. */
+@font-face{font-family:Jost;src:url(jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#dce5e1;--top:#eff5f2;--low:#d0ddd8;--text:#182624;--muted:#4a5b57;--accent:#1d4a44;--box:#ebf1ee;--rule:#c6d3ce;--line:rgba(255,255,255,.6);--tab-bg:rgba(235,241,238,.72);--tab-on:#bdebdf;--font:Jost,system-ui,sans-serif}
+.night{--bg:#0e1817;--top:#0e1817;--low:#1b2e2b;--text:#e9f1ee;--muted:#9db0ab;--accent:#c7a25a;--box:#182523;--rule:#22312e;--line:#22312e;--tab-bg:rgba(24,37,35,.76);--tab-on:#2a3d39}
+body{background:linear-gradient(var(--top),var(--bg) 50%,var(--low));font-size:16px;transition:background .5s}
+h1{font-size:40px;font-weight:300;letter-spacing:-.02em;line-height:1.1}h2{font-size:30px;font-weight:300;letter-spacing:-.01em;line-height:1.2}
+small{color:var(--muted);font-size:13.500px;letter-spacing:.01em}
+.bar{display:flex;align-items:center;justify-content:space-between;height:46px;font-size:19px}
+.glass{width:44px;height:44px;border-radius:50%;background:var(--tab-bg);border:1px solid var(--line);display:grid;place-items:center;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.chime{position:relative;display:flex;justify-content:center;gap:34px;height:380px;margin:0 -20px}
+.hang{position:relative;width:26px;transform-origin:50% 0;touch-action:none;cursor:grab;will-change:transform}
+.hang:before{content:"";position:absolute;left:50%;top:0;height:var(--cord);width:1px;background:var(--text);opacity:.35}
+.tube{position:absolute;left:3px;top:var(--cord);width:20px;height:var(--len);border-radius:10px;background:linear-gradient(90deg,var(--d),var(--b) 22%,var(--h) 45%,var(--b) 70%,var(--d));box-shadow:0 10px 22px -8px rgba(0,0,0,.3)}
+.wave{position:absolute;left:50%;top:calc(var(--cord) + var(--len) * .6);width:20px;height:20px;margin:-10px;border:1px solid var(--b);border-radius:50%;opacity:0;pointer-events:none}.wave.go{animation:out 1.7s ease-out}@keyframes out{0%{opacity:.9;transform:none}100%{opacity:0;transform:scale(9)}}
+.brass{--b:#c7a25a;--h:#e8cf96;--d:#8a6c32}.copper{--b:#be7b5a;--h:#e2b096;--d:#7e4a31}.steel{--b:#93a7a9;--h:#cedcdd;--d:#5b6e70}.iron{--b:#5e6e6c;--h:#899a98;--d:#394544}
+.who{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;border-top:1px solid var(--rule);font-size:16px}.who i{width:7px;height:28px;border-radius:9px;background:linear-gradient(90deg,var(--d),var(--h),var(--d))}.who small{margin-left:auto}
+.box{background:var(--box);border-radius:24px;padding:6px 18px;margin-top:16px}.box .who:first-child{border:0}.box .who{min-height:60px}
+.listen{position:absolute;z-index:5;right:20px;bottom:24px;width:58px;height:58px;border-radius:50%;background:#1d4a44;color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px -8px rgba(0,0,0,.4);transition:.25s}.listen.on{background:#c7a25a;color:#182624}
+.tabs{right:92px}.tabs button{font-weight:500}
+body[data-at=night] .tabs,body[data-at=night] .listen,body[data-at=tune] .tabs,body[data-at=tune] .listen{opacity:0;pointer-events:none}
+.dark{background:#000;color:#d8cfb8;text-align:center;padding-top:0}.dark .chime{height:440px;gap:20px;opacity:.72}.dark small{color:#77705f}
+.pills{display:inline-flex;background:#15130f;border-radius:30px;padding:5px}.pills button{padding:11px 16px;border-radius:26px;font-size:14px;color:#a49b84}.pills .on{background:#4a3b1c;color:#e8cf96}
+.seg{display:flex;background:var(--rule);border-radius:22px;padding:4px;margin:8px 0 14px}.seg button{flex:1;height:38px;border-radius:19px;text-align:center;font-size:14.500px}.seg .on{background:var(--top);box-shadow:0 3px 8px rgba(0,0,0,.08)}
+.opt{display:flex;align-items:center;gap:14px;border-top:1px solid var(--rule);min-height:66px}.opt small:first-child{flex:1}
+.metal{width:28px;height:36px;border-radius:14px;background:linear-gradient(90deg,var(--d),var(--h) 50%,var(--d))}.metal.on{outline:1.5px solid var(--b);outline-offset:4px}
+input[type=range]{width:100%;accent-color:#1d4a44;height:34px}
+.btn{width:100%;height:56px;border-radius:28px;background:#1d4a44;color:#fff;text-align:center;font-size:17px;margin-top:16px}
+.pair{display:flex}.pair i{width:20px;height:20px;border-radius:50%;background:#c7a25a}.pair i+i{background:#be7b5a;margin-left:-7px}
+</style>
+
+<section class="screen on" data-screen="chime">
+  <div class="bar"><button class="glass" data-night aria-label="Light or dark"><i data-i="moon"></i></button>Farchime<button class="glass" data-toast="Pick a person, a city and a metal" aria-label="Hang a person"><i data-i="plus"></i></button></div>
+  <div class="chime" data-chime></div>
+  <h2 data-headline></h2><small data-sub></small><div data-winds style="margin-top:12px"></div>
+</section>
+<section class="screen" data-screen="people"><h1 style="margin-top:26px">People</h1><small>5 of 8 tubes hung</small><div class="box" data-people></div><p style="text-align:center;margin-top:16px"><small>Sorted by live wind · Tap to tune a tube</small></p></section>
+<section class="screen" data-screen="tune" data-tab="people">
+  <div class="bar"><button class="glass" data-go="people" aria-label="Back"><i data-i="back"></i></button><button data-go="people" style="font-size:16px">Done</button></div>
+  <h1 style="font-size:34px;margin-top:8px" data-tune></h1><div class="chime" style="height:250px;gap:30px;margin-top:12px" data-notes></div>
+  <div class="box" style="padding:14px 18px"><small>Octave</small><div class="seg" data-octave><button data-o=".5">4 · Deep</button><button class="on" data-o="1">5 · Middle</button><button data-o="2">6 · High</button></div>
+    <div class="opt"><small>Alloy</small><button class="metal brass" data-m="brass" aria-label="Brass"></button><button class="metal copper" data-m="copper" aria-label="Copper"></button><button class="metal steel" data-m="steel" aria-label="Steel"></button><button class="metal iron" data-m="iron" aria-label="Iron"></button></div>
+    <div class="opt" style="display:block;padding-top:14px"><span style="display:flex;justify-content:space-between"><small>Rings above</small><span data-above></span></span><input type="range" min="2" max="20" value="6" data-range aria-label="Wind threshold"></div></div>
+  <button class="btn" data-all>Hear with everyone</button>
+</section>
+<section class="screen" data-screen="rings"><h1 style="margin-top:26px">Rings</h1><div class="seg" style="margin-top:18px"><button class="on" data-span>Day</button><button data-span>Week</button><button data-span>Year</button></div>
+  <button class="box" style="display:flex;width:100%;align-items:center;gap:14px;padding:16px 18px;border-radius:30px" data-both><span class="pair"><i></i><i></i></span><span>Mom &amp; Ellie rang together<br><small>9:14 PM · 5,600 miles apart</small></span></button>
+  <div class="box" data-log></div></section>
+<section class="screen" data-screen="settings"><h1 style="margin-top:26px">Settings</h1><div class="box"><div class="who">Wind source<small>Open-Meteo</small></div><div class="who">Units<small>mph</small></div><div class="who">Sound<small>Mixes with your music</small></div></div></section>
+<section class="screen dark" data-screen="night"><div class="chime" data-dark></div><h2 style="font-size:22px">Mom · İzmir</h2><p style="margin:6px 0 4px" data-left>42 min remaining</p><small>Screen will dim in 30s · Audio continues</small><div style="margin-top:44px;display:flex;justify-content:center;gap:12px"><span class="pills"><button data-min="30">30m</button><button class="on" data-min="60">1h</button><button data-min="0">All night</button></span><button class="glass" style="background:#15130f;border:0" data-go="chime" aria-label="End listening"><i data-i="x"></i></button></div></section>
+
+<nav class="tabs"><button class="on" data-go="chime"><i data-i="note"></i>Chime</button><button data-go="people"><i data-i="people"></i>People</button><button data-go="rings"><i data-i="bell"></i>Rings</button><button data-go="settings"><i data-i="gear"></i>Settings</button></nav>
+<button class="listen" aria-label="Listen"><i data-i="wave" data-size="26"></i></button>
+
+<script src="/apps/_kit/tour.js"></script>
+<script src="/apps/_kit/phone.js"></script>
+<script>
+var P = [['Mom', 'İzmir', 'brass', 'C', 523.25, 11, 74, 226], ['Ellie', 'Chicago', 'copper', 'D', 587.33, 5, 60, 194], ['Kenji', 'Kyoto', 'steel', 'E', 659.26, 1, 46, 164], ['Nora', 'Bergen', 'iron', 'G', 783.99, 16, 34, 132], ['Can', 'Berlin', 'brass', 'A', 880, 3, 22, 104]];
+var tuned = P.map(function () { return { octave: 1, above: 6 }; }), who = 0, listening = false, context, run = 0;
+function feel(w) { return w < 2 ? 'Still' : w < 5 ? 'Soft air' : w < 9 ? 'Light breeze' : w < 14 ? 'Breezy' : 'Brisk'; }
+function hang(i) { var p = P[i]; return '<button class="hang ' + p[2] + '" data-hang="' + i + '" aria-label="Ring ' + p[0] + '" style="--cord:' + p[6] + 'px;--len:' + p[7] + 'px"><span class="tube"></span><span class="wave"></span></button>'; }
+function draw() {
+  var all = P.map(function (p, i) { return hang(i); }).join(''), order = P.map(function (p, i) { return i; }).sort(function (a, b) { return P[b][5] - P[a][5]; });
+  $('[data-chime]').innerHTML = all; $('[data-dark]').innerHTML = all;
+  var top = P[order[0]];
+  $('[data-headline]').textContent = feel(top[5]) + ' in ' + top[1]; $('[data-sub]').textContent = top[0] + ' · ' + top[5] + ' mph · ' + top[2][0].toUpperCase() + top[2].slice(1);
+  $('[data-winds]').innerHTML = order.slice(1, 4).map(function (i) { return '<button class="who ' + P[i][2] + '" data-hang-row="' + i + '"><i></i>' + P[i][0] + ' — ' + P[i][1] + '<small>' + feel(P[i][5]).toLowerCase() + ' · ' + P[i][5] + ' mph</small></button>'; }).join('');
+  $('[data-people]').innerHTML = order.map(function (i) { return '<button class="who ' + P[i][2] + '" data-open="' + i + '"><i></i>' + P[i][0] + ' · ' + P[i][1] + ' · ' + P[i][3] + (tuned[i].octave === .5 ? 4 : tuned[i].octave === 2 ? 6 : 5) + '<small>' + feel(P[i][5]) + ' · ' + P[i][5] + ' mph</small></button>'; }).join('');
+  $('[data-log]').innerHTML = [['9:14 PM', 0, 'with Ellie'], ['8:47 PM', 0, 'Breezy'], ['7:30 PM', 3, 'Brisk'], ['6:12 PM', 1, 'Soft air']].map(function (r) { return '<button class="who ' + P[r[1]][2] + '" data-hang-row="' + r[1] + '"><i></i>' + r[0] + ' — ' + P[r[1]][0] + ' · ' + P[r[1]][1] + '<small>' + r[2] + '</small></button>'; }).join('');
+  $('[data-tune]').textContent = 'Tune ' + P[who][0] + '’s tube';
+  $('[data-notes]').innerHTML = P.map(function (p, i) { return '<button class="hang ' + (i === who ? P[who][2] : 'steel') + '" data-hang="' + i + '" aria-label="' + p[3] + '" style="--cord:32px;--len:' + (180 - i * 22) + 'px;opacity:' + (i === who ? 1 : .55) + '"><span class="tube"></span><span class="wave"></span></button>'; }).join('');
+  $$('[data-m]').forEach(function (b) { b.classList.toggle('on', b.dataset.m === P[who][2]); });
+  $$('[data-o]').forEach(function (b) { b.classList.toggle('on', +b.dataset.o === tuned[who].octave); });
+  $('[data-range]').value = tuned[who].above; $('[data-above]').textContent = tuned[who].above + ' mph (' + feel(tuned[who].above) + ')';
+}
+/* a tube is a free bar: its partials sit at 1, 2.76, 5.4 and 8.93 */
+var LIFE = { brass: 3.6, copper: 2.8, steel: 4.4, iron: 2 };
+function sound(i) {
+  if (!context) return;
+  var out = context.createGain(), t = context.currentTime, f = P[i][4] * tuned[i].octave, life = LIFE[P[i][2]];
+  out.gain.value = .16; out.connect(context.destination);
+  [[1, 1], [2.756, .42], [5.404, .16], [8.933, .06]].forEach(function (p) {
+    if (f * p[0] > 14000) return;
+    var o = context.createOscillator(), g = context.createGain(), l = life / Math.sqrt(p[0]);
+    o.frequency.value = f * p[0]; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(p[1], t + .004); g.gain.exponentialRampToValueAtTime(.0004, t + l);
+    o.connect(g).connect(out); o.start(t); o.stop(t + l);
+  });
+}
+addEventListener('pointerdown', function () { context = context || new (window.AudioContext || window.webkitAudioContext)(); if (context.state === 'suspended') context.resume(); }, true);
+var angle = P.map(function () { return 0; }), speed = P.map(function () { return 0; }), held = -1;
+function ring(i, force) {
+  sound(i); speed[i] += (i % 2 ? 1 : -1) * (force || .9);
+  $$('[data-hang="' + i + '"] .wave').forEach(function (w) { w.classList.remove('go'); void w.getBoundingClientRect(); w.classList.add('go'); });
+}
+/* each tube swings on its cord, pushed by its own city's wind */
+var still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function swing(t) {
+  P.forEach(function (p, i) {
+    if (i !== held) { var push = still ? 0 : Math.sin(t / 900 + i * 2.1) * Math.sin(t / 2300 + i) * p[5] * .0045; speed[i] = (speed[i] - angle[i] * .035 + push) * .975; angle[i] += speed[i]; }
+    $$('[data-hang="' + i + '"]').forEach(function (h) { h.style.transform = 'rotate(' + angle[i].toFixed(2) + 'deg)'; });
+  });
+  requestAnimationFrame(swing);
+})(0);
+var grab;
+document.addEventListener('pointerdown', function (e) { var h = e.target.closest('[data-hang]'); if (!h) return; held = +h.dataset.hang; grab = { x: e.clientX, pull: 0 }; h.setPointerCapture(e.pointerId); });
+document.addEventListener('pointermove', function (e) { if (held < 0) return; grab.pull = (e.clientX - grab.x) / 5; angle[held] = Math.max(-16, Math.min(16, -grab.pull)); speed[held] = 0; });
+['pointerup', 'pointercancel'].forEach(function (n) { document.addEventListener(n, function () { if (held < 0) return; var i = held; held = -1; ring(i, Math.abs(grab.pull) > 1 ? .1 : 1); }); });
+document.addEventListener('keydown', function (e) { var h = e.target.closest && e.target.closest('[data-hang]'); if (h && (e.key === 'Enter' || e.key === ' ')) ring(+h.dataset.hang); });
+
+function all() { P.forEach(function (p, i) { setTimeout(function () { ring(i, .7); }, i * 210); }); }
+function listen(on) { listening = on; $('.listen').classList.toggle('on', on); }
+setInterval(function () { if (!listening && document.body.dataset.at !== 'night') return; var awake = P.map(function (p, i) { return i; }).filter(function (i) { return P[i][5] >= Math.min(tuned[i].above, 5) - 2; }); ring(awake[Math.floor(Math.random() * awake.length)], .6); }, 1900);
+on('.listen', function () { listen(!listening); if (listening) { all(); toast('Listening to five cities'); } });
+on('[data-night]', function () { document.documentElement.classList.toggle('night'); });
+on('[data-hang-row]', function (b) { ring(+b.dataset.hangRow); });
+on('[data-open]', function (b) { who = +b.dataset.open; draw(); show('tune'); });
+on('[data-m]', function (b) { P[who][2] = b.dataset.m; draw(); ring(who); });
+on('[data-o]', function (b) { tuned[who].octave = +b.dataset.o; draw(); ring(who); });
+on('[data-all]', all);
+on('[data-both]', function () { ring(0); setTimeout(function () { ring(1); }, 160); });
+on('[data-span]', function (b) { $$('[data-span]').forEach(function (x) { x.classList.toggle('on', x === b); }); });
+on('[data-min]', function (b) { $$('[data-min]').forEach(function (x) { x.classList.toggle('on', x === b); }); $('[data-left]').textContent = +b.dataset.min ? b.dataset.min + ' min remaining' : 'All night'; });
+$('[data-range]').addEventListener('input', function () { tuned[who].above = +this.value; $('[data-above]').textContent = this.value + ' mph (' + feel(+this.value) + ')'; });
+
+function later(ms, f) { var id = run; setTimeout(function () { if (id === run) f(); }, ms); }
+function start(name) { run++; listen(false); document.documentElement.classList.remove('night'); show(name); }
+draw(); document.body.dataset.at = 'chime';
+tour({
+  chapters: {
+    chime: function (auto) { start('chime'); if (auto) { later(600, all); later(2600, function () { ring(3, 1.2); }); } },
+    people: function () { start('people'); },
+    tune: function (auto) { who = 0; P[0][2] = 'brass'; tuned[0].octave = 1; draw(); start('tune'); if (auto) { later(1000, function () { ring(0); }); later(2300, function () { P[0][2] = 'copper'; draw(); ring(0); }); later(3700, function () { P[0][2] = 'brass'; tuned[0].octave = 2; draw(); ring(0); }); } },
+    rings: function (auto) { start('rings'); },
+    night: function (auto) { start('night'); if (auto) later(700, function () { ring(0, 1.1); }); }
+  }
+});
+</script>

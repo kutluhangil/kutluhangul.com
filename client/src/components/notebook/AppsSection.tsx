@@ -139,7 +139,7 @@ export function AppsSection() {
             Things you <Highlight>install</Highlight>.
           </>
         }
-        intro="Not websites: apps for the Mac, Linux and your phone. Each one below is a working copy you can click through. Pick an app and the window turns into it; the chapters move on by themselves."
+        intro="Not websites: apps for your computer and your phone. Each one below is a working copy you can click through. Pick an app and the window turns into it; the chapters move on by themselves."
       />
 
       <div className="nb-page-gutter pb-[clamp(64px,12svh,140px)]">
@@ -386,6 +386,7 @@ export function AppsSection() {
                   <ArrowUpRight className="size-4" aria-hidden />
                 </a>
               )}
+              {app.repo && (
               <a
                 href={`https://github.com/kutluhangil/${app.repo}`}
                 target="_blank"
@@ -398,6 +399,7 @@ export function AppsSection() {
                 </span>
                 kutluhangil/{app.repo}
               </a>
+              )}
             </div>
           </motion.div>
         </AnimatePresence>

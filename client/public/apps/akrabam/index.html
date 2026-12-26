@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Akrabam · tour</title>
+<link rel="stylesheet" href="/apps/_kit/phone.css">
+<style>
+/* Akrabam (SwiftUI and Compose) for the kutluhangul.com tour. Colours from shared/tokens/tokens.json, the rules from
+   shared/kinship/rules.tr.json and the voices the app ships, so every chain here resolves the way it does on a phone. */
+@font-face{font-family:Fraunces;src:url(fraunces.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Nunito;src:url(nunito-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Nunito;src:url(nunito-700.woff2) format("woff2");font-weight:600 800;font-display:swap}
+:root{--bg:#fbf3ec;--text:#2b1a12;--muted:#6e584b;--accent:#a8482a;--line:rgba(255,255,255,.85);--tab-bg:rgba(255,255,255,.62);--tab-on:#fff;--font:Nunito,system-ui,sans-serif;--sand:#f0e2d6;--hero:#ffdbcf;--onhero:#3d0f00;--shadow:0 10px 30px rgba(80,40,20,.08);--card:#fff}
+:root[data-os=android]{--bg:#fdf6f0}
+body:before,body:after{content:"";position:absolute;border-radius:50%;opacity:.7}
+body:before{top:-150px;right:-110px;width:330px;height:330px;background:#fad3c2}
+body:after{top:250px;left:-170px;width:300px;height:300px;background:#f6e2c4}
+:root[data-os=android] body:before,:root[data-os=android] body:after{display:none}
+.screen{z-index:1}
+.eye{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+h1,.term{font-family:Fraunces,Georgia,serif;font-weight:600}
+h1{font-size:32px;letter-spacing:-.02em;line-height:1.15;margin-bottom:14px}
+.card{background:var(--card);border-radius:26px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+:root[data-os=android] .hero{background:var(--hero);color:var(--onhero);box-shadow:none}
+.chain{display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-height:34px;font-size:12px;color:var(--muted)}
+.chain button{padding:6px 11px;border-radius:13px;background:var(--bg);color:var(--text);font-weight:700;font-size:13px}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 4px}
+.term{font-size:46px;line-height:1.08;color:var(--accent);transition:opacity .24s,filter .24s}
+.term.long{font-size:30px}.term.swap{opacity:0;filter:blur(6px)}
+:root[data-os=android] .term{color:var(--onhero)}
+.say{flex:none;width:48px;height:48px;border-radius:50%;background:var(--bg);display:grid;place-items:center;transition:background .2s,color .2s}
+.say.on{background:var(--accent);color:#fff}
+.desc{font-size:14px;color:var(--muted);min-height:40px}
+.pill{display:inline-block;margin-top:10px;padding:6px 12px;border-radius:99px;background:rgba(233,201,168,.5);font-size:13px;font-weight:700}
+.dual{display:grid;gap:8px}.dual small{color:var(--muted);font-weight:700;font-size:12px}
+.bar{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:12px}
+.bar button{font-size:13px;color:var(--muted);font-weight:700;margin-left:12px}
+.steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.steps button{min-height:50px;border-radius:16px;background:var(--bg);font-weight:700;font-size:13.5px;text-align:center;transition:transform .14s,background .2s}
+.steps button:active,.steps button.hit{transform:scale(.95);background:var(--hero)}
+.pills{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 14px;padding:0 20px}
+.pills::-webkit-scrollbar{display:none}
+.pills button{flex:none;height:36px;padding:0 15px;border-radius:18px;background:var(--card);font-weight:700;font-size:13.5px}
+.pills button.on{background:var(--hero);color:var(--onhero)}
+.row{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:9px 0;border-bottom:1px solid var(--sand)}
+.row:last-child{border:0}.row b{display:block;font-size:15.5px}.row small{display:block;font-size:12.5px;color:var(--muted)}.row em{font-style:normal;font-weight:700;color:var(--accent);white-space:nowrap}
+.fab{position:absolute;z-index:4;right:20px;bottom:100px;width:58px;height:58px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px rgba(80,30,10,.35);transition:opacity .2s,transform .2s}
+body:not([data-at=calc]) .fab{opacity:0;transform:scale(.6);pointer-events:none}
+:root[data-os=android] .fab{border-radius:18px}
+.treebox{background:var(--bg);border-radius:22px;padding:16px;display:grid;gap:12px;margin-top:12px}
+.path{font-size:12px;font-weight:700;color:var(--accent)}
+.flow{height:3px;border-radius:9px;background:var(--accent);transform-origin:0 50%;animation:flow .5s ease-out}
+@keyframes flow{from{transform:scaleX(0)}}
+.gen{display:flex;flex-wrap:wrap;gap:8px}
+.gen button{padding:9px 13px;border-radius:15px;background:var(--card);font-weight:700;font-size:13px;transition:.25s}
+.gen button.path-on{background:var(--hero);color:var(--onhero)}
+.gen button.sel{background:var(--accent);color:#fff}
+.find{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border-radius:18px;background:var(--card);color:var(--muted);margin-bottom:12px}
+.find input{flex:1;min-width:0;border:0;background:none;outline:0;color:var(--text);user-select:text;-webkit-user-select:text}
+.seg{display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:13px;background:rgba(110,88,75,.13);margin-bottom:14px}
+.seg button{height:34px;border-radius:10px;text-align:center;font-weight:700;font-size:13.5px}.seg button.on{background:var(--card);box-shadow:0 2px 8px rgba(80,40,20,.12)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.opts button{min-height:56px;border-radius:18px;background:var(--bg);font-weight:700;text-align:center;font-size:15.5px;transition:.2s}
+.opts .right{background:#cfe6cf;color:#17401d}.opts .wrong{background:#f6cfc4;color:#5d1607}
+h2{font-size:16px;margin:4px 0 8px}
+:root[data-os=android] .tabs{left:0;right:0;bottom:0;height:78px;border-radius:0;padding:10px 6px 14px;background:#f4e6da;border:0;box-shadow:none}
+:root[data-os=android] .tabs button.on{background:none;color:var(--text)}
+:root[data-os=android] .tabs .ic{width:58px;height:30px;padding:4px 0;border-radius:15px}
+:root[data-os=android] .tabs button.on .ic{background:var(--hero)}
+</style>
+
+<section class="screen on" data-screen="calc">
+  <p class="eye">WHO IS WHO?</p><h1>Akrabam</h1>
+  <div class="card hero"><div class="chain" data-chain></div><div data-result></div></div>
+  <div class="pills" data-regions></div>
+  <div class="card"><div class="bar"><span>Add step to chain</span><span><button data-undo>Undo</button><button data-reset>Reset</button></span></div><div class="steps" data-steps></div></div>
+  <h2>Recent queries</h2><div class="card" data-recent style="padding:6px 18px"></div>
+</section>
+
+<section class="screen" data-screen="tree">
+  <p class="eye">WHO IS WHO?</p>
+  <div style="display:flex;justify-content:space-between;align-items:center"><h1>Family Tree</h1><button data-toast="Add a person from the chain in the calculator" style="height:40px;padding:0 14px;border-radius:20px;background:var(--accent);color:#fff;font-weight:700;font-size:14px;margin-bottom:12px">+ Add person</button></div>
+  <div class="card" data-tree></div>
+</section>
+
+<section class="screen" data-screen="learn">
+  <p class="eye">DICTIONARY &amp; KIDS MODE</p><h1>Learn</h1>
+  <div class="seg"><button class="on" data-mode="dict">Dictionary</button><button data-mode="quiz">Who is this?</button></div>
+  <div data-dict><label class="find"><i data-i="search" data-size="19"></i><input data-q placeholder="Search term or meaning" aria-label="Search the dictionary"></label>
+    <div class="pills" data-kinds><button class="on" data-kind="">All</button><button data-kind="blood">Blood</button><button data-kind="marriage">Marriage</button></div><div data-list></div></div>
+  <div data-quiz hidden></div>
+</section>
+
+<section class="screen" data-screen="settings">
+  <h1>Settings</h1>
+  <h2>Speaker gender</h2><div class="card" data-speakers style="padding:6px 18px"></div>
+  <p style="font-size:13px;color:var(--muted)">Sources: TDK Turkish Dictionary · Turkish Civil Code (Art. 17–18). All data stays on device; no account or ads.</p>
+</section>
+
+<button class="fab" data-voice aria-label="Ask by voice"><i data-i="mic"></i></button>
+<nav class="tabs"><button class="on" data-go="calc"><i data-i="calc"></i>Calculate</button><button data-go="tree"><i data-i="tree"></i>Tree</button><button data-go="learn"><i data-i="book"></i>Learn</button><button data-go="settings"><i data-i="gear"></i>Settings</button></nav>
+
+<script src="/apps/_kit/tour.js"></script>
+<script src="/apps/_kit/phone.js"></script>
+<script src="rules.js"></script>
+<script>
+var STEPS = [['Mother', ['P', 'f']], ['Father', ['P', 'm']], ['Sister', ['S', 'f']], ['Brother', ['S', 'm']], ['Older sister', ['S', 'f', 'older']], ['Older brother', ['S', 'm', 'older']], ['Wife', ['Sp', 'f']], ['Husband', ['Sp', 'm']], ['Son', ['C', 'm']], ['Daughter', ['C', 'f']]];
+var RECENT = [["My wife's sister", [['Sp', 'f'], ['S', 'f']], 'm'], ["My husband's brother's wife", [['Sp', 'm'], ['S', 'm'], ['Sp', 'f']], 'f'], ["My wife's sister's husband", [['Sp', 'f'], ['S', 'f'], ['Sp', 'm']], 'm']];
+var TREE = [['Anneannen', -2, [['P', 'f'], ['P', 'f']]], ['Annen', -1, [['P', 'f']]], ['Teyzen Fatma', -1, [['P', 'f'], ['S', 'f']]], ['Ahmet', -1, [['P', 'f'], ['S', 'f'], ['Sp', 'm']]], ['Dayın Kerem', -1, [['P', 'f'], ['S', 'm']]], ['You', 0, []], ['Kuzenin Elif', 0, [['P', 'f'], ['S', 'f'], ['C', 'f']]]];
+var SPEAKERS = [['f', 'Female', "Husband's sister → Görümce"], ['m', 'Male', "Wife's sister → Baldız"], ['?', 'Prefer not to say', 'Both options are shown for gender-dependent terms']];
+var chain = [['P', 'f'], ['S', 'm'], ['Sp', 'f']], speaker = '?', region = 'genel', picked = 3, playing = null, audio = null;
+
+/* the app's resolver: simplify the chain, score it against the rules, fall back to the longest known prefix */
+function norm(s) { return { r: s[0], x: s[1] || '?', a: s[2] || '?' }; }
+function stepName(s) { var k = STEPS.find(function (d) { return d[1][0] === s.r && d[1][1] === s.x && (d[1][2] || '?') === s.a; }); return k ? k[0].toLowerCase() : s.r; }
+function simplify(cur, sp) {
+  for (var changed = true; changed;) {
+    changed = false;
+    var out = [];
+    for (var i = 0; i < cur.length; i++) {
+      var a = cur[i], b = cur[i + 1];
+      if (b) {
+        if (a.r === 'Sp' && b.r === 'Sp') { i++; changed = true; continue; }
+        if (a.r === 'S' && b.r === 'P') { out.push(b); i++; changed = true; continue; }
+        if (a.r === 'P' && b.r === 'C' && b.a !== '?') { out.push({ r: 'S', x: b.x, a: b.a }); i++; changed = true; continue; }
+        if (!out.length && a.r === 'C' && b.r === 'P' && sp !== '?' && b.x !== '?') { if (b.x !== sp) out.push({ r: 'Sp', x: b.x, a: '?' }); i++; changed = true; continue; }
+      }
+      out.push(a);
+    }
+    cur = out;
+  }
+  return cur;
+}
+function score(a, p) {
+  if (a.length !== p.length) return -1;
+  for (var i = 0, n = 0; i < a.length; i++) {
+    var s = a[i], q = norm(p[i]);
+    if (s.r !== q.r || (q.x !== '?' && s.x !== q.x) || (q.a !== '?' && s.a !== q.a)) return -1;
+    n += 10 + (q.x !== '?' ? 4 : s.x === '?' ? 2 : 0) + (q.a !== '?' ? 3 : s.a === '?' ? 1 : 0);
+  }
+  return n;
+}
+function exact(steps, sp) {
+  var best = null, top = -1;
+  KIN.terms.forEach(function (t) {
+    if (t.s !== 'any' && t.s !== sp) return;
+    t.ch.forEach(function (c) { var n = score(steps, c); if (n >= 0 && t.s === sp) n += 20; if (n > top) { top = n; best = t; } });
+  });
+  return best;
+}
+function label(t) { return t.v[region] || t.v.genel || t.t; }
+function reverse(steps, sp) {
+  var sexes = [sp].concat(steps.map(function (s) { return s.x; })), out = [];
+  for (var i = steps.length - 1; i >= 0; i--) out.push({ r: { P: 'C', C: 'P' }[steps[i].r] || steps[i].r, x: sexes[i], a: { older: 'younger', younger: 'older' }[steps[i].a] || '?' });
+  var to = sexes[sexes.length - 1];
+  return exact(simplify(out, to), to);
+}
+function one(steps, sp) {
+  var s = simplify(steps, sp), t = exact(s, sp);
+  if (t) return { term: t, back: reverse(s, sp) };
+  for (var n = s.length - 1; n > 0; n--) { var m = exact(s.slice(0, n), sp); if (m) return { near: label(m) + ' → ' + s.slice(n).map(stepName).join(' → ') }; }
+  return { near: s.map(stepName).join(' → ') };
+}
+function resolve(c, sp) {
+  var steps = c.map(norm);
+  if (sp !== '?') return one(steps, sp);
+  var m = one(steps, 'm'), f = one(steps, 'f');
+  if (m.term && f.term && m.term !== f.term) return { m: m, f: f };
+  return m.term ? m : f.term ? f : one(steps, '?');
+}
+
+function slug(s) { return s.replace(/\s*\([^)]*\)/g, '').trim().toLocaleLowerCase('tr-TR').replace(/[çğıöşüâî]/g, function (c) { return { 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u', 'â': 'a', 'î': 'i' }[c]; }).replace(/[^a-z0-9]+/g, '_'); }
+function voice(t) { return slug(label(t)) === slug(t.t) ? t.a : 'v_' + slug(label(t)); }
+function say(key) {
+  if (audio) audio.pause();
+  audio = new Audio('audio/' + key + '.m4a'); playing = key; mark();
+  audio.onended = audio.onerror = function () { playing = null; mark(); };
+  audio.play().catch(function () { playing = null; mark(); });
+}
+function mark() { $$('[data-say]').forEach(function (b) { b.classList.toggle('on', b.dataset.say === playing); }); }
+function sayButton(t) { return '<button class="say" data-say="' + voice(t) + '" aria-label="Listen to ' + label(t) + '">' + icon('speaker') + '</button>'; }
+
+function drawCalc() {
+  $('[data-chain]').innerHTML = '<span>You</span>' + chain.map(function (s, i) { return '›<button data-cut="' + i + '">' + stepName(norm(s)) + '</button>'; }).join('');
+  var box = $('[data-result]'), r = resolve(chain, speaker), html;
+  if (!chain.length) html = '<div class="trow"><span class="term long">Pick a step</span></div><p class="desc">Choose Mother, Father, Sibling, Spouse or Child below to build a chain.</p>';
+  else if (r.m) html = '<div class="dual">' + [['For male speaker', r.m], ['For female speaker', r.f]].map(function (x) { return '<div class="trow"><span><small>' + x[0] + '</small><br><span class="term long">' + label(x[1].term) + '</span></span>' + sayButton(x[1].term) + '</div>'; }).join('') + '</div>';
+  else if (r.term) html = '<div class="trow"><span class="term' + (label(r.term).length > 9 ? ' long' : '') + '">' + label(r.term) + '</span>' + sayButton(r.term) + '</div><p class="desc">' + r.term.en + '</p>' + (r.back ? '<span class="pill">You are their: ' + label(r.back) + '</span>' : '');
+  else html = '<div class="trow"><span class="term long">No single fixed term</span></div><p class="desc">Descriptively: ' + r.near + '</p>';
+  box.innerHTML = html;
+  $$('.term', box).forEach(function (t) { t.classList.add('swap'); setTimeout(function () { t.classList.remove('swap'); }, 60); });
+}
+function drawRegions() { $('[data-regions]').innerHTML = KIN.regions.map(function (r) { return '<button data-region="' + r.id + '" class="' + (r.id === region ? 'on' : '') + '">' + r.label + '</button>'; }).join(''); }
+function drawRecent() { $('[data-recent]').innerHTML = RECENT.map(function (q, i) { return '<button class="row" data-ask="' + i + '"><span><b>' + q[0] + '</b><small>' + (q[2] === 'm' ? 'Male' : 'Female') + ' speaker</small></span><em>' + label(resolve(q[1], q[2]).term) + '</em></button>'; }).join(''); }
+function drawTree() {
+  var me = TREE[picked], r = me[2].length ? resolve(me[2], speaker) : {}, t = r.term, key = JSON.stringify(me[2]).slice(0, -1);
+  $('[data-tree]').innerHTML = '<p class="eye">ON THE FAMILY TREE</p><div class="trow"><span class="term" style="font-size:26px;color:var(--text)">' + me[0] + (t ? ' · your ' + label(t).toLocaleLowerCase('tr-TR') : '') + '</span>' + (t ? sayButton(t) : '') + '</div><div class="treebox">' +
+    (t ? '<span class="path">You › ' + me[2].map(function (s) { return stepName(norm(s)); }).join(' › ') + '</span><span class="flow"></span>' : '') +
+    [-2, -1, 0].map(function (g) { return '<div class="gen">' + TREE.map(function (p, i) { if (p[1] !== g) return ''; var onPath = p[2].length && key.indexOf(JSON.stringify(p[2]).slice(0, -1)) === 0; return '<button data-person="' + i + '" class="' + (i === picked ? 'sel' : onPath ? 'path-on' : '') + '">' + p[0] + '</button>'; }).join('') + '</div>'; }).join('') +
+    '<small style="color:var(--muted)">Dark pills show the computed path</small></div>' + (t ? '<p class="desc" style="margin-top:12px">' + t.en + '</p>' : '');
+}
+var kind = '';
+function drawDict() {
+  var q = $('[data-q]').value.trim().toLocaleLowerCase('tr-TR');
+  $('[data-list]').innerHTML = KIN.cats.map(function (c) {
+    var list = KIN.terms.filter(function (t) { return t.c === c.id && (!kind || t.k === kind) && (!q || (t.t + ' ' + Object.values(t.v).join(' ') + ' ' + t.en + ' ' + t.tr).toLocaleLowerCase('tr-TR').indexOf(q) >= 0); });
+    return list.length ? '<h2>' + c.label + '</h2><div class="card" style="padding:4px 18px">' + list.map(function (t) { return '<button class="row" data-say="' + voice(t) + '" style="border-radius:0;width:100%;height:auto;background:none;color:inherit"><span><b>' + label(t) + '</b><small>' + t.en + '</small></span>' + icon('speaker', 18) + '</button>'; }).join('') + '</div>' : '';
+  }).join('') || '<p class="desc">Nothing by that name in 139 terms.</p>';
+}
+var QUIZ = ['teyze', 'dayi', 'hala', 'amca', 'yenge', 'eniste', 'baldiz', 'gorumce', 'elti', 'bacanak'].map(function (id) { return KIN.terms.find(function (t) { return t.id === id; }); }).filter(Boolean), at = 0, points = 0, answered = false;
+function drawQuiz() {
+  var t = QUIZ[at % QUIZ.length], opts = [0, 3, 5, 8].map(function (k) { return QUIZ[(at + k) % QUIZ.length]; }).sort(function (a, b) { return a.t.localeCompare(b.t, 'tr'); });
+  answered = false;
+  $('[data-quiz]').innerHTML = '<div class="bar"><span style="color:var(--accent)">Score: ' + points + '</span><small style="color:var(--muted)">Card ' + (at % QUIZ.length + 1) + ' / ' + QUIZ.length + '</small></div><div class="card"><p class="eye">Who is this relative to you?</p><p class="term" style="font-size:25px;color:var(--text);margin-top:8px">' + t.en + '</p><div class="opts">' + opts.map(function (o) { return '<button data-answer="' + o.id + '">' + o.t + '</button>'; }).join('') + '</div></div>';
+}
+function answer(id) {
+  if (answered) return;
+  var t = QUIZ[at % QUIZ.length], right = id === t.id;
+  $('[data-answer="' + id + '"]').classList.add(right ? 'right' : 'wrong');
+  if (!right) return toast('Try again!');
+  answered = true; points++; say(voice(t));
+  setTimeout(function () { at++; drawQuiz(); }, 1500);
+}
+function mode(m) { $$('[data-mode]').forEach(function (b) { b.classList.toggle('on', b.dataset.mode === m); }); $('[data-dict]').hidden = m !== 'dict'; $('[data-quiz]').hidden = m !== 'quiz'; }
+function drawSpeakers() { $('[data-speakers]').innerHTML = SPEAKERS.map(function (s) { return '<button class="row" data-speaker="' + s[0] + '"><span><b>' + s[1] + '</b><small>' + s[2] + '</small></span><em>' + (s[0] === speaker ? icon('check') : '') + '</em></button>'; }).join(''); }
+function draw() { drawCalc(); drawRegions(); drawRecent(); drawTree(); drawDict(); drawSpeakers(); }
+
+$('[data-steps]').innerHTML = STEPS.map(function (s, i) { return '<button data-step="' + i + '">' + s[0] + '</button>'; }).join('');
+function add(i) { if (chain.length > 5) return toast('Six steps is as far as it goes'); chain = chain.concat([STEPS[i][1]]); drawCalc(); }
+on('[data-step]', function (b) { add(+b.dataset.step); });
+on('[data-cut]', function (b) { chain = chain.slice(0, +b.dataset.cut + 1); drawCalc(); });
+on('[data-undo]', function () { chain = chain.slice(0, -1); drawCalc(); });
+on('[data-reset]', function () { chain = []; drawCalc(); });
+on('[data-ask]', function (b) { var q = RECENT[+b.dataset.ask]; speaker = q[2]; chain = q[1]; draw(); $('[data-screen="calc"]').scrollTo({ top: 0, behavior: 'smooth' }); });
+on('[data-region]', function (b) { region = b.dataset.region; draw(); });
+on('[data-person]', function (b) { picked = +b.dataset.person; drawTree(); });
+on('[data-speaker]', function (b) { speaker = b.dataset.speaker; draw(); });
+on('[data-kind]', function (b) { kind = b.dataset.kind; $$('[data-kind]').forEach(function (x) { x.classList.toggle('on', x === b); }); drawDict(); });
+on('[data-mode]', function (b) { mode(b.dataset.mode); });
+on('[data-answer]', function (b) { answer(b.dataset.answer); });
+on('[data-say]', function (b) { say(b.dataset.say); });
+on('[data-voice]', function () { toast('Ask in Turkish: “Annemin kardeşinin eşi bana ne olur?”'); });
+$('[data-q]').addEventListener('input', drawDict);
+
+var run = 0;
+function later(ms, f) { var id = run; setTimeout(function () { if (id === run) f(); }, ms); }
+function start(name) { run++; show(name); }
+draw(); drawQuiz(); document.body.dataset.at = 'calc';
+tour({
+  os: function (os) { document.documentElement.dataset.os = os; },
+  chapters: {
+    calc: function (auto) {
+      start('calc'); region = 'genel'; speaker = '?'; chain = auto ? [] : [['P', 'f'], ['S', 'm'], ['Sp', 'f']]; draw();
+      if (auto) [0, 3, 6].forEach(function (s, i) { later(900 + i * 1000, function () { var b = $('[data-step="' + s + '"]'); b.classList.add('hit'); setTimeout(function () { b.classList.remove('hit'); }, 260); add(s); }); });
+    },
+    region: function (auto) {
+      start('calc'); speaker = '?'; region = auto ? 'genel' : 'dogu'; chain = [['P', 'f'], ['S', 'f'], ['Sp', 'm']]; draw();
+      if (auto) later(1700, function () { region = 'dogu'; draw(); $('[data-region="dogu"]').scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); });
+    },
+    tree: function (auto) { start('tree'); picked = 3; drawTree(); if (auto) later(2600, function () { picked = 6; drawTree(); }); },
+    learn: function () { start('learn'); mode('dict'); },
+    quiz: function () { start('learn'); mode('quiz'); }
+  }
+});
+</script>
