@@ -31,7 +31,21 @@ export const en = {
   },
 
   hero: {
-    title: "I turn *ideas* into\nshipped software",
+    /** They take turns, the first one stays for search engines. */
+    titles: [
+      "I turn *ideas* into\nshipped software",
+      "Good software\nis good *service*",
+      "First *listen*,\nthen write the code",
+      "Every *user*\nis a guest",
+      "Done is when\nsomeone *uses* it",
+      "It’s never too late\nto start *again*",
+      "Small *steps*,\nreal products",
+    ],
+    /** On the tag that shows the falling words can be played with. */
+    grab: "Grab me, throw me",
+    tilt: "Tilt your phone",
+    /** An iPhone asks for permission, and only after a tap. */
+    tapToTilt: "Tap me, then tilt",
     intro: "I’m Kutluhan, a full stack developer in Istanbul. The apps below are ==working copies you can click.==",
     tryApps: "Try the apps",
     write: "Write to me",
@@ -62,7 +76,7 @@ export const en = {
     moreApps: "More apps",
     copyOf: (app: string) => `${app}, a working copy`,
     opening: (app: string) => `Opening ${app}…`,
-    actions: { download: "Download", website: "Website", play: "Google Play" },
+    actions: { download: "Download", website: "Website", play: "Google Play", appstore: "App Store" },
   },
 
   /** Light shows the first three, large; dark shows all eight in a grid. */
@@ -142,6 +156,8 @@ export const en = {
     now: "Now",
     uses: "Uses",
     top: "Back to top",
+    apps: "Apps I made",
+    tryHere: "Try it on this page",
     presence: (online: number, visits: string) => `${online} reading now · ${visits} visits`,
   },
 

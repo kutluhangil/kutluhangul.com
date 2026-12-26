@@ -2,6 +2,7 @@ import { useState, type CSSProperties } from "react";
 import { ArrowRight, Sparkles, X } from "lucide-react";
 import { AppsShowcase } from "@/components/site/AppsShowcase";
 import { BlackHole } from "@/components/site/BlackHole";
+import { HeroTitle } from "@/components/site/HeroTitle";
 import { useTheme } from "@/components/theme";
 import { APPS } from "@/data/apps";
 import { pickApp } from "@/lib/app-pick";
@@ -24,9 +25,7 @@ export function Hero() {
               <Sparkles className="size-4" aria-hidden /> {hero.news.short}
             </a>
           )}
-          <h1 className="site-h1">
-            <Rich text={hero.title} />
-          </h1>
+          <HeroTitle />
           <p className="site-lead max-w-[33rem] text-balance text-site-ink/80">
             <Rich text={hero.intro} />
           </p>

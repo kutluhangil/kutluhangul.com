@@ -94,7 +94,8 @@
   flex-direction: column;
   align-items: center;
   gap: 18px;
-  padding-block: clamp(56px, 7vw, 92px) clamp(36px, 4vw, 52px);
+  position: relative;
+  padding-block: clamp(56px, 7vw, 92px) 128px;
   text-align: center;
 }
 .hero-copy > * { animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -104,6 +105,70 @@
 @keyframes rise {
   from { opacity: 0; transform: translateY(18px); }
 }
+
+/* the changing headline: every line shares one cell */
+.hero-title { display: grid; justify-items: center; align-items: center; }
+.hero-title > span:not(.sr-only) { grid-area: 1 / 1; }
+:root[data-theme="dark"] .hero-title { background: none; color: #fff; }
+.pop-word { display: inline-block; }
+:root[data-theme="dark"] .pop-word {
+  padding: 0 0.03em 0.12em;
+  margin: 0 -0.03em -0.12em;
+  background: linear-gradient(#fff 20%, rgb(255 255 255 / 0.66));
+  background-clip: text;
+  color: transparent;
+}
+.pop-word[data-strong] { font-style: italic; }
+:root[data-theme="dark"] .pop-word[data-strong] { font-style: normal; background-image: linear-gradient(100deg, #e6a8ff, #a79bff); }
+/* like a caption: the word being said is the coloured one */
+[data-popped] .pop-word { animation: word-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i) * 110ms) both, word-said 0.75s calc(var(--i) * 110ms) both; }
+@keyframes word-pop { from { opacity: 0; transform: translateY(0.35em) scale(0.5); } }
+@keyframes word-said { 0%, 45% { color: rgb(var(--site-accent)); } }
+
+/* the words that had their turn, and the skills between them */
+.fall-zone { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+.hero-copy > .fall-zone { animation: none; }
+.fall-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: pan-y;
+  user-select: none;
+  will-change: transform;
+}
+.fall-tag[data-held] { cursor: grabbing; }
+.fall-tag > span {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  padding-inline: 14px;
+  border: 1px solid rgb(120 70 20 / 0.22);
+  border-radius: 12px;
+  background: rgb(255 252 245 / 0.92);
+  color: rgb(var(--site-ink));
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: opacity 0.4s, transform 0.4s;
+}
+.fall-tag[data-spoken] > span { font-family: var(--site-display); font-size: 17px; background: #161616; border-color: #161616; color: #fff; animation: into-tag 0.55s cubic-bezier(0.3, 0, 0.2, 1); }
+@media (max-width: 700px) {
+  .fall-tag > span { height: 30px; padding-inline: 11px; font-size: 13px; }
+  .fall-tag[data-spoken] > span { font-size: 15px; }
+}
+.fall-tag[data-tone="strong"] > span { border-color: #f7d44a; background: #f7d44a; color: #161616; }
+.fall-tag[data-tone="hint"] > span { border-color: #c2410c; background: #c2410c; color: #fff; }
+.fall-tag[data-gone] { pointer-events: none; }
+.fall-tag[data-gone] > span { opacity: 0; transform: scale(0.3); }
+@keyframes into-tag {
+  from { border-color: transparent; background: transparent; color: rgb(var(--site-ink)); transform: scale(var(--from)); }
+}
+:root[data-theme="dark"] .fall-tag > span { border-color: rgb(186 156 255 / 0.32); background: rgb(17 9 42 / 0.88); color: #e6dcff; }
+:root[data-theme="dark"] .fall-tag[data-spoken] > span { border-color: #ece4ff; background: #ece4ff; color: #14082f; }
+:root[data-theme="dark"] .fall-tag[data-tone="strong"] > span { border-color: #c79bff; background: #c79bff; color: #14082f; }
+:root[data-theme="dark"] .fall-tag[data-tone="hint"] > span { border-color: #9a6bff; background: #6426e0; color: #fff; }
 
 /* app notes drifting up along a curve, faint enough to stay behind the words */
 .drift { display: none; }

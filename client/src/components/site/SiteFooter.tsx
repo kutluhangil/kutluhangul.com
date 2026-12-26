@@ -1,11 +1,12 @@
 import { ArrowUp, ArrowUpRight, FileText, Github, Linkedin, Mail, type LucideIcon } from "lucide-react";
 import { Link } from "wouter";
+import { AppDock } from "@/components/site/AppDock";
 import { Presence } from "@/components/site/Presence";
 import { profile } from "@/data/profile";
 import { useCaseFiles } from "@/hooks/use-projects";
 import { useContent } from "@/lib/i18n";
 
-/** The ways out of the site as four tiles, the pages in it as one line, and the name on the horizon. */
+/** The ways out of the site as four tiles, the pages in it as one line, and the apps on the horizon. */
 export function SiteFooter() {
   const { footer: text, nav, location } = useContent();
   const repos = useCaseFiles().length;
@@ -51,9 +52,7 @@ export function SiteFooter() {
           <Presence />
         </div>
       </div>
-      <div className="footer-horizon" aria-hidden>
-        <p>{profile.name}</p>
-      </div>
+      <AppDock />
     </footer>
   );
 }

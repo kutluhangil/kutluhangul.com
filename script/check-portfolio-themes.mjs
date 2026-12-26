@@ -56,6 +56,73 @@ const checks = {
     assert.equal(await theme(page), "dark");
   },
 
+  async "the headline changes, its words fall and can be thrown"() {
+    for (const [path, first, second] of [["/", "I turn ideas into", "is good service"], ["/tr", "Fikirleri çalışan", "iyi hizmettir"]]) {
+      const page = await visit();
+      await page.goto(origin + path);
+      const height = () => page.locator(".hero-copy").evaluate((el) => el.offsetHeight);
+      const said = (text) => page.waitForFunction((t) => [...document.querySelectorAll(".hero-title [data-word]")].map((w) => w.textContent).join(" ").includes(t), text);
+      await said(first);
+      const before = await height();
+      await said(second);
+      assert.equal(await height(), before);
+      assert.ok((await page.locator("h1").innerText()).length > 0);
+      const word = page.locator(".fall-tag[data-spoken]").first();
+      const y = async () => (await word.boundingBox()).y;
+      await page.waitForFunction(() => {
+        const zone = document.querySelector(".fall-zone").getBoundingClientRect();
+        return document.querySelector(".fall-tag[data-spoken]").getBoundingClientRect().bottom > zone.bottom - 140;
+      });
+      await page.waitForTimeout(1500); // it comes to rest
+      const rest = await y();
+      const box = await word.boundingBox();
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(box.x + 60, box.y - 260, { steps: 8 });
+      await page.waitForTimeout(400);
+      assert.ok((await y()) < rest - 120, "a held word follows the pointer");
+      await page.mouse.up();
+      await page.waitForFunction((from) => document.querySelector(".fall-tag[data-spoken]").getBoundingClientRect().y > from - 60, rest);
+      await page.context().close();
+    }
+  },
+
+  async "on a phone the words slide the way it is tilted"() {
+    const page = await visit({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    await page.goto(origin);
+    await page.locator('.fall-tag[data-tone="hint"]').waitFor();
+    await page.waitForTimeout(1500);
+    const middle = () => page.evaluate(() => {
+      const xs = [...document.querySelectorAll('.fall-tag:not([data-spoken])')].map((t) => t.getBoundingClientRect()).map((r) => r.x + r.width / 2);
+      return xs.reduce((a, b) => a + b) / xs.length;
+    });
+    const tilt = async (gamma) => {
+      await page.evaluate((g) => dispatchEvent(new DeviceOrientationEvent("deviceorientation", { alpha: 0, beta: 25, gamma: g })), gamma);
+      await page.waitForTimeout(1200);
+      return middle();
+    };
+    const left = await tilt(-60);
+    const right = await tilt(60);
+    assert.ok(right > left + 40, `${left} → ${right}`);
+    await fits(page);
+  },
+
+  async "the footer has every app, stores first, and the home page the year on GitHub"() {
+    const page = await visit();
+    await page.goto(origin);
+    const links = await page.locator(".app-dock a").evaluateAll((all) => all.map((a) => a.href));
+    assert.equal(links.length, 18);
+    assert.ok(links.slice(0, 3).every((href) => /play\.google\.com|apps\.apple\.com/.test(href)));
+    for (const src of await page.locator(".app-dock img").evaluateAll((all) => all.map((i) => new URL(i.src).pathname))) assert.ok(existsSync(resolve(root, `.${src}`)), src);
+    assert.equal(await page.locator(".footer-horizon").count(), 0);
+    await page.getByText("A year on GitHub").first().waitFor();
+    await page.locator('.app-dock a[aria-label^="Rainwend"]').click();
+    await near(page, "apps");
+    await page.getByRole("heading", { name: "Rainwend" }).waitFor();
+    await page.locator('footer a[href="/#work"]').click();
+    await near(page, "work");
+  },
+
   async "desktop apps run in the window, phone apps in the phone"() {
     const page = await visit();
     await page.goto(origin);

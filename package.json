@@ -22,6 +22,7 @@
     "clsx": "^2.1.1",
     "express": "^5.0.1",
     "lucide-react": "^0.453.0",
+    "matter-js": "^0.20.0",
     "motion": "^14.14.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -35,6 +36,7 @@
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.18",
     "@types/express": "^5.0.0",
+    "@types/matter-js": "^0.20.2",
     "@types/node": "20.19.27",
     "@types/react": "^18.3.11",
     "@types/react-dom": "^18.3.1",

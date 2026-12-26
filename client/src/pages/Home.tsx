@@ -1,4 +1,5 @@
 import { AboutSection } from "@/components/site/AboutSection";
+import { ActivitySkyline } from "@/components/site/ActivitySkyline";
 import { ContactSection } from "@/components/site/ContactSection";
 import { Hero } from "@/components/site/Hero";
 import { LinkedInSection } from "@/components/site/LinkedInSection";
@@ -17,6 +18,7 @@ export default function Home() {
       <ServicesSection />
       <SitesSection />
       <AboutSection />
+      <ActivitySkyline autoplay className="pb-[clamp(48px,7vw,88px)]" />
       <NotesSection />
       <LinkedInSection />
       <ContactSection />

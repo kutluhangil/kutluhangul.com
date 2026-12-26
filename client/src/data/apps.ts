@@ -96,7 +96,7 @@ export type AppEntry = {
   summary: string;
   /** Public repo the GitHub button opens (a showcase repo when the source is private); none while the app is unreleased. */
   repo?: string;
-  action?: { kind: "download" | "website" | "play"; href: string };
+  action?: { kind: "download" | "website" | "play" | "appstore"; href: string };
   soon?: boolean;
   src: string;
   /** Lays itself out for a narrow window, so phones get it at full size instead of scaled down. */
@@ -260,6 +260,7 @@ const apps: AppEntry[] = [
     platforms: ["iOS", "Android"],
     summary: "Game prices across every Turkish store, in your pocket: discounts, historic lows, free games and price alerts. Native SwiftUI and Compose.",
     repo: "PriceSpawn-Showcase",
+    action: { kind: "website", href: "https://pricespawn.kutluhangil.dev/" },
     soon: true,
     src: "/apps/pricespawn/",
     bar: { bg: "#060404", ink: "light" },
@@ -279,6 +280,7 @@ const apps: AppEntry[] = [
     platforms: ["Android", "macOS"],
     summary: "A subscription tracker that needs no account: the real monthly spend, renewal reminders, a calendar and a yearly Wrapped.",
     repo: "SubSense-Showcase",
+    action: { kind: "play", href: "https://play.google.com/store/apps/details?id=com.subsense.apps" },
     src: "/apps/subsense/#/overview",
     bar: { bg: "#ebe9e5", ink: "dark" },
     views: [
@@ -437,6 +439,7 @@ const apps: AppEntry[] = [
     platforms: ["iOS", "Android"],
     summary: "A CRM for personal trainers: clients and their packages, the day’s sessions, progress charts and the month’s income.",
     repo: "LiftGeniusAPP-Showcase",
+    action: { kind: "appstore", href: "https://apps.apple.com/app/id6789139513" },
     src: "/apps/liftgenius/",
     bar: { bg: "#fbf3ee", ink: "dark" },
     views: [
@@ -484,6 +487,7 @@ const apps: AppEntry[] = [
     platforms: ["iOS", "Android"],
     summary: "Photograph a bookshelf and every book is catalogued in seconds: spirit-level capture, perspective fix and on-device OCR.",
     repo: "Rafca",
+    action: { kind: "website", href: "https://rafca.kutluhangil.dev" },
     src: "/apps/rafca/",
     bar: { bg: "#0e0d0b", ink: "light" },
     views: [
@@ -506,6 +510,7 @@ const apps: AppEntry[] = [
     platforms: ["iOS", "Android"],
     summary: "A sound map of your life: record the ambient sound of a place, pin it where it happened and hear it again years later.",
     repo: "EchoMap",
+    action: { kind: "website", href: "https://echomap.kutluhangil.dev" },
     src: "/apps/echomap/",
     bar: { bg: "#171a1f", ink: "light" },
     views: [

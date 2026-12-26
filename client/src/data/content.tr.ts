@@ -28,7 +28,18 @@ export const tr: Content = {
   },
 
   hero: {
-    title: "*Fikirleri* çalışan\nyazılıma çeviriyorum",
+    titles: [
+      "*Fikirleri* çalışan\nyazılıma çeviriyorum",
+      "İyi yazılım,\niyi *hizmettir*",
+      "Önce *dinle*,\nsonra kodu yaz",
+      "Her *kullanıcı*\nbir misafirdir",
+      "Biri *kullanınca*\nbitmiş sayılır",
+      "Yeniden *başlamak* için\nhiç geç değil",
+      "Küçük *adımlar*,\ngerçek ürünler",
+    ],
+    grab: "Tut ve fırlat",
+    tilt: "Telefonu eğ",
+    tapToTilt: "Dokun, sonra eğ",
     intro: "Ben Kutluhan, İstanbul’da full stack geliştiriciyim. Aşağıdaki uygulamalar ==tıklayıp deneyebileceğiniz çalışan kopyalar.==",
     tryApps: "Uygulamaları dene",
     write: "Bana yazın",
@@ -58,7 +69,7 @@ export const tr: Content = {
     moreApps: "Diğer uygulamalar",
     copyOf: (app) => `${app}, çalışan kopya`,
     opening: (app) => `${app} açılıyor…`,
-    actions: { download: "İndir", website: "Site", play: "Google Play" },
+    actions: { download: "İndir", website: "Site", play: "Google Play", appstore: "App Store" },
   },
 
   servicesLabel: "Neler yapıyorum",
@@ -111,7 +122,7 @@ export const tr: Content = {
 
   contact: {
     title: "Yapılacak bir iş mi var? *Bana yazın.*",
-    intro: "Bir iş teklifi, bir proje ya da bir soru. Her e-postayı yanıtlarım.",
+    intro: "Bir iş teklifi, bir proje ya da bir soru. Her e‑postayı yanıtlarım.",
     form: "Mesaj gönder",
     name: "Adınız",
     email: "E-posta",
@@ -136,6 +147,8 @@ export const tr: Content = {
     now: "Şimdi",
     uses: "Kullandıklarım",
     top: "Başa dön",
+    apps: "Yaptığım uygulamalar",
+    tryHere: "Bu sayfada deneyin",
     presence: (online, visits) => `Şu an ${online} kişi okuyor · ${visits} ziyaret`,
   },
 

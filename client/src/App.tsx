@@ -24,11 +24,13 @@ function WorkshopRepoRedirect() {
   return <Redirect to={`/work/${name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`} replace />;
 }
 
+const sectionInAddress = () => decodeURIComponent(window.location.hash.slice(1));
+
 /** New pages start at the top; links like /#work scroll to their section once it has rendered. */
 function useScrollOnNavigate() {
   const [location, navigate] = useLocation();
   useEffect(() => {
-    const id = decodeURIComponent(window.location.hash.slice(1));
+    const id = sectionInAddress();
     if (!id) {
       window.scrollTo(0, 0);
       return;
@@ -42,6 +44,13 @@ function useScrollOnNavigate() {
     };
     seek();
   }, [location, navigate]);
+
+  // a link to a section of the page already open changes only the hash; wouter announces it with this event
+  useEffect(() => {
+    const jump = () => document.getElementById(sectionInAddress())?.scrollIntoView();
+    window.addEventListener("pushState", jump);
+    return () => window.removeEventListener("pushState", jump);
+  }, []);
 }
 
 function Pages() {
