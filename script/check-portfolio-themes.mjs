@@ -126,6 +126,22 @@ const checks = {
     await near(page, "work");
   },
 
+  async "a tab left open across a deploy loads the new version, once"() {
+    const page = await visit();
+    await page.goto(origin);
+    await page.locator('footer a[href="/uses"]').waitFor();
+    let gone = 0;
+    // the host answers a missing file with the page itself
+    await page.route("**/assets/Uses-*.js", (route) => (gone++ ? route.fallback() : route.fulfill({ path: shell("/"), contentType: "text/html" })));
+    await page.locator('footer a[href="/uses"]').click();
+    await page.getByRole("heading", { name: "The desk, the tools." }).waitFor();
+    assert.equal(new URL(page.url()).pathname, "/uses");
+    assert.ok(gone >= 2);
+    // the one failure this check caused itself
+    const own = errors.findIndex((message) => /dynamically imported module.*\/Uses-/.test(message));
+    if (own >= 0) errors.splice(own, 1);
+  },
+
   async "desktop apps run in the window, phone apps in the phone"() {
     const page = await visit();
     await page.goto(origin);

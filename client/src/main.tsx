@@ -11,4 +11,12 @@ import "./styles/home.css";
 import "./styles/footer.css";
 import "./styles/theme-shift.css";
 
+// A tab left open across a deploy asks for files that are gone: load the new version, but never in a loop.
+window.addEventListener("vite:preloadError", () => {
+  const last = Number(sessionStorage.getItem("reloaded-at"));
+  if (Date.now() - last < 15_000) return;
+  sessionStorage.setItem("reloaded-at", String(Date.now()));
+  window.location.reload();
+});
+
 createRoot(document.getElementById("root")!).render(<App />);
