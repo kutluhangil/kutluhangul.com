@@ -80,7 +80,7 @@ export function ContactSection() {
   );
 
   return (
-    <section id="contact" className="contact" aria-labelledby="contact-title">
+    <section id="contact" className="contact" data-solid="box" aria-labelledby="contact-title">
       {dark && (
         <div className="contact-art" aria-hidden>
           <BlackHole />

@@ -58,8 +58,9 @@
   font-size: 14px;
 }
 
-/* a sentence and the apps by name; like the menu's words, each steps aside for its logo */
-.app-names { padding-block: clamp(56px, 7vw, 88px) 72px; text-align: center; }
+/* a sentence and the apps by name; like the menu's words, each steps aside for its logo.
+   Extra bottom room forms a clean floor basin below the app list so falling words collect underneath without covering text. */
+.app-names { padding-block: clamp(56px, 7vw, 88px) clamp(128px, 14vw, 180px); text-align: center; }
 .app-names ul {
   display: flex;
   flex-wrap: wrap;

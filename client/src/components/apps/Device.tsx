@@ -151,7 +151,7 @@ export function Device({ app, view, chapter, size, auto, live, onInteract, class
   }, [frame, chapter, auto]);
 
   return (
-    <div className={cn("device", phone ? "device-phone" : "device-desktop", className)} aria-label={`${app.name}, ${chapter.title}`} role="group">
+    <div className={cn("device", phone ? "device-phone" : "device-desktop", className)} data-solid="box" aria-label={`${app.name}, ${chapter.title}`} role="group">
       <div className="device-screen" style={{ width: size.width, height: size.height, borderRadius: phone ? 46 * size.scale : undefined }}>
         {!frame.loaded && <p className="absolute inset-0 grid place-items-center text-sm text-white/50">{opening(app.name)}</p>}
         <AnimatePresence initial={false}>{live && <Copy key={copyKey} app={app} view={view} size={size} onFrame={onFrame} />}</AnimatePresence>

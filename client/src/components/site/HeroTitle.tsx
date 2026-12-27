@@ -5,8 +5,7 @@ import { useContent } from "@/lib/i18n";
 
 /** From the résumé. A phone has room for the first few on the initial shelf. */
 const SKILLS = ["React", "TypeScript", "Next.js", "Node.js", "Flutter", "PostgreSQL", "Docker", "Tailwind CSS", "SwiftUI", "Playwright", "Firebase"];
-const ROOM = { phone: { skills: 5, maxTags: 180 }, desktop: { skills: 11, maxTags: 420 } };
-const HOLD_MS = 4600;
+const HOLD_MS = 3800;
 const LEAVE_MS = 70;
 
 type Word = { text: string; strong: boolean };
@@ -34,18 +33,18 @@ export function HeroTitle() {
     if (!zone) return;
     let gone = false;
     const touch = matchMedia("(pointer: coarse)").matches;
-    const room = zone.clientWidth < 700 ? ROOM.phone : ROOM.desktop;
+    const skillCount = zone.clientWidth < 700 ? 5 : 11;
     const motion = window.DeviceOrientationEvent as AskForMotion | undefined;
     const hint = !touch || still ? grab : motion?.requestPermission ? tapToTilt : tilt;
     const shelfRef = title.current?.closest<HTMLElement>(".hero-copy") ?? null;
 
     const start = async () => {
-      const { startFallingWords } = await import("@/lib/falling-words");
+      const { startFallingWords, recommendedMaxTags } = await import("@/lib/falling-words");
       if (gone) return;
       words.current = startFallingWords(zone, {
-        skills: SKILLS.slice(0, room.skills),
+        skills: SKILLS.slice(0, skillCount),
         hint,
-        maxTags: room.maxTags,
+        maxTags: recommendedMaxTags(zone.clientWidth),
         still,
         shelfRef,
       });

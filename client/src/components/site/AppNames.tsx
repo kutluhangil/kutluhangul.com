@@ -16,10 +16,10 @@ export function AppNames() {
   const apps = [...APPS[useLang()]].sort((a, b) => rank(a) - rank(b));
   return (
     <nav aria-label={text.apps} className="app-names site-gutter">
-      <p className="site-h3">
+      <p className="site-h3 mx-auto w-fit" data-solid="box">
         <Rich text={text.tryLine} />
       </p>
-      <ul>
+      <ul data-solid="box">
         {apps.map((a) => (
           <li key={a.slug}>
             <Name app={a} />

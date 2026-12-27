@@ -388,6 +388,7 @@ export function AnnouncementBanner() {
   return (
     <aside
       className="announcement"
+      data-solid="box"
       aria-label={news.label}
       style={{ "--banner-bg": copy.bg, "--banner-accent": copy.accent } as CSSProperties}
       onMouseEnter={() => setPaused(true)}

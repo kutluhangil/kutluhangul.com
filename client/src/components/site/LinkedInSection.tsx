@@ -90,7 +90,7 @@ export function LinkedInSection() {
 
   return (
     <section ref={section} id="linkedin" className="site-gutter pb-[clamp(48px,7vw,88px)]" aria-label={text.label}>
-      <div className="flex flex-wrap items-end justify-between gap-6">
+      <div className="flex flex-wrap items-end justify-between gap-6" data-solid="box">
         <SectionHead title={<Rich text={text.title} />} intro={text.intro} />
         <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-solid">
           <Linkedin className="size-4" aria-hidden /> {text.follow} <ArrowUpRight className="size-4" aria-hidden />
@@ -98,10 +98,10 @@ export function LinkedInSection() {
       </div>
 
       {state === "failed" ? (
-        <p className={`site-card site-body mt-8 grid place-items-center p-6 text-center ${held ? "h-[628px]" : ""}`}>{text.failed}</p>
+        <p data-solid="box" className={`site-card site-body mt-8 grid place-items-center p-6 text-center ${held ? "h-[628px]" : ""}`}>{text.failed}</p>
       ) : (
         <>
-          <div className="linkedin-feed" data-state={state} data-open={open || undefined}>
+          <div data-solid="box" className="linkedin-feed" data-state={state} data-open={open || undefined}>
             {state === "loading" && <p className="site-body absolute inset-0 grid place-items-center">{text.loading}</p>}
             {/* React must never touch what the widget puts in here */}
             <div ref={feed} dangerouslySetInnerHTML={{ __html: `<div class="${WIDGET}"></div>` }} />

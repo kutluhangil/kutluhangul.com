@@ -293,7 +293,7 @@ const checks = {
     await banner.getByText(/Apple TV cinema with Perde/).waitFor();
     await banner.getByRole("button", { name: "More apps" }).click();
     await banner.locator(".announcement-chip", { hasText: "PriceSpawn" }).waitFor();
-    assert.equal(await banner.locator(".announcement-phone").count(), 1);
+    await banner.locator(".announcement-phone").waitFor();
     // verify all 17 generated preview files exist in build output
     for (const slug of ["perde", "pulse", "lunula", "screendrop", "pricespawn", "subsense", "hafizamda", "rainwend", "farchime", "sepetim", "akrabam", "kirakanit", "sesver", "liftgenius", "vakti", "rafca", "echomap"]) {
       assert.ok(existsSync(resolve(root, `images/previews/${slug}.webp`)), `missing preview ${slug}`);
@@ -306,6 +306,10 @@ const checks = {
     const notes = page.locator('[aria-labelledby="notes-title"] li');
     assert.equal(await notes.count(), 6);
     await page.getByText("Turning a 2012 Mac mini into My Own Home Cloud").waitFor();
+    // solid physical obstacles cover every major section and keep footer app names unobstructed
+    const solidCount = await page.locator("[data-solid]").count();
+    assert.ok(solidCount >= 18, `expected >= 18 solid colliders, got ${solidCount}`);
+    assert.equal(await page.locator("[data-solid-sticky]").count(), 1);
     await fits(page);
   },
 };

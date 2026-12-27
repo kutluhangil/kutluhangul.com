@@ -13,7 +13,7 @@ export function ServicesSection() {
   return (
     <section className="site-gutter pt-[clamp(40px,7vw,80px)]" aria-label={content.servicesLabel}>
       {dark ? (
-        <ul className="service-grid">
+        <ul className="service-grid" data-solid="box">
           {services.map(({ icon: Icon, title, text }) => (
             <li key={title}>
               <Icon className="size-6 text-site-mark" strokeWidth={1.4} aria-hidden />
@@ -25,7 +25,7 @@ export function ServicesSection() {
       ) : (
         <ul className="grid gap-10 text-center sm:grid-cols-3 sm:gap-8">
           {services.slice(0, 3).map(({ icon: Icon, title, text }, i) => (
-            <li key={title} className="flex flex-col items-center">
+            <li key={title} data-solid="box" className="flex flex-col items-center">
               <span className="service-icon" data-tint={i}>
                 <Icon className="size-7" strokeWidth={1.8} aria-hidden />
               </span>

@@ -69,7 +69,7 @@ export function ProjectDeck({ projects, label, shotLabel, visitLabel, ground = "
         style={{ height: `calc(${Math.max(1, count - 1) * step}svh + 100svh)` }}
         aria-label={label}
       >
-        <div className="sticky top-0 grid h-[100svh] place-items-center overflow-hidden px-5 [perspective:1800px] sm:px-10 lg:px-14">
+        <div data-solid-sticky className="sticky top-0 grid h-[100svh] place-items-center overflow-hidden px-5 [perspective:1800px] sm:px-10 lg:px-14">
           {projects.map((p, i) => (
             <Card key={p.url} p={p} i={i} count={count} progress={progress} still={reduce} ground={ground} shotLabel={shotLabel(p)} visitLabel={visitLabel(p)} />
           ))}

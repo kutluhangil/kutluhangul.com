@@ -101,7 +101,7 @@ export function AiQuotes({ quotes, label }: { quotes: readonly AiQuote[]; label:
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <figure className="ai-quotes-frame">
+      <figure className="ai-quotes-frame" data-solid="box">
         <blockquote className="ai-quotes-text" aria-label={`“${current.quote}” — ${current.author}, ${current.role}`}>
           <span aria-hidden>
             <span className="ai-quotes-mark">“</span>

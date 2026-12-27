@@ -24,7 +24,7 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="site-gutter">
-        <h2 className="site-h3">{text.elsewhere}</h2>
+        <h2 className="site-h3 w-fit" data-solid="box">{text.elsewhere}</h2>
         <ul className="footer-tiles">
           <Tile icon={Github} title="GitHub" note={text.github(repos)} href={profile.github} />
           <Tile icon={Linkedin} title="LinkedIn" note={text.linkedin} href={profile.linkedin} />
@@ -32,7 +32,7 @@ export function SiteFooter() {
           <Tile icon={FileText} title={text.resume} note={text.resumeNote} href={profile.cv} />
         </ul>
 
-        <div className="footer-row">
+        <div className="footer-row" data-solid="box">
           <nav aria-label={text.pages}>
             {pages.map((p) => (
               <Link key={p.href} href={p.href}>
@@ -45,7 +45,7 @@ export function SiteFooter() {
           </button>
         </div>
 
-        <div className="footer-base">
+        <div className="footer-base" data-solid="box">
           <p>
             © {new Date().getFullYear()} {profile.name}, {location}
           </p>
@@ -60,7 +60,7 @@ export function SiteFooter() {
 function Tile({ icon: Icon, title, note, href }: { icon: LucideIcon; title: string; note: string; href: string }) {
   const mail = href.startsWith("mailto");
   return (
-    <li>
+    <li data-solid="box">
       <a href={href} target={mail ? undefined : "_blank"} rel={mail ? undefined : "noopener noreferrer"} className="footer-tile">
         <span className="footer-tile-icon">
           <Icon className="size-5" aria-hidden />

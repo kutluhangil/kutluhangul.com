@@ -260,11 +260,12 @@
 @keyframes word-said { 0%, 45% { color: rgb(var(--site-accent)); } }
 
 /* the words that had their turn, and the skills between them; spans the whole page down to the footer */
-.fall-zone { position: absolute; inset: 0; z-index: 30; overflow: hidden; pointer-events: none; }
+.fall-zone { position: absolute; inset: 0; z-index: 25; overflow: hidden; pointer-events: none; }
 .fall-tag {
   position: absolute;
   top: 0;
   left: 0;
+  contain: layout style;
   cursor: grab;
   pointer-events: auto;
   touch-action: pan-y;
@@ -288,8 +289,8 @@
 }
 .fall-tag[data-spoken] > span { font-family: var(--site-display); font-size: 17px; background: #161616; border-color: #161616; color: #fff; animation: into-tag 0.55s cubic-bezier(0.3, 0, 0.2, 1); }
 @media (max-width: 700px) {
-  .fall-tag > span { height: 30px; padding-inline: 11px; font-size: 13px; }
-  .fall-tag[data-spoken] > span { font-size: 15px; }
+  .fall-tag > span { height: 26px; padding-inline: 10px; font-size: 12px; }
+  .fall-tag[data-spoken] > span { font-size: 13.5px; }
 }
 .fall-tag[data-tone="strong"] > span { border-color: #f7d44a; background: #f7d44a; color: #161616; }
 .fall-tag[data-tone="hint"] > span { border-color: #c2410c; background: #c2410c; color: #fff; }

@@ -9,7 +9,7 @@ export function AboutSection() {
   const { aboutTeaser: text, nav } = useContent();
   return (
     <section id="about" className="site-section site-gutter grid items-center gap-x-16 gap-y-12 overflow-hidden lg:grid-cols-2" aria-label={nav.about}>
-      <div>
+      <div data-solid="box">
         <SectionHead
           title={<Rich text={text.title} />}
           intro={text.intro}
@@ -35,8 +35,10 @@ export function AboutSection() {
         </div>
       </div>
       <div className="relative mx-auto w-full max-w-[35rem]">
-        <Globe label={text.globe} />
-        <img src="/images/profile-avatar.jpg" alt={profile.name} width={512} height={512} loading="lazy" className="about-photo" />
+        <div data-solid="circle" className="w-full">
+          <Globe label={text.globe} />
+        </div>
+        <img src="/images/profile-avatar.jpg" alt={profile.name} width={512} height={512} loading="lazy" data-solid="box" className="about-photo" />
       </div>
     </section>
   );

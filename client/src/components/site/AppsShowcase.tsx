@@ -122,7 +122,7 @@ export function AppsShowcase() {
         {box.width > 0 && (pair ? [device("desktop"), device("phone")] : device(picked.form))}
       </div>
 
-      <div className="apps-console">
+      <div className="apps-console" data-solid="box">
         <AppTabs apps={apps} picked={app} onPick={(slug) => byHand(() => (setAuto(false), pickApp(slug)))} />
 
         <div className="grid gap-x-12 gap-y-6 p-5 sm:p-7 lg:grid-cols-2">

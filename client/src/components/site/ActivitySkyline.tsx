@@ -25,7 +25,9 @@ export function ActivitySkyline({ autoplay, className = "" }: { autoplay?: boole
   return (
     <div className={`site-gutter pt-[clamp(56px,10svh,112px)] ${className}`}>
       <div className="flex justify-center">
-        <ContributionSkyline text={text} lang={lang} data={data} endDate={endDate} palette={PALETTES[theme]} sound={false} autoplay={autoplay} className="max-w-none" />
+        <div data-solid="box" className="w-full">
+          <ContributionSkyline text={text} lang={lang} data={data} endDate={endDate} palette={PALETTES[theme]} sound={false} autoplay={autoplay} className="max-w-none" />
+        </div>
       </div>
     </div>
   );

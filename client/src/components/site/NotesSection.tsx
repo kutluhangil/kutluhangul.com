@@ -11,7 +11,7 @@ export function NotesSection() {
   const { notesTeaser: text, blog } = useContent();
   return (
     <section className="site-gutter pb-[clamp(40px,7vw,80px)]" aria-labelledby="notes-title">
-      <div className="flex items-baseline justify-between gap-6">
+      <div className="flex items-baseline justify-between gap-6" data-solid="box">
         <h2 id="notes-title" className="site-h3">
           {text.title}
         </h2>
@@ -23,7 +23,7 @@ export function NotesSection() {
         {POSTS[lang]
           .slice(0, LATEST)
           .map((p) => (
-            <li key={p.id}>
+            <li key={p.id} data-solid="box">
               <Link href={`/blog#post-${p.id}`} className="site-card flex h-full flex-col gap-2.5 p-5 transition-colors hover:border-site-faint">
                 <span className="text-xs font-medium tracking-wide uppercase text-site-accent">{blog.categories[p.category]}</span>
                 <span className="text-lg leading-snug font-semibold">{p.title}</span>
