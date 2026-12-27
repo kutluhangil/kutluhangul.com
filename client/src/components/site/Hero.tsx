@@ -1,5 +1,6 @@
-import { useState, type CSSProperties } from "react";
-import { ArrowRight, Sparkles, X } from "lucide-react";
+import type { CSSProperties } from "react";
+import { Sparkles } from "lucide-react";
+import { AnnouncementBanner } from "@/components/site/AnnouncementBanner";
 import { AppsShowcase } from "@/components/site/AppsShowcase";
 import { BlackHole } from "@/components/site/BlackHole";
 import { HeroTitle } from "@/components/site/HeroTitle";
@@ -14,7 +15,7 @@ export function Hero() {
 
   return (
     <>
-      {!dark && <Announcement />}
+      {!dark && <AnnouncementBanner />}
       <div className="hero">
         <div className="hero-art" aria-hidden>
           {!dark && <DriftingCards />}
@@ -47,51 +48,6 @@ export function Hero() {
         <AppsShowcase />
       </div>
     </>
-  );
-}
-
-const DISMISSED = "announcement-dismissed";
-
-/** The green strip above the light hero. Closing it holds until the news changes. */
-function Announcement() {
-  const { news } = useContent().hero;
-  const [open, setOpen] = useState(() => {
-    try {
-      return localStorage.getItem(DISMISSED) !== news.app;
-    } catch {
-      return true;
-    }
-  });
-  if (!open) return null;
-
-  const close = () => {
-    setOpen(false);
-    try {
-      localStorage.setItem(DISMISSED, news.app);
-    } catch {
-      // Closed for this visit only when storage is blocked.
-    }
-  };
-
-  return (
-    <aside className="announcement" aria-label={news.label}>
-      <div>
-        <span className="announcement-chip">{news.chip}</span>
-        <p className="announcement-title">
-          <Rich text={news.title} />
-        </p>
-        <p>
-          {news.text}{" "}
-          <a href={news.href} target="_blank" rel="noopener noreferrer" className="announcement-link">
-            {news.action} <ArrowRight className="inline size-4" aria-hidden />
-          </a>
-        </p>
-      </div>
-      <img src="/images/burnrate-panel.webp" alt="" width={400} height={262} />
-      <button type="button" onClick={close} aria-label={news.close} className="announcement-close">
-        <X className="size-5" aria-hidden />
-      </button>
-    </aside>
   );
 }
 

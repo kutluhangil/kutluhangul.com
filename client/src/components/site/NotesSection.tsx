@@ -4,11 +4,11 @@ import { POSTS } from "@/data/posts";
 import { dayMonthYear } from "@/lib/format";
 import { useContent, useLang } from "@/lib/i18n";
 
-const LATEST = 3;
+const LATEST = 6;
 
 export function NotesSection() {
   const lang = useLang();
-  const text = useContent().notesTeaser;
+  const { notesTeaser: text, blog } = useContent();
   return (
     <section className="site-gutter pb-[clamp(40px,7vw,80px)]" aria-labelledby="notes-title">
       <div className="flex items-baseline justify-between gap-6">
@@ -24,9 +24,12 @@ export function NotesSection() {
           .slice(0, LATEST)
           .map((p) => (
             <li key={p.id}>
-              <Link href={`/blog#post-${p.id}`} className="site-card flex h-full flex-col gap-2 p-5 transition-colors hover:border-site-faint">
+              <Link href={`/blog#post-${p.id}`} className="site-card flex h-full flex-col gap-2.5 p-5 transition-colors hover:border-site-faint">
+                <span className="text-xs font-medium tracking-wide uppercase text-site-accent">{blog.categories[p.category]}</span>
                 <span className="text-lg leading-snug font-semibold">{p.title}</span>
-                <span className="mt-auto text-sm text-site-faint">{dayMonthYear(p.date, lang)}</span>
+                <span className="mt-auto text-sm text-site-faint">
+                  {dayMonthYear(p.date, lang)} · {blog.readTime(p.readTime)}
+                </span>
               </Link>
             </li>
           ))}

@@ -3,14 +3,15 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 
 /** The frame of every page after the home one. */
-export function SitePage({ children }: { children: ReactNode }) {
+export function SitePage({ children, fallZone = false }: { children: ReactNode; fallZone?: boolean }) {
   return (
-    <div className="flex min-h-svh flex-col">
+    <div className="relative flex min-h-svh flex-col">
       <SiteHeader />
       <main id="main" className="flex-1">
         {children}
       </main>
       <SiteFooter />
+      {fallZone && <div data-fall-zone className="fall-zone" aria-hidden />}
     </div>
   );
 }

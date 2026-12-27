@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "wouter";
+import { AiQuotes } from "@/components/site/AiQuotes";
 import { SectionHead } from "@/components/site/SectionHead";
 import { ProjectDeck } from "@/components/ui/scroll-stacking-cards";
 import { useProjects } from "@/hooks/use-projects";
@@ -32,11 +33,14 @@ export function SitesSection() {
         step={CARD_STEP_SVH}
         className="-mt-32 sm:-mt-16"
       />
-      <p className="relative -mt-24 text-center sm:-mt-4">
-        <Link href="/work?show=live" className="btn btn-ghost">
-          {text.all(sites.length)} <ArrowRight className="size-4" aria-hidden />
-        </Link>
-      </p>
+      <div className="relative -mt-20 sm:-mt-8">
+        <AiQuotes quotes={text.quotes} label={text.quotesLabel} />
+        <p className="mt-6 text-center">
+          <Link href="/work?show=live" className="btn btn-ghost">
+            {text.all(sites.length)} <ArrowRight className="size-4" aria-hidden />
+          </Link>
+        </p>
+      </div>
     </section>
   );
 }

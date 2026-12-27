@@ -13,7 +13,7 @@ export default function Home() {
   usePageMeta();
 
   return (
-    <SitePage>
+    <SitePage fallZone>
       <Hero />
       <ServicesSection />
       <SitesSection />

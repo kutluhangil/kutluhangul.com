@@ -70,8 +70,9 @@ const checks = {
       const word = page.locator(".fall-tag[data-spoken]").first();
       const y = async () => (await word.boundingBox()).y;
       await page.waitForFunction(() => {
-        const zone = document.querySelector(".fall-zone").getBoundingClientRect();
-        return document.querySelector(".fall-tag[data-spoken]").getBoundingClientRect().bottom > zone.bottom - 140;
+        const shelf = document.querySelector(".hero-copy").getBoundingClientRect();
+        const first = document.querySelector(".fall-tag[data-spoken]");
+        return first && first.getBoundingClientRect().bottom > shelf.bottom - 140;
       });
       await page.waitForTimeout(1500); // it comes to rest
       const rest = await y();
@@ -83,6 +84,13 @@ const checks = {
       assert.ok((await y()) < rest - 120, "a held word follows the pointer");
       await page.mouse.up();
       await page.waitForFunction((from) => document.querySelector(".fall-tag[data-spoken]").getBoundingClientRect().y > from - 60, rest);
+      // full-page fall-zone spans down to the footer
+      const zoneCoversFooter = await page.evaluate(() => {
+        const z = document.querySelector(".fall-zone").getBoundingClientRect();
+        const f = document.querySelector("footer").getBoundingClientRect();
+        return z.bottom >= f.bottom - 2;
+      });
+      assert.ok(zoneCoversFooter, "fall-zone spans down to the footer");
       await page.context().close();
     }
   },
@@ -269,6 +277,36 @@ const checks = {
     await page.locator("#apps").scrollIntoViewIfNeeded();
     await page.waitForTimeout(7500);
     assert.equal(await page.locator(".apps-screen").first().getAttribute("aria-current"), "true");
+  },
+
+  async "glyph mound app banner cycles desktop and phone apps without mic controls, plus AI quotes and vault notes"() {
+    const page = await visit({ colorScheme: "light" });
+    await page.goto(origin);
+    const banner = page.locator(".announcement");
+    await banner.waitFor();
+    assert.equal(await banner.locator("canvas").count(), 1);
+    // no microphone/dictation button inside the banner
+    assert.equal(await banner.getByRole("button", { name: /dictation|transcribing/i }).count(), 0);
+    assert.equal(await banner.locator(".announcement-desktop").count(), 1);
+    // step to Perde (desktop), then PriceSpawn (phone frame)
+    await banner.getByRole("button", { name: "More apps" }).click();
+    await banner.getByText(/Apple TV cinema with Perde/).waitFor();
+    await banner.getByRole("button", { name: "More apps" }).click();
+    await banner.locator(".announcement-chip", { hasText: "PriceSpawn" }).waitFor();
+    assert.equal(await banner.locator(".announcement-phone").count(), 1);
+    // verify all 17 generated preview files exist in build output
+    for (const slug of ["perde", "pulse", "lunula", "screendrop", "pricespawn", "subsense", "hafizamda", "rainwend", "farchime", "sepetim", "akrabam", "kirakanit", "sesver", "liftgenius", "vakti", "rafca", "echomap"]) {
+      assert.ok(existsSync(resolve(root, `images/previews/${slug}.webp`)), `missing preview ${slug}`);
+    }
+    // AI quotes sit above "All N sites"
+    const quotes = page.locator(".ai-quotes");
+    await quotes.scrollIntoViewIfNeeded();
+    await quotes.getByText(/Sam Altman/).waitFor();
+    // new vault notes appear in Notes section and open on /blog
+    const notes = page.locator('[aria-labelledby="notes-title"] li');
+    assert.equal(await notes.count(), 6);
+    await page.getByText("Turning a 2012 Mac mini into My Own Home Cloud").waitFor();
+    await fits(page);
   },
 };
 

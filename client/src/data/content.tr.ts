@@ -92,6 +92,18 @@ export const tr: Content = {
     deck: "Projeler",
     shot: (site) => `${site} ana sayfası`,
     visit: (name, site) => `${name} sitesini aç: ${site} (yeni sekmede)`,
+    quotesLabel: "Yapay zekâ üzerine sözler",
+    quotes: [
+      { quote: "Zekâ, ölçmeye değmeyecek kadar ucuz olacak.", author: "Sam Altman", role: "OpenAI" },
+      { quote: "En gözde yeni programlama dili İngilizce.", author: "Andrej Karpathy", role: "Eureka Labs" },
+      { quote: "Önce zekâyı çöz, sonra onunla geri kalan her şeyi.", author: "Demis Hassabis", role: "Google DeepMind" },
+      { quote: "Yazılım dünyayı yiyordu, şimdi yapay zekâ yazılımı yiyecek.", author: "Jensen Huang", role: "NVIDIA" },
+      { quote: "Yapay zekâ insan zekâsının yerine geçmez; insan yaratıcılığını büyüten bir araçtır.", author: "Fei-Fei Li", role: "Stanford · World Labs" },
+      { quote: "Güçlü yapay zekâ insan iradesinin yerini almamalı, onu genişletmeli.", author: "Dario Amodei", role: "Anthropic" },
+      { quote: "Yüz yıl önce elektrik neredeyse her şeyi nasıl dönüştürdüyse, yapay zekâ da öyle dönüştürecek.", author: "Andrew Ng", role: "DeepLearning.AI" },
+      { quote: "Bir sonraki kelimeyi iyi tahmin etmek, onu üreten gerçekliği anlamak demektir.", author: "Ilya Sutskever", role: "SSI" },
+      { quote: "Önümüzde yalnızca kısa bir mesafeyi görebiliyoruz, ama orada yapılacak pek çok iş var.", author: "Alan Turing", role: "Bilgisayar biliminin öncüsü" },
+    ],
   },
 
   aboutTeaser: {

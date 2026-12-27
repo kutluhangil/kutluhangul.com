@@ -100,6 +100,18 @@ export const en = {
     deck: "Projects",
     shot: (site: string) => `The ${site} homepage`,
     visit: (name: string, site: string) => `Visit ${name} at ${site} (opens in a new tab)`,
+    quotesLabel: "Voices on AI",
+    quotes: [
+      { quote: "Intelligence will be too cheap to meter.", author: "Sam Altman", role: "OpenAI" },
+      { quote: "The hottest new programming language is English.", author: "Andrej Karpathy", role: "Eureka Labs" },
+      { quote: "Solve intelligence, and then use that to solve everything else.", author: "Demis Hassabis", role: "Google DeepMind" },
+      { quote: "Software is eating the world, but AI is going to eat software.", author: "Jensen Huang", role: "NVIDIA" },
+      { quote: "AI is not a substitute for human intelligence; it is a tool to amplify human creativity.", author: "Fei-Fei Li", role: "Stanford · World Labs" },
+      { quote: "Powerful AI should expand human agency, not replace it.", author: "Dario Amodei", role: "Anthropic" },
+      { quote: "Just as electricity transformed almost everything a hundred years ago, AI will do the same.", author: "Andrew Ng", role: "DeepLearning.AI" },
+      { quote: "Predicting the next token well means understanding the underlying reality that produced it.", author: "Ilya Sutskever", role: "SSI" },
+      { quote: "We can only see a short distance ahead, but we can see plenty there that needs to be done.", author: "Alan Turing", role: "Computing pioneer" },
+    ],
   },
 
   aboutTeaser: {
